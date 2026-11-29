@@ -63,10 +63,10 @@
   "reason": ""
  },
  "google-tracked": {
-  "at": "2026-11-29T06:01+11:00",
-  "code_sha": "67df28ff02d004de3068f683dfbd1100fa697294",
+  "at": "2026-11-29T14:01+11:00",
+  "code_sha": "11d83e45886e7c33ea2afb900c889a8d2afdc00d",
   "data_through": "2026-10-05T23:59:59+11:00",
-  "last_ok": "2026-11-29T06:01+11:00",
+  "last_ok": "2026-11-29T14:01+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
