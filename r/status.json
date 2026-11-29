@@ -27,10 +27,10 @@
   "reason": ""
  },
  "daily": {
-  "at": "2026-11-29T14:07+11:00",
-  "code_sha": "11d83e45886e7c33ea2afb900c889a8d2afdc00d",
-  "data_through": "2026-11-29T14:00:16.995465+11:00",
-  "last_ok": "2026-11-29T14:07+11:00",
+  "at": "2026-11-29T21:37+11:00",
+  "code_sha": "a5b7aa0912515f3181db0a1a59da1053a443d6df",
+  "data_through": "2026-11-29T21:30:23.116098+11:00",
+  "last_ok": "2026-11-29T21:37+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
@@ -72,10 +72,10 @@
   "reason": ""
  },
  "monthly": {
-  "at": "2026-11-29T14:07+11:00",
-  "code_sha": "11d83e45886e7c33ea2afb900c889a8d2afdc00d",
-  "data_through": "2026-11-29T14:00:16.995465+11:00",
-  "last_ok": "2026-11-29T14:07+11:00",
+  "at": "2026-11-29T21:37+11:00",
+  "code_sha": "a5b7aa0912515f3181db0a1a59da1053a443d6df",
+  "data_through": "2026-11-29T21:30:23.116098+11:00",
+  "last_ok": "2026-11-29T21:37+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
