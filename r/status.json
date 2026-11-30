@@ -18,11 +18,11 @@
   "reason": ""
  },
  "command-centre": {
-  "at": "2026-11-26T10:53+11:00",
-  "code_sha": "ff28cf86117cf5a67873ebc9b6a7dc1f2e867477",
+  "at": "2026-12-01T09:41+11:00",
+  "code_sha": "f90f4210f585e9ffe75b99e1f92515d68cc788c6",
   "data_through": null,
-  "last_ok": "2026-11-26T10:53+11:00",
-  "manifest_version": "2026-11-17.social-push.1",
+  "last_ok": "2026-12-01T09:41+11:00",
+  "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
  },
