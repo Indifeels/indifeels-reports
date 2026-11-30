@@ -191,6 +191,19 @@ textarea.out{width:100%;min-height:140px;padding:10px;border-radius:10px;border:
 .flrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 
 .decn{display:inline-block;min-width:18px;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--r);color:#fff;font:700 11px/18px var(--display);text-align:center}
+.dots{display:flex;gap:8px;align-items:center}
+.bdot{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;border-radius:99px;font:700 13px var(--display);color:#fff;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 4px rgba(0,0,0,.5)}
+.bdot.red{background:var(--r,#d9483b)}
+.bdot.yel{background:#e0a526;color:#1b1b1b}
+.tile.dban{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.grid.boards{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+@media(min-width:760px){.grid.boards{grid-template-columns:repeat(4,1fr)}}
+.tile.sq{aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:space-between;padding:14px}
+.tile.sq .nm{font:700 clamp(16px,2.4vw,20px)/1.15 var(--display);text-wrap:balance;padding-right:10px}
+.tile.sq .sb{color:var(--mute);font-size:12px;margin-top:6px}
+.tile.sq .dots{align-self:flex-end}
+.tile.sq.empty{opacity:.55}
+.tile.sq .go{top:10px;right:12px}
 .dcard{margin-bottom:12px}.dcard .dh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
 .dcard .dt{font:700 16px/1.3 var(--display);margin:4px 0}.dcard .dd{margin:6px 0;font-size:14px}.dcard .dd b{color:var(--mute);font-weight:600}
 .dact{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.dact button{min-height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--tile2);color:var(--fg);font:700 14px var(--display);cursor:pointer}
@@ -557,7 +570,7 @@ window.addEventListener('message',ev=>{
   const d=ev.data||{}; if(d.type!=='cc-q-result') return;
   if(d.action==='load'){ if(d.ok){ Q.a=Object.assign({},d.answers||{}); Q.p=Object.assign({},d.parked||{}); Q.d=Object.assign({},d.done||{}); SYNC=cl(Q); try{localStorage.setItem(MK,JSON.stringify(Q))}catch(e){} setSync('Saved to your account'); draw(); } else setSync('Could not load saved answers'); }
   else if(d.action==='progress'){ if(d.ok&&Array.isArray(d.rows)&&d.rows.length){ const cur=JSON.stringify(PROG.map(r=>[r.id,r.pct,r.status,r.note,r.title])), nw=JSON.stringify(d.rows.map(r=>[r.id,r.pct,r.status,r.note,r.title])); const mx=d.rows.reduce((m,r)=>r.updated_at&&r.updated_at>m?r.updated_at:m,''); const first=!PROGLIVE; PROGLIVE=true; if(cur!==nw||first){ PROG=d.rows; try{if(mx)PROGAT=new Date(mx).toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'})}catch(e){} if(curId==='home'||curId==='progress') draw(); } } }
-  else if(d.action==='decisions'){ if(d.ok&&Array.isArray(d.rows)){ const cur=JSON.stringify(DEC.map(r=>[r.id,r.status,r.result_note,r.awaiting,(r.thread||[]).length,(r.products||[]).length])), nw=JSON.stringify(d.rows.map(r=>[r.id,r.status,r.result_note,r.awaiting,(r.thread||[]).length,(r.products||[]).length])); const first=!DECLIVE; DECLIVE=true; const lr=JSON.stringify(d.lastRun||null)!==JSON.stringify(DECRUN); DECRUN=d.lastRun||null; if(cur!==nw||first||lr){ DEC=d.rows; decBadge(); const ae=document.activeElement; if((curId==='home'||curId==='decisions')&&!(ae&&ae.matches&&ae.matches('[data-dnote]'))&&!MICON) draw(); } } }
+  else if(d.action==='decisions'){ if(d.ok&&Array.isArray(d.rows)){ const cur=JSON.stringify(DEC.map(r=>[r.id,r.status,r.result_note,r.awaiting,(r.thread||[]).length,(r.products||[]).length])), nw=JSON.stringify(d.rows.map(r=>[r.id,r.status,r.result_note,r.awaiting,(r.thread||[]).length,(r.products||[]).length])); const first=!DECLIVE; DECLIVE=true; const lr=JSON.stringify(d.lastRun||null)!==JSON.stringify(DECRUN); DECRUN=d.lastRun||null; if(cur!==nw||first||lr){ DEC=d.rows; decBadge(); const ae=document.activeElement; if((curId==='home'||(curId||'').indexOf('decisions')===0)&&!(ae&&ae.matches&&ae.matches('[data-dnote]'))&&!MICON) draw(); } } }
   else if(d.action==='decide'){ if(d.id) delete decBusy[d.id]; else decBusy={}; if(d.ok){ const r=DEC.find(x=>x.id===d.id); if(r){r.status=d.status; r.decided_at=new Date().toISOString(); if(d.thread) r.thread=d.thread; r.awaiting=d.awaiting||null;} delete DDRAFT[d.id]; decMsg={acknowledged:'Acknowledged. It stays on the list and Veronica reads your note at the next run.',approved:'Approved. The bot will apply it on its next run.',seen:'Marked as seen.',cancelled:'Cancelled. Nothing was changed.',revert_requested:'Revert requested. The bot will undo it on its next run.'}[d.status]||'Rejected.'; } else decMsg='Not saved: '+(d.error||'error'); decBadge(); draw(); }
   else if(d.action==='mic_start'){ const id=d.id; if(d.text){ DDRAFT[id]=((DDRAFT[id]||'')+(DDRAFT[id]?' ':'')+d.text).trim(); const el=document.querySelector('[data-dnote="'+id+'"]'); if(el) el.value=DDRAFT[id]; } if(d.error){ MICON=null; decMsg=(d.error==='not-allowed'||d.error==='service-not-allowed')?'Microphone is blocked. Click the lock icon in the address bar, allow the microphone for this site, then try again.':d.error==='unsupported'?'This browser has no voice typing. Use the microphone key on your phone keyboard.':d.error==='no-speech'?'Did not hear anything. Tap the mic and try again.':'Voice typing stopped ('+d.error+').'; draw(); } else if(d.ended){ if(MICON===id){ MICON=null; draw(); } } }
   else if(d.action==='note'){ if(d.id) delete decBusy[d.id]; if(d.ok){ const r=DEC.find(x=>x.id===d.id); if(r){r.thread=d.thread; r.awaiting='agent';} delete DDRAFT[d.id]; decMsg='Note saved. It will be reviewed at the next run.'; } else decMsg='Not saved: '+(d.error||'error'); draw(); }
@@ -632,16 +645,48 @@ function decCard(r){
   const AP={simar:'Approver: Simar',veronica:'Approver: Veronica',both:'Approver: Simar + Veronica'};const apv=r.approver?`<span class="chip" style="background:${r.approver==='simar'?'#7a4a1f':r.approver==='veronica'?'#4b3a7a':'#2f5b4f'};color:#fff">${AP[r.approver]||''}</span>`:'';
   return `<div class="card dcard"><div class="dh"><span class="chip">${esc(r.bot)}</span>${apv}${risk}</div><div class="dt">${esc(r.title)}</div>${r.why?`<div class="dd"><b>Why:</b> ${esc(r.why)}</div>`:''}${r.change_detail?`<div class="dd"><b>What changes:</b> ${esc(r.change_detail)}</div>`:''}${prods}${undo}${q}${act}${wait}${th}</div>`;
 }
+const BOARDS=[
+ {id:'google-ads',name:'Google Ads',sub:'Ads bot',re:/google ads/i},
+ {id:'seo',name:'SEO',sub:'Veronica',re:/veronica|seo/i},
+ {id:'meta-ads',name:'Meta Ads',sub:'Facebook and Instagram'},
+ {id:'stock',name:'Stock and Restock',sub:'Sold out, low stock'},
+ {id:'pricing',name:'Pricing and Profit',sub:'Clearance, margins'},
+ {id:'local',name:'Local and Reviews',sub:'Google Business, stores'},
+ {id:'tracking',name:'Tracking and Orders',sub:'Conversions, attribution'},
+ {id:'social',name:'Social',sub:'Posts and content'}
+];
+function boardOf(r){ const t=(r.bot||'')+' '+(r.area||''); const b=BOARDS.find(x=>x.re&&x.re.test(t)); return b?b.id:'other'; }
+function boardList(){ const o=DEC.some(r=>boardOf(r)==='other'); return o?BOARDS.concat([{id:'other',name:'Other',sub:'Unsorted'}]):BOARDS; }
+const isRed=r=>r.awaiting==='owner'||(r.risk!=='info'&&r.risk!=='low');
+function cnt(list){ const o=list.filter(r=>r.status==='pending'||(r.status==='acknowledged'&&r.awaiting==='owner')); const red=o.filter(isRed).length; return {red:red,yel:o.length-red,all:o.length}; }
+function dotsHtml(c){ return `<span class="dots">${c.red?`<span class="bdot red" title="${c.red} need your decision">${c.red}</span>`:''}${c.yel?`<span class="bdot yel" title="${c.yel} for your info">${c.yel}</span>`:''}</span>`; }
+function decCrumbs(parts){ return `<div class="crumbs"><a href="#home">Home</a> ${parts.map(p=>`<span>›</span> ${p[1]?`<a href="#${p[1]}">${p[0]}</a>`:`<b>${p[0]}</b>`}`).join(' ')}</div><div class="filters" style="margin-top:10px">${navBtns()}</div>`; }
 function decisionsView(){
-  const p=decPend(), appr=DEC.filter(r=>r.status==='approved'||r.status==='revert_requested'), ack=DEC.filter(r=>r.status==='acknowledged'&&r.awaiting!=='owner'), rest=DEC.filter(r=>['rejected','applied','failed','seen','cancelled','reverted'].includes(r.status));
-  const sec=(t,a,empty)=>`<h3 style="margin:18px 0 8px">${t} · ${a.length}</h3>${a.length?a.map(decCard).join(''):`<div class="mute small">${empty}</div>`}`;
-  return `<div class="crumbs"><a href="#home">Home</a> <span>›</span> <b>Decisions</b></div><div class="filters" style="margin-top:10px">${navBtns()}</div>
-   <h1 style="margin:10px 0 4px">Decisions</h1><p class="sub">Your bots suggest. You approve, reject or acknowledge here, and can add a note or speak your answer. Nothing changes in your ad accounts until you approve.${DECLIVE?'':' <b>(sample)</b>'}</p>
-   <p class="mute small" style="margin:0 0 6px">${DECRUN?'Last bot run: '+esc(new Date(DECRUN.ran_at).toLocaleString('en-AU',{weekday:'short',hour:'2-digit',minute:'2-digit'}))+(DECRUN.summary?' · '+esc(DECRUN.summary):''):'The bot has not run yet.'} · Runs at about 8:15am, 3:15pm and 10:15pm. Next: ${nextRun()}.</p>
-   ${decMsg?`<p class="note" role="status">${esc(decMsg)}</p>`:''}
-   ${sec('Waiting for you',p,'Nothing waiting. The bots have no new suggestions.')}${ack.length?sec('Acknowledged, kept on the list',ack,''):''}${sec('With the bot, waiting for its next run',appr,'None.')}${rest.length?sec('History',rest,''):''}`;
+  const h=curId||'decisions';
+  if(h==='decisions/boards') return boardsView();
+  if(h.indexOf('decisions/b/')===0) return boardView(h.slice(12));
+  const c=cnt(DEC);
+  return decCrumbs([['Decisions']])+`<h1 style="margin:10px 0 4px">Decisions</h1><p class="sub">Your bots suggest. You answer here and it clears down.${DECLIVE?'':' <b>(sample)</b>'}</p>
+   <div class="grid boards"><a class="tile sq" href="#decisions/boards" aria-label="Boards, ${c.red} need a decision, ${c.yel} for your info"><span class="go" aria-hidden="true">›</span><div><div class="nm">Boards</div><div class="sb">One tile per bot area</div></div>${dotsHtml(c)}</a></div>`;
 }
-function decBanner(){const n=decPend().length; if(!n) return ''; return `<a class="tile prog" href="#decisions" aria-label="${n} decisions waiting for you"><div class="decn" style="font-size:22px;line-height:44px;min-width:44px;margin:0">${n}</div><div style="flex:1;min-width:200px"><div style="font:700 clamp(18px,3vw,22px)/1.15 var(--display)">${n} decision${n>1?'s':''} waiting for you</div><div class="mute small">Your bots have suggestions. Approve or reject them here.</div></div><span class="go" aria-hidden="true">›</span></a>`}
+function boardsView(){
+  const L=boardList();
+  return decCrumbs([['Decisions','decisions'],['Boards']])+`<h1 style="margin:10px 0 4px">Boards</h1><p class="sub">Open a board to see what needs fixing. <span class="bdot red" style="min-width:20px;height:20px;font-size:11px"></span> needs your decision, <span class="bdot yel" style="min-width:20px;height:20px;font-size:11px"></span> for your info.</p>
+   <div class="grid boards">${L.map(b=>{const rows=DEC.filter(r=>boardOf(r)===b.id), c=cnt(rows); return `<a class="tile sq${rows.length?'':' empty'}" href="#decisions/b/${b.id}" aria-label="${esc(b.name)}, ${c.red} need a decision, ${c.yel} for your info"><span class="go" aria-hidden="true">›</span><div><div class="nm">${esc(b.name)}</div><div class="sb">${rows.length?esc(b.sub):'Empty for now'}</div></div>${dotsHtml(c)}</a>`}).join('')}</div>`;
+}
+function boardView(id){
+  const b=boardList().find(x=>x.id===id);
+  if(!b) return boardsView();
+  const rows=DEC.filter(r=>boardOf(r)===id);
+  const p=rows.filter(r=>r.status==='pending'||(r.status==='acknowledged'&&r.awaiting==='owner')), appr=rows.filter(r=>r.status==='approved'||r.status==='revert_requested'), ack=rows.filter(r=>r.status==='acknowledged'&&r.awaiting!=='owner'), rest=rows.filter(r=>['rejected','applied','failed','seen','cancelled','reverted'].includes(r.status));
+  const sec=(t,a,empty)=>`<h3 style="margin:18px 0 8px">${t} · ${a.length}</h3>${a.length?a.map(decCard).join(''):`<div class="mute small">${empty}</div>`}`;
+  return decCrumbs([['Decisions','decisions'],['Boards','decisions/boards'],[esc(b.name)]])+`<h1 style="margin:10px 0 4px">${esc(b.name)}</h1>
+   <p class="mute small" style="margin:0 0 6px">${DECRUN?'Last bot run: '+esc(new Date(DECRUN.ran_at).toLocaleString('en-AU',{weekday:'short',hour:'2-digit',minute:'2-digit'}))+(DECRUN.summary?' · '+esc(DECRUN.summary):''):'The bot has not run yet.'} · Next: ${nextRun()}.</p>
+   ${decMsg?`<p class="note" role="status">${esc(decMsg)}</p>`:''}
+   ${rows.length?'':'<div class="mute small" style="margin-top:14px">Nothing here yet. This board is ready for its bot to add findings.</div>'}
+   ${rows.length?sec('Waiting for you',p,'Nothing waiting on this board.'):''}${ack.length?sec('Acknowledged, kept on the list',ack,''):''}${appr.length?sec('With the bot, waiting for its next run',appr,''):''}${rest.length?sec('History',rest,''):''}`;
+}
+function decBanner(){const c=cnt(DEC); return `<a class="tile dban" href="#decisions" aria-label="Decisions: ${c.red} need a decision, ${c.yel} for your info. Open"><div style="min-width:0"><div style="font:700 clamp(18px,3vw,22px)/1.15 var(--display)">Decisions</div><div class="mute small">${c.all?'Your bots have findings. Open to answer them.':'Nothing waiting. Open to see the boards.'}</div></div><div style="display:flex;gap:12px;align-items:center">${dotsHtml(c)}<span class="mute" style="font-size:20px" aria-hidden="true">›</span></div></a>`}
 function decBadge(){const n=decPend().length, b=document.getElementById('decn'); if(b){b.textContent=n; b.hidden=!n;}}
 function loadDec(){ if(!INHUB) return; try{parent.postMessage({type:'cc-q',action:'decisions',req:'d'},'*')}catch(e){} }
 if(INHUB){ loadDec(); setInterval(loadDec,15000); }
@@ -1058,7 +1103,7 @@ function flView(){
 /* ---------- routing ---------- */
 function draw(){
   stopRec();
-  const isMap=curId==='map', isProg=curId==='progress', isDec=curId==='decisions';
+  const isMap=curId==='map', isProg=curId==='progress', isDec=(curId||'').indexOf('decisions')===0;
   document.getElementById('tab-map').classList.toggle('on',isMap);
   document.getElementById('tab-home').classList.toggle('on',!isMap&&!isProg&&!isDec);
   document.getElementById('tab-dec').classList.toggle('on',isDec);
@@ -1071,13 +1116,13 @@ function draw(){
 let fwdStack=[], navKind=null;
 let cur=''; try{cur=decodeURIComponent((location.hash||'').slice(1));}catch(e){}
 function nav(h){ cur=h; try{ if(window.top===window) history.replaceState(null,'','#'+h); }catch(e){} route(); }
-function backTarget(){ if(!curId||curId==='home') return null; if(curId==='map'||curId==='progress'||curId==='decisions'||MIS[curId]) return 'home'; return trail.length>1?trail[trail.length-2]:'home'; }
+function backTarget(){ if(!curId||curId==='home') return null; if(curId.indexOf('decisions/b/')===0) return 'decisions/boards'; if(curId==='decisions/boards') return 'decisions'; if(curId==='map'||curId==='progress'||curId==='decisions'||MIS[curId]) return 'home'; return trail.length>1?trail[trail.length-2]:'home'; }
 function updateNav(){}
 function navBtns(){ return `<button type="button" class="btn" data-nav="back" aria-label="Back one level" ${backTarget()?'':'disabled'}>‹ Back</button><button type="button" class="btn" data-nav="fwd" aria-label="Forward" ${fwdStack.length?'':'disabled'}>Forward ›</button>`; }
 function route(){
   if(navKind==='keep') navKind=null; else fwdStack=[];
   const h=cur;
-  const id=(h==='map'||h==='progress'||h==='decisions'||N[h]||MIS[h])?h:'home';
+  const id=(h==='map'||h==='progress'||h.indexOf('decisions')===0||N[h]||MIS[h])?h:'home';
   if(N[id]){
     bump(id);
     let t;
