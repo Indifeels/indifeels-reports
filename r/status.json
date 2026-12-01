@@ -81,10 +81,10 @@
   "reason": ""
  },
  "order-source": {
-  "at": "2026-12-01T06:00+11:00",
-  "code_sha": "e6b6ad050f9b8d4325a56d1564b8553c7b135352",
+  "at": "2026-12-01T14:01+11:00",
+  "code_sha": "a3453544845cc2039e845c06358b4e5628781b4c",
   "data_through": null,
-  "last_ok": "2026-12-01T06:00+11:00",
+  "last_ok": "2026-12-01T14:01+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
