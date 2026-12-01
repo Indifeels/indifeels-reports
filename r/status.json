@@ -108,10 +108,10 @@
   "reason": ""
  },
  "profit-flow": {
-  "at": "2026-12-02T00:01+11:00",
-  "code_sha": "c224c9741009bfe99624d0c5b04b1b19fed9a04e",
+  "at": "2026-12-02T06:01+11:00",
+  "code_sha": "1c20e9dbc38e81b6714fc0af91be3fc53173e561",
   "data_through": null,
-  "last_ok": "2026-12-02T00:01+11:00",
+  "last_ok": "2026-12-02T06:01+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
