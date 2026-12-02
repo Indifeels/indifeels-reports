@@ -144,13 +144,13 @@
   "reason": ""
  },
  "seo-report": {
-  "at": "2026-11-30T06:01+11:00",
-  "code_sha": "bab9378825893783c37d240beca823feccd298d2",
+  "at": "2026-12-03T05:58+11:00",
+  "code_sha": "1186e92b29ac193b8066c4bdc0113ae6ff684686",
   "data_through": null,
   "last_ok": "2026-11-15T23:41+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": false,
-  "reason": "Semrush info call reported 100 units (cost rule); refresh stopped"
+  "reason": "Semrush cost rule: backlinks_overview charged 40 units; refresh stopped, no data published"
  },
  "social-push": {
   "at": "2026-11-17T14:12+11:00",
