@@ -54,10 +54,10 @@
   "reason": ""
  },
  "google-scorecard": {
-  "at": "2026-12-02T05:57+11:00",
-  "code_sha": "604c2c776f5b70362c7a984ac63f17eea8dad80f",
+  "at": "2026-12-03T05:57+11:00",
+  "code_sha": "1186e92b29ac193b8066c4bdc0113ae6ff684686",
   "data_through": null,
-  "last_ok": "2026-12-02T05:57+11:00",
+  "last_ok": "2026-12-03T05:57+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
