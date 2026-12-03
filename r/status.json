@@ -162,13 +162,13 @@
   "reason": ""
  },
  "stock": {
-  "at": "2026-12-03T15:01+11:00",
-  "code_sha": "6d21dc9682bf761a904b90d5dd8380a3a553593f",
+  "at": "2026-12-03T17:00+11:00",
+  "code_sha": "1b5640491909633e11b3246e5841d00414bb592d",
   "data_through": null,
-  "last_ok": "2026-12-03T13:48+11:00",
+  "last_ok": "2026-12-03T17:00+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
-  "ok": false,
-  "reason": "Order-triggered stock refresh failed: The read operation timed out. Fix: check the SHOPIFY_TOKEN secret and the Actions log."
+  "ok": true,
+  "reason": ""
  },
  "stock-take": {
   "at": "2026-11-26T09:43+11:00",
