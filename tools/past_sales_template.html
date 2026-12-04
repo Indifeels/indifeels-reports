@@ -63,8 +63,8 @@ td.c{font-weight:700;color:#101214;border-bottom:2px solid #141517;border-right:
 td.c.dk{color:#f5f5f6}
 td.est{color:#8f95a8;font-style:italic;font-weight:600;background:#202226}
 tfoot tr.estrow td{background:linear-gradient(180deg,#2c2640,#1d1a2b);color:#d9c8ff;font-style:italic}
-td.two{box-shadow:inset 0 0 0 2px #ffb347;position:relative}
-td.two::before{content:"2S";position:absolute;top:2px;left:3px;font:800 .5rem var(--body);padding:0 3px;border-radius:4px;background:#ffb347;color:#101214;letter-spacing:.03em}
+td.two{position:relative}
+td.two::after{content:"★";position:absolute;right:3px;bottom:1px;font-size:.6rem;line-height:1;color:#ffb347;text-shadow:0 0 2px rgba(0,0,0,.55)}
 thead th small{display:block;font:700 .58rem var(--body);opacity:.8;letter-spacing:.02em}
 td.na{color:#5b5d63;font-weight:500;border-bottom:2px solid #141517;border-right:2px solid #141517}
 td.part::after{content:"*";margin-left:1px}
@@ -74,7 +74,7 @@ tfoot td{position:sticky;bottom:0;background:linear-gradient(180deg,#34353a,#222
 tfoot td:first-child{background:#2a2b2f;color:#ffd23f}
 tfoot td.gt{background:linear-gradient(135deg,#ff4d8d,#ff9d5c);color:#101214}
 .note{margin:12px 4px 2px;font-size:.76rem;color:#9a9ca2}
-.tg2{margin-left:14px;color:#ffb347;font-weight:700}.tg2 b{background:#ffb347;color:#101214;border-radius:4px;padding:0 4px;font-size:.66rem}
+.tg2{margin-left:14px;color:#ffb347;font-weight:700}
 .leg{display:flex;align-items:center;gap:8px;margin:10px 4px 0;font-size:.74rem;color:#bec0c5}.leg i{flex:1;height:9px;border-radius:99px;max-width:240px}
 @media (min-width:640px){th,td{padding:11px 12px;font-size:.92rem;min-width:78px}.box{padding:18px}}
 </style></head><body>
@@ -93,7 +93,7 @@ tfoot td.gt{background:linear-gradient(135deg,#ff4d8d,#ff9d5c);color:#101214}
 
   <section class="box"><h2 class="ptitle"><span id="tt"></span><b id="tm"></b></h2>
     <div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
-    <div class="leg"><span>Low</span><i id="lg"></i><span>High</span><span class="tg2"><b>2S</b> = two stores (5 Aug 2024 to 31 Jan 2026)</span></div>
+    <div class="leg"><span>Low</span><i id="lg"></i><span>High</span><span class="tg2">★ = two stores (5 Aug 2024 to 31 Jan 2026)</span></div>
     <p class="note" id="note"></p>
   </section>
 </div>
@@ -196,7 +196,7 @@ function render(){
   var mx=Math.max.apply(null,all.concat([1])),mn=Math.min.apply(null,all.concat([mx]));
   function tOf(v){return mx===mn?.5:Math.pow(Math.max(0,(v-mn)/(mx-mn)),.8)}
 
-  var h='<tr><th>Month</th>'+cols.map(function(c){var tw=c.cells.filter(function(x){return !x.none&&two(x.k)}).length;return'<th style="background:'+gradHead(c.yr)+'">'+c.label+(tw?'<small>2 stores · '+tw+' mo</small>':'')+'</th>'}).join("")+'<th class="tot">Total</th></tr>';
+  var h='<tr><th>Month</th>'+cols.map(function(c){return'<th style="background:'+gradHead(c.yr)+'">'+c.label+'</th>'}).join("")+'<th class="tot">Total</th></tr>';
   document.getElementById("th").innerHTML=h;
 
   var rowsHtml="",ci;
