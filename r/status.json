@@ -98,6 +98,15 @@
   "ok": true,
   "reason": ""
  },
+ "past-sales": {
+  "at": "2026-12-05T01:09+11:00",
+  "code_sha": "3f7fc8b8ebb065852124cfd4ed30b8551d2f5179",
+  "data_through": null,
+  "last_ok": "2026-12-05T01:09+11:00",
+  "manifest_version": "2026-11-27.seo-tracker.1",
+  "ok": true,
+  "reason": ""
+ },
  "procurement": {
   "at": "2026-11-11T14:28+11:00",
   "code_sha": "e13ec0a60caaf7eec789c2db127f58c1690cd41f",
