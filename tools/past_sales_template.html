@@ -134,24 +134,40 @@ function ramp(t){t=Math.max(0,Math.min(1,t));var L=88-t*54,S=78+t*6;return hsl(2
 function hsl(h,s,l){s/=100;l/=100;var a=s*Math.min(l,1-l);function f(n){var k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))}return[f(0),f(8),f(4)]}
 function lum(c){return(.299*c[0]+.587*c[1]+.114*c[2])/255}
 
-/* seasonal forecast for the year in progress: based only on 2025 and 2026 (FY25, FY26), the two-store years, not the start-up years */
+/* forecast for the year in progress, built from orders and AOV separately and multiplied:
+   - base years: 2025 and 2026 (FY25, FY26), not the start-up years
+   - orders: each month = base-year average for that month x current level (half all months so far, half last 3 months)
+   - AOV: each month = base-year AOV for that month x current AOV level (same all-months / last-3-months mix)
+   - running month: orders at its own daily pace so far, AOV blended with the expected AOV */
 function forecast(cols){
   var cur=cols[cols.length-1];if(!cur)return null;
   var k=0;cur.cells.forEach(function(x,i){if(!x.none&&!x.part)k=i+1});
   if(!cur.cells.some(function(x){return x.part})||k<1)return null;
   var prev=cols.slice(0,-1).filter(function(c){return(c.yr===2025||c.yr===2026)&&c.cells.every(function(x){return !x.none&&!x.part})});
   if(!prev.length)return null;
-  var out={k:k,years:prev.map(function(c){return c.label}),cells:[],t:{}};
-  ["n","s","h"].forEach(function(f){
-    var sh=0,ms=[];for(var i=0;i<12;i++)ms.push(0);
-    prev.forEach(function(c){var tot=0;c.cells.forEach(function(x){tot+=x.c[f]});if(!(tot>0))return;var a=0;c.cells.forEach(function(x,i){if(i<k)a+=x.c[f];ms[i]+=x.c[f]/tot/prev.length});sh+=a/tot/prev.length});
-    var ytd=0;for(var i=0;i<k;i++)ytd+=cur.cells[i].c[f];
-    var est=sh>0?ytd/sh:0;out.t[f]=est;
-    for(var i=0;i<12;i++){if(!out.cells[i])out.cells[i]={};out.cells[i][f]=est*ms[i]}
-    /* running month: use its own daily pace so far (to yesterday) instead of the seasonal guess */
-    var el=+TODAY.slice(8)-1,dm=new Date(+TODAY.slice(0,4),+TODAY.slice(5,7),0).getDate();
-    if(el>=1&&cur.cells[k]&&cur.cells[k].c){var rr=cur.cells[k].c[f]/el*dm;out.t[f]+=rr-out.cells[k][f];out.cells[k][f]=rr}
-  });
+  var bn=[],bs=[],bh=[],i,j;
+  for(i=0;i<12;i++){var a=0,b=0,h=0;prev.forEach(function(c){a+=c.cells[i].c.n;b+=c.cells[i].c.s;h+=c.cells[i].c.h});bn.push(a/prev.length);bs.push(b/prev.length);bh.push(h/prev.length)}
+  var r3=Math.max(0,k-3);
+  function sm(arr,f,t){var x=0;for(var q=f;q<t;q++)x+=arr[q];return x}
+  function cs(f,field){var x=0;for(var q=f.a;q<f.b;q++)x+=cur.cells[q].c[field];return x}
+  var yN=cs({a:0,b:k},"n"),yS=cs({a:0,b:k},"s"),rN=cs({a:r3,b:k},"n"),rS=cs({a:r3,b:k},"s"),rH=cs({a:r3,b:k},"h");
+  function mix(all,rec){return(all+rec)/2}
+  var lvN=mix(yN/(sm(bn,0,k)||1),rN/(sm(bn,r3,k)||1));
+  var baov=function(f,t){var n=sm(bn,f,t),s=sm(bs,f,t);return n>0?s/n:0};
+  var lvA=mix(yN>0&&baov(0,k)>0?(yS/yN)/baov(0,k):1,rN>0&&baov(r3,k)>0?(rS/rN)/baov(r3,k):1);
+  var hr=rS>0?rH/rS:0;
+  var out={k:k,years:prev.map(function(c){return c.label}),cells:[],t:{n:0,s:0,h:0},lvN:lvN,lvA:lvA};
+  var el=+TODAY.slice(8)-1,dm=new Date(+TODAY.slice(0,4),+TODAY.slice(5,7),0).getDate();
+  for(i=0;i<12;i++){
+    var n,s2,h2;
+    if(i<k){var c=cur.cells[i].c;n=c.n;s2=c.s;h2=c.h}
+    else{
+      var aov=bn[i]>0?bs[i]/bn[i]*lvA:0;n=bn[i]*lvN;
+      if(i===k&&cur.cells[k]&&cur.cells[k].c){var cc=cur.cells[k].c;
+        if(el>=1){n=cc.n/el*dm;var w=cc.n;aov=cc.n>0?(cc.n*(cc.s/cc.n)+30*aov)/(cc.n+30):aov}
+        n=Math.max(n,cc.n)}
+      s2=n*aov;h2=s2*hr}
+    out.cells.push({n:n,s:s2,h:h2});out.t.n+=n;out.t.s+=s2;out.t.h+=h2}
   return out;
 }
 
@@ -196,7 +212,7 @@ function render(){
   tiles(cols,m,gt,FC);chart(cols,m,FC);
 
   var first=cols.length?cols[0]:null,partial=cols.length&&cols[cols.length-1].cells.some(function(x){return x.part});
-  document.getElementById("note").textContent="Orders are counted by the date they were placed (Melbourne time), cancelled and test orders left out. Sales are order totals after refunds, GST included"+(ST.s==="ex"?", with shipping taken out":", shipping included")+". AOV = sales ÷ orders. Colours compare every month in the table."+(partial?" * Month in progress, not used for the colour scale.":"")+(FC?" ~ Estimate: this year's total = months done ÷ the share of a full year that "+FC.years.join(", ")+" had reached by the same month (average), split across months by their usual pattern; the running month uses its own daily pace so far. A guide, not a promise.":"")+(first&&first.cells.some(function(x){return x.none&&x.k<FIRST})?" – = before the first order or not happened yet.":"");
+  document.getElementById("note").textContent="Orders are counted by the date they were placed (Melbourne time), cancelled and test orders left out. Sales are order totals after refunds, GST included"+(ST.s==="ex"?", with shipping taken out":", shipping included")+". AOV = sales ÷ orders. Colours compare every month in the table."+(partial?" * Month in progress, not used for the colour scale.":"")+(FC?" ~ Estimate: built from orders × AOV: each remaining month = what "+FC.years.join(" and ")+" did that month, scaled to this year's current order level and AOV level (all months so far and the last 3 months, equally weighted); the running month uses its own daily pace. A guide, not a promise.":"")+(first&&first.cells.some(function(x){return x.none&&x.k<FIRST})?" – = before the first order or not happened yet.":"");
 }
 function gradHead(i){var cs=["#ff6fa5,#ff9d5c","#35d0e6,#7a93ff","#ffd23f,#ff9d5c","#3ddc84,#35d0e6","#b87dff,#ff6fa5","#ff9d5c,#ffd23f","#7a93ff,#b87dff"];return"linear-gradient(135deg,"+cs[i%cs.length]+")"}
 
