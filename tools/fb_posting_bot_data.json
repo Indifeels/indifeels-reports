@@ -73,7 +73,7 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-04",
-   "sessions": 0,
+   "sessions": 2,
    "orders": 0
   },
   {
@@ -88,7 +88,7 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-04",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0
   },
   {
@@ -97,7 +97,7 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-04",
-   "sessions": 0,
+   "sessions": 2,
    "orders": 0
   },
   {
@@ -106,7 +106,7 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-04",
-   "sessions": 0,
+   "sessions": 3,
    "orders": 0
   },
   {
@@ -134,7 +134,9 @@
    "code": "m409",
    "name": "Punjabi community In Geelong",
    "result": "Pending admin approval",
-   "note": ""
+   "note": "",
+   "sessions": 1,
+   "orders": 0
   },
   {
    "code": "m410",
@@ -167,7 +169,9 @@
    "code": "m414",
    "name": "Punjabi Community in Melbourne",
    "result": "Pending moderator approval",
-   "note": ""
+   "note": "",
+   "sessions": 2,
+   "orders": 0
   },
   {
    "code": "m415",
@@ -194,7 +198,9 @@
    "code": "m418",
    "name": "Hoppers Crossing Indians In Melbourne",
    "result": "Pending admin approval",
-   "note": ""
+   "note": "",
+   "sessions": 2,
+   "orders": 0
   },
   {
    "code": "m419",
@@ -232,7 +238,7 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-04",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0
   },
   {
@@ -283,7 +289,7 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-04",
-   "sessions": 0,
+   "sessions": 3,
    "orders": 0
   },
   {
