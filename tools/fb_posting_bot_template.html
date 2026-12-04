@@ -20,7 +20,7 @@ h2{font:600 16px "Space Grotesk",system-ui,sans-serif;margin:0 0 10px}
 .pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;margin-left:6px}
 .ok{background:color-mix(in srgb,var(--g) 16%,transparent);color:var(--g)}.wait{background:color-mix(in srgb,var(--y) 16%,transparent);color:var(--y)}.bad{background:color-mix(in srgb,var(--r) 16%,transparent);color:var(--r)}
 table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mute);font-weight:500}
-.mono{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}.dg{background:var(--g)}.dy{background:var(--y)}.dr{background:var(--r)}.dn{background:var(--mute);opacity:.5}.mono{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all}
 a{color:var(--accent)}
 @media(max-width:560px){.ph{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -32,7 +32,7 @@ a{color:var(--accent)}
 <div class="card"><h2>Photos in posting order</h2><div class="ph" id="ph"></div></div>
 <div class="card"><h2>Caption template</h2><div class="cap" id="cap"></div><p class="sub" style="margin:8px 0 0">Each group swaps its own code into the link. Example: <span class="mono" id="ex"></span></p></div>
 <div class="card"><h2>Tracking</h2><table id="trk"></table></div>
-<div class="card"><h2 id="bh"></h2><table id="grp"></table></div>
+<div class="card"><h2 id="bh"></h2><p class="sub" id="rule" style="margin:0 0 8px"></p><table id="grp"></table></div>
 </div>
 <script id="data" type="application/json">__DATA__</script>
 <script>
@@ -45,7 +45,13 @@ $("prof").innerHTML='<a href="'+esc(D.profile.url)+'" target="_blank" rel="noope
 $("ph").innerHTML=D.photos.map(function(p,i){return'<div><img src="'+esc(p.i)+'?width=240" alt="" loading="lazy"><a href="'+esc(p.u)+'" target="_blank" rel="noopener">'+(i+1)+'. '+esc(p.t)+'</a><div class="m">$'+p.p+' · '+esc(p.role)+'</div></div>'}).join("");
 $("cap").textContent=D.caption;$("ex").textContent=D.link_example;
 $("trk").innerHTML=D.tracking.map(function(t){var c=/Working/.test(t[1])?"ok":/Unavailable/.test(t[1])?"bad":"wait";return'<tr><td>'+esc(t[0])+'</td><td><span class="pill '+c+'">'+esc(t[1])+'</span></td></tr>'}).join("");
-$("bh").textContent="Today's batch ("+D.groups.length+" groups)";
-$("grp").innerHTML='<tr><th>Code</th><th>Group</th><th>Result</th><th>Note</th></tr>'+D.groups.map(function(g){return'<tr><td class="mono">'+esc(g.code)+'</td><td>'+esc(g.name)+'</td><td>'+(g.result?'<span class="pill '+(g.result==="Y"?"ok":"bad")+'">'+esc(g.result)+'</span>':'<span style="color:var(--mute)">—</span>')+'</td><td>'+esc(g.note)+'</td></tr>'}).join("")+D.deferred.map(function(g){return'<tr><td class="mono">'+esc(g.code)+'</td><td>'+esc(g.name)+'</td><td><span class="pill wait">Deferred</span></td><td>'+esc(g.day)+'</td></tr>'}).join("");
+function days(d){return d?Math.floor((Date.now()-new Date(d+"T00:00:00+11:00"))/864e5):0}
+function rag(g){if(g.result!=="Y")return["n","Not live"];var s=g.sessions||0,o=g.orders||0,dl=days(g.live);if(o>0||s>=10)return["g","Performing"];if(s>0)return["y","Some traffic"];if(dl>=3)return["r","No traffic"];return["n","Too early"]}
+var all=D.groups.concat(D.more||[]);
+var cnt={g:0,y:0,r:0};all.forEach(function(g){var r=rag(g)[0];if(cnt[r]!=null)cnt[r]++});
+$("bh").textContent="Group tracking ("+all.length+" groups)";
+$("grp").innerHTML='<tr><th>Code</th><th>Group</th><th>Status</th><th>Sessions</th><th>Orders</th><th>Performance</th><th>Link</th></tr>'+all.map(function(g){var r=rag(g);var st=g.result?(g.result==="Y"?'<span class="pill ok">Live</span>':'<span class="pill '+(/Pending/.test(g.result)?"wait":"bad")+'">'+esc(g.result)+'</span>'):'<span style="color:var(--mute)">—</span>';return'<tr><td class="mono">'+esc(g.code)+'</td><td>'+esc(g.name)+'</td><td>'+st+'</td><td>'+(g.result==="Y"?(g.sessions||0):"–")+'</td><td>'+(g.result==="Y"?(g.orders||0):"–")+'</td><td><span class="dot d'+r[0]+'"></span>'+r[1]+'</td><td class="mono">r1-'+esc(g.code)+'</td></tr>'}).join("")+D.deferred.map(function(g){return'<tr><td class="mono">'+esc(g.code)+'</td><td>'+esc(g.name)+'</td><td><span class="pill wait">Deferred</span></td><td>–</td><td>–</td><td><span class="dot dn"></span>Not live</td><td>'+esc(g.day)+'</td></tr>'}).join("");
+$("sum").innerHTML+=[["Green",cnt.g],["Yellow",cnt.y],["Red",cnt.r]].map(function(k){return'<div class="k"><small>'+k[0]+'</small><b>'+k[1]+'</b></div>'}).join("");
+$("rule").textContent="Green = 1+ order or 10+ sessions. Yellow = 1-9 sessions. Red = no sessions 3+ days after going live. Grey = not live or too early.";
 })();
 </script>

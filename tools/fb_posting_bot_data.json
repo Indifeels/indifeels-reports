@@ -6,7 +6,7 @@
  },
  "round": 1,
  "date": "2026-12-04",
- "approved": false,
+ "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
   {
@@ -51,15 +51,15 @@
  "tracking": [
   [
    "Short link redirect",
-   "Working (tested r1-m401, 4 Dec)"
+   "Working (r1-m401 to r1-m458)"
   ],
   [
    "GA4 sessions by group code",
-   "Not yet verified"
+   "Refreshed each daily run (utm_campaign fb_groups_<code>)"
   ],
   [
    "Shopify attributed orders",
-   "Not yet verified"
+   "Refreshed each daily run"
   ],
   [
    "Link clicks",
@@ -70,8 +70,11 @@
   {
    "code": "m401",
    "name": "Tarneit and Truganina Indian Club",
-   "result": "",
-   "note": ""
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-04",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m402",
@@ -82,20 +85,23 @@
   {
    "code": "m403",
    "name": "Punjabi Melbournian",
-   "result": "",
+   "result": "Joined 4 Dec, will post next run",
    "note": ""
   },
   {
    "code": "m404",
    "name": "Indian Community Living in Suburbs of Melbourne",
-   "result": "",
+   "result": "Joined 4 Dec, will post next run",
    "note": ""
   },
   {
    "code": "m405",
    "name": "Craigieburn & Mickleham Indian community",
-   "result": "",
-   "note": ""
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-04",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m406",
@@ -106,7 +112,7 @@
   {
    "code": "m407",
    "name": "Indians In Woodlea-Rockbank",
-   "result": "",
+   "result": "Joined 4 Dec, will post next run",
    "note": ""
   },
   {
@@ -118,7 +124,7 @@
   {
    "code": "m409",
    "name": "Punjabi community In Geelong",
-   "result": "",
+   "result": "Joined 4 Dec, will post next run",
    "note": ""
   },
   {
@@ -130,7 +136,7 @@
   {
    "code": "m411",
    "name": "Wyndham Council Indian Community Group",
-   "result": "",
+   "result": "Joined 4 Dec, will post next run",
    "note": ""
   },
   {
@@ -142,13 +148,13 @@
   {
    "code": "m413",
    "name": "Melton council Indian Community Group",
-   "result": "",
+   "result": "Joined 4 Dec, will post next run",
    "note": ""
   },
   {
    "code": "m414",
    "name": "Punjabi Community in Melbourne",
-   "result": "",
+   "result": "Pending moderator approval",
    "note": ""
   },
   {
