@@ -148,6 +148,9 @@ function forecast(cols){
     var ytd=0;for(var i=0;i<k;i++)ytd+=cur.cells[i].c[f];
     var est=sh>0?ytd/sh:0;out.t[f]=est;
     for(var i=0;i<12;i++){if(!out.cells[i])out.cells[i]={};out.cells[i][f]=est*ms[i]}
+    /* running month: use its own daily pace so far (to yesterday) instead of the seasonal guess */
+    var el=+TODAY.slice(8)-1,dm=new Date(+TODAY.slice(0,4),+TODAY.slice(5,7),0).getDate();
+    if(el>=1&&cur.cells[k]&&cur.cells[k].c){var rr=cur.cells[k].c[f]/el*dm;out.t[f]+=rr-out.cells[k][f];out.cells[k][f]=rr}
   });
   return out;
 }
@@ -193,7 +196,7 @@ function render(){
   tiles(cols,m,gt,FC);chart(cols,m,FC);
 
   var first=cols.length?cols[0]:null,partial=cols.length&&cols[cols.length-1].cells.some(function(x){return x.part});
-  document.getElementById("note").textContent="Orders are counted by the date they were placed (Melbourne time), cancelled and test orders left out. Sales are order totals after refunds, GST included"+(ST.s==="ex"?", with shipping taken out":", shipping included")+". AOV = sales ÷ orders. Colours compare every month in the table."+(partial?" * Month in progress, not used for the colour scale.":"")+(FC?" ~ Estimate: this year's total = months done ÷ the share of a full year that "+FC.years.join(", ")+" had reached by the same month (average), split across months by their usual pattern. A guide, not a promise.":"")+(first&&first.cells.some(function(x){return x.none&&x.k<FIRST})?" – = before the first order or not happened yet.":"");
+  document.getElementById("note").textContent="Orders are counted by the date they were placed (Melbourne time), cancelled and test orders left out. Sales are order totals after refunds, GST included"+(ST.s==="ex"?", with shipping taken out":", shipping included")+". AOV = sales ÷ orders. Colours compare every month in the table."+(partial?" * Month in progress, not used for the colour scale.":"")+(FC?" ~ Estimate: this year's total = months done ÷ the share of a full year that "+FC.years.join(", ")+" had reached by the same month (average), split across months by their usual pattern; the running month uses its own daily pace so far. A guide, not a promise.":"")+(first&&first.cells.some(function(x){return x.none&&x.k<FIRST})?" – = before the first order or not happened yet.":"");
 }
 function gradHead(i){var cs=["#ff6fa5,#ff9d5c","#35d0e6,#7a93ff","#ffd23f,#ff9d5c","#3ddc84,#35d0e6","#b87dff,#ff6fa5","#ff9d5c,#ffd23f","#7a93ff,#b87dff"];return"linear-gradient(135deg,"+cs[i%cs.length]+")"}
 
