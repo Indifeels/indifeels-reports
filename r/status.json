@@ -45,10 +45,10 @@
   "reason": ""
  },
  "fb-posting-bot": {
-  "at": "2026-12-04T13:36+11:00",
-  "code_sha": "b25c596db3452ece8aa04cac46fecdcff949b67e",
+  "at": "2026-12-04T13:39+11:00",
+  "code_sha": "dc67f1830c13924f452a659f7d16cf3ac009d22d",
   "data_through": null,
-  "last_ok": "2026-12-04T13:36+11:00",
+  "last_ok": "2026-12-04T13:39+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
