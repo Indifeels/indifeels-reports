@@ -108,10 +108,10 @@
   "reason": ""
  },
  "past-sales": {
-  "at": "2026-12-05T01:49+11:00",
-  "code_sha": "37750f088986c5497a959ff5e4a2981bb649c943",
+  "at": "2026-12-05T01:53+11:00",
+  "code_sha": "cd6bab15e03cf65b5a4905a5d2bfe15fb355a1ca",
   "data_through": null,
-  "last_ok": "2026-12-05T01:49+11:00",
+  "last_ok": "2026-12-05T01:53+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
