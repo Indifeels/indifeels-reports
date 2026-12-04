@@ -101,6 +101,7 @@ var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"
 var ST={y:"fy",s:"in",m:"s"};
 try{var sv=JSON.parse(localStorage.getItem("ps-st")||"null");if(sv&&sv.y&&sv.s&&sv.m)ST=sv}catch(e){}
 var BY={};ROWS.forEach(function(r){BY[r[0]]={n:r[1],s:r[2],h:r[3]}});
+var TARGET=335000,STRETCH=340000;   // goal for the year in progress (sales incl. shipping)
 var CUR=TODAY.slice(0,7),FIRST=ROWS.length?ROWS[0][0]:CUR;
 
 function money(n){return"$"+Math.round(n).toLocaleString("en-AU")}
@@ -228,14 +229,17 @@ function tiles(cols,m,gt,FC){
     {k:"All time",v:val(gt,m),s:sub(gt),g:"linear-gradient(90deg,#3ddc84,#35d0e6)"}
   ];
   if(FC){var lt=cols[cols.length-1],ev=val(FC.t,m),pv=null,pc=cols[cols.length-2];if(pc)pv=val(pc.t,m);T.splice(1,0,{k:"Projected "+lt.label,v:ev,s:(m==="a"?"":nfmt(FC.t.n)+" orders · ")+"AOV "+money(FC.t.n>0?(FC.t.s-(ST.s==="ex"?FC.t.h:0))/FC.t.n:0)+(pv?" · "+(ev>=pv?"+":"")+Math.round((ev/pv-1)*100)+"% vs "+pc.label:""),g:"linear-gradient(90deg,#b87dff,#35d0e6)"})}
+  if(FC&&m==="s"&&ST.s==="in"){var lt2=cols[cols.length-1],done2=0;for(var q=0;q<FC.k;q++)done2+=lt2.cells[q].c.s;var cm2=lt2.cells[FC.k]&&lt2.cells[FC.k].c?lt2.cells[FC.k].c.s:0,so=done2+cm2,el2=+TODAY.slice(8)-1,dm2=new Date(+TODAY.slice(0,4),+TODAY.slice(5,7),0).getDate(),rem=(11-FC.k)+(dm2-el2)/dm2,need=Math.max(0,TARGET-so)/rem,pace=Math.max(0,FC.t.s-so)/rem,nS=Math.max(0,STRETCH-so)/rem;
+    T.splice(2,0,{k:"Target "+kfmt(TARGET)+" · "+lt2.label,v:need,s:"per month needed for the next "+rem.toFixed(1)+" months · est. pace "+money(pace)+" · "+kfmt(STRETCH)+" needs "+money(nS),g:"linear-gradient(90deg,#3ddc84,#ffd23f)"})}
   document.getElementById("tiles").innerHTML=T.map(function(t){return'<div class="tile"><span class="k">'+t.k+'</span><span class="v" style="--g:'+t.g+'">'+fmtv(t.v,m,true)+'</span><span class="s">'+t.s+'</span></div>'}).join("");
 }
 
 function chart(cols,m,FC){
-  var W=700,H=250,L=8,R=8,T=26,Bm=30,n=cols.length,vals=cols.map(function(c){return val(c.t,m)||0}),est=FC?val(FC.t,m)||0:0,mx=Math.max.apply(null,vals.concat([1,est])),bw=Math.min(70,(W-L-R)/n*.62),step=(W-L-R)/n;
+  var W=700,H=250,L=8,R=8,T=26,Bm=30,n=cols.length,vals=cols.map(function(c){return val(c.t,m)||0}),est=FC?val(FC.t,m)||0:0,tg=(FC&&m==="s"&&ST.s==="in")?TARGET:0,mx=Math.max.apply(null,vals.concat([1,est,tg])),bw=Math.min(70,(W-L-R)/n*.62),step=(W-L-R)/n;
   var pal=[["#ff6fa5","#ff9d5c"],["#35d0e6","#7a93ff"],["#ffd23f","#ff9d5c"],["#3ddc84","#35d0e6"],["#b87dff","#ff6fa5"],["#ff9d5c","#ffd23f"],["#7a93ff","#b87dff"]];
   var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Total by year"><defs>'+pal.map(function(p,i){return'<linearGradient id="bg'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p[0]+'"/><stop offset="1" stop-color="'+p[1]+'"/></linearGradient>'}).join("")+'</defs>';
   [0,.5,1].forEach(function(f){var y=T+(H-T-Bm)*(1-f);s+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/>'});
+  if(tg){var ty=H-Bm-(H-T-Bm)*tg/mx;s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+ty+'" y2="'+ty+'" stroke="#3ddc84" stroke-width="1.6" stroke-dasharray="6 5"/><text class="val" x="'+(L+2)+'" y="'+(ty-5)+'" fill="#3ddc84">Target '+kfmt(tg)+'</text>'}
   cols.forEach(function(c,i){var v=vals[i],bh=(H-T-Bm)*v/mx,x=L+step*i+(step-bw)/2,y=H-Bm-bh,part=c.cells.some(function(z){return z.part});
     if(part&&FC&&est>v){var eh=(H-T-Bm)*est/mx,ey=H-Bm-eh;s+='<rect x="'+x+'" y="'+ey+'" width="'+bw+'" height="'+eh+'" rx="9" fill="url(#bg'+(i%pal.length)+')" opacity=".18" stroke="#f5f5f6" stroke-opacity=".6" stroke-dasharray="5 4"/><text class="val" x="'+(x+bw/2)+'" y="'+(ey-7)+'" text-anchor="middle">Est. '+fmtv(est,m,true)+'</text>'}
     s+='<rect x="'+(x+4)+'" y="'+(y+4)+'" width="'+bw+'" height="'+bh+'" rx="9" fill="#000" opacity=".35"/><rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(bh,2)+'" rx="9" fill="url(#bg'+(i%pal.length)+')"'+(part?' opacity=".8"':'')+'/>'
