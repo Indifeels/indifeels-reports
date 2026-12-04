@@ -54,10 +54,10 @@
   "reason": ""
  },
  "festival-runup": {
-  "at": "2026-12-05T01:27+11:00",
-  "code_sha": "d453538fdb87712ff888f1bb003094b1b22c905c",
+  "at": "2026-12-05T01:37+11:00",
+  "code_sha": "63b420a4f5f2bfd0d01e9e4cd33870fe1c0ca2e4",
   "data_through": null,
-  "last_ok": "2026-12-05T01:27+11:00",
+  "last_ok": "2026-12-05T01:37+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
