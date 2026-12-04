@@ -20,6 +20,7 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,7v
 .tile .v{font-family:var(--display);font-weight:800;font-size:clamp(1.15rem,4.6vw,1.8rem);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tile .s{font-size:.78rem;color:#bec0c5;font-variant-numeric:tabular-nums}
 .tile .s b{font-weight:700}.pos{color:#3ddc84}.neg{color:#ff7b7f}
+.tile.proj{grid-column:1/-1;cursor:default;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:end}.tile.proj:active{transform:none}.tile.proj .k{grid-column:1/-1}.tile.proj .s.r{text-align:right}.tile.proj .cap{grid-column:1/-1;font-size:.72rem;color:#9a9ca2;font-variant-numeric:tabular-nums}
 .box{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px;min-width:0}
 .ptitle{margin:2px 4px 10px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .sc{}
@@ -130,6 +131,11 @@ function renderTiles(){
     b.setAttribute("aria-pressed",sel.mode===q.id&&sel.i===0);
     b.innerHTML='<span class="k">'+q.label+'</span><span class="v">'+money(c.sales)+'</span><span class="s">Net <b class="'+(c.net>=0?"pos":"neg")+'">'+money(c.net)+'</b></span>';
     b.onclick=function(){sel={mode:q.id,i:0};fillValues();save();renderAll()};tilesEl.appendChild(b)});
+  var ms=TODAY.slice(0,8)+"01",ye=addDays(TODAY,-1),nd=dim(TODAY),pj=document.createElement("div");pj.className="tile proj";
+  if(ye>=ms&&ye>=FIRST){var pc=calc(ms,ye),dn=+ye.slice(8),ps=pc.sales/dn*nd,pn=pc.net/dn*nd;
+    pj.innerHTML='<span class="k">Projected this month</span><span class="v">'+money(ps)+'</span><span class="s r">Net <b class="'+(pn>=0?"pos":"neg")+'">'+money(pn)+'</b></span><span class="cap">'+money(pc.sales)+' sold &divide; '+dn+' days &times; '+nd+' days. Today not counted.</span>'}
+  else pj.innerHTML='<span class="k">Projected this month</span><span class="v">&ndash;</span><span class="cap">Needs at least 1 full day this month.</span>';
+  tilesEl.appendChild(pj);
 }
 var COL={G:"#ffb703",F:"#4c6ef5",O:"#12b886",gst:"#9b8cc9",prod:"#f08c4a",ads:"#ffb703",meta:"#6f86ff",fixed:"#ff6b6b",net:"#2fbf71",loss:"#e5484d"};
 function roas(a,b){return b>0?"$"+(a/b).toFixed(2).replace(/\.00$/,"")+" back per $1":"no ad spend"}
