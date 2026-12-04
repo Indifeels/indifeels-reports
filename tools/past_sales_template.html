@@ -102,6 +102,8 @@ var ST={y:"fy",s:"in",m:"s"};
 try{var sv=JSON.parse(localStorage.getItem("ps-st")||"null");if(sv&&sv.y&&sv.s&&sv.m)ST=sv}catch(e){}
 var BY={};ROWS.forEach(function(r){BY[r[0]]={n:r[1],s:r[2],h:r[3]}});
 var TARGET=335000,STRETCH=340000;   // goal for the year in progress (sales incl. shipping)
+/* Simar's own monthly sales estimates (incl. shipping); these replace the model for those months */
+var MANUAL={"2026-12":22000,"2027-01":27000,"2027-02":35000,"2027-03":40000,"2027-04":20000,"2027-05":20000,"2027-06":20000};
 var CUR=TODAY.slice(0,7),FIRST=ROWS.length?ROWS[0][0]:CUR;
 
 function money(n){return"$"+Math.round(n).toLocaleString("en-AU")}
@@ -167,7 +169,10 @@ function forecast(cols){
       if(i===k&&cur.cells[k]&&cur.cells[k].c){var cc=cur.cells[k].c;
         if(el>=1){n=cc.n/el*dm;var w=cc.n;aov=cc.n>0?(cc.n*(cc.s/cc.n)+30*aov)/(cc.n+30):aov}
         n=Math.max(n,cc.n)}
-      s2=n*aov;h2=s2*hr}
+      s2=n*aov;
+      var mk=cur.cells[i].k;if(MANUAL[mk]!=null){out.model=(out.model||0);s2=MANUAL[mk];n=aov>0?s2/aov:n;if(i===k&&cur.cells[k].c)n=Math.max(n,cur.cells[k].c.n)}
+      h2=s2*hr}
+    if(i>=k&&MANUAL[cur.cells[i].k]!=null)out.man=1;
     out.cells.push({n:n,s:s2,h:h2});out.t.n+=n;out.t.s+=s2;out.t.h+=h2}
   return out;
 }
@@ -213,7 +218,7 @@ function render(){
   tiles(cols,m,gt,FC);chart(cols,m,FC);
 
   var first=cols.length?cols[0]:null,partial=cols.length&&cols[cols.length-1].cells.some(function(x){return x.part});
-  document.getElementById("note").textContent="Orders are counted by the date they were placed (Melbourne time), cancelled and test orders left out. Sales are order totals after refunds, GST included"+(ST.s==="ex"?", with shipping taken out":", shipping included")+". AOV = sales ÷ orders. Colours compare every month in the table."+(partial?" * Month in progress, not used for the colour scale.":"")+(FC?" ~ Estimate: built from orders × AOV: each remaining month = what "+FC.years.join(" and ")+" did that month, scaled to this year's current order level and AOV level (all months so far and the last 3 months, equally weighted); the running month uses its own daily pace. A guide, not a promise.":"")+(first&&first.cells.some(function(x){return x.none&&x.k<FIRST})?" – = before the first order or not happened yet.":"");
+  document.getElementById("note").textContent="Orders are counted by the date they were placed (Melbourne time), cancelled and test orders left out. Sales are order totals after refunds, GST included"+(ST.s==="ex"?", with shipping taken out":", shipping included")+". AOV = sales ÷ orders. Colours compare every month in the table."+(partial?" * Month in progress, not used for the colour scale.":"")+(FC?" ~ Estimate: built from orders × AOV: each remaining month = what "+FC.years.join(" and ")+" did that month, scaled to this year's current order level and AOV level (all months so far and the last 3 months, equally weighted); the running month uses its own daily pace. Months with your own estimate (Dec to Jun) use those figures instead. A guide, not a promise.":"")+(first&&first.cells.some(function(x){return x.none&&x.k<FIRST})?" – = before the first order or not happened yet.":"");
 }
 function gradHead(i){var cs=["#ff6fa5,#ff9d5c","#35d0e6,#7a93ff","#ffd23f,#ff9d5c","#3ddc84,#35d0e6","#b87dff,#ff6fa5","#ff9d5c,#ffd23f","#7a93ff,#b87dff"];return"linear-gradient(135deg,"+cs[i%cs.length]+")"}
 
