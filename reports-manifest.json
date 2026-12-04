@@ -586,6 +586,31 @@
       ],
       "supabase_sync": false,
       "schedule_control": "report_schedules"
+    },
+    {
+      "id": "festival-runup",
+      "title": "Festival Run-up",
+      "workflow": "festival-runup.yml",
+      "refresh_times": [
+        "schedule panel"
+      ],
+      "required_env": [
+        "SHOPIFY_TOKEN",
+        "FESTIVAL_RUNUP_KEY"
+      ],
+      "builders": [
+        "tools/festival_runup.py",
+        "tools/festival_runup_template.html",
+        "tools/festival_dates.json",
+        "tools/past_sales.py",
+        "tools/restock_plan.py"
+      ],
+      "outputs": [
+        "r/festival-runup.bin",
+        "r/festival-runup.meta.bin"
+      ],
+      "supabase_sync": false,
+      "schedule_control": "report_schedules"
     }
   ]
 }

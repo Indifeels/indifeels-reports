@@ -1,0 +1,244 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style><title>Festival Run-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+/* Festival Run-up: the 60 days before each festival, one line per year, daily or cumulative. Same Charcoal Stack look as Past Sales. */
+:root{
+  --bg:#f5f2ff; --surface:#ffffff; --fg:#1a1640; --muted:#655f8f; --line:#e2dcfa; --row:#efeaff;
+  --c1:#ff4d8d; --c5:#15aabf; --c6:#4c6ef5; --c7:#9c4dff;
+  --green:#1fa968; --amber:#c98200; --red:#e5484d;
+  --glow1:rgba(255,77,141,.20); --glow2:rgba(76,110,245,.20); --glow3:rgba(18,184,134,.18);
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111214; --surface:#1c1d20; --fg:#f5f5f6; --muted:#bec0c5; --line:#3c3d40; --row:#26272a;
+    --c1:#ff6fa5; --c5:#35d0e6; --c6:#7a93ff; --c7:#b87dff;
+    --green:#3ddc84; --amber:#ffc53d; --red:#ff7b7f;
+    --glow1:rgba(255,111,165,.26); --glow2:rgba(122,147,255,.26); --glow3:rgba(47,224,168,.18);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111214; --surface:#1c1d20; --fg:#f5f5f6; --muted:#bec0c5; --line:#3c3d40; --row:#26272a;
+  --c1:#ff6fa5; --c5:#35d0e6; --c6:#7a93ff; --c7:#b87dff;
+  --green:#3ddc84; --amber:#ffc53d; --red:#ff7b7f;
+  --glow1:rgba(255,111,165,.26); --glow2:rgba(122,147,255,.26); --glow3:rgba(47,224,168,.18);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background-color:var(--bg);background-image:radial-gradient(60rem 38rem at 8% -8%,var(--glow1),transparent 62%),radial-gradient(52rem 38rem at 100% 6%,var(--glow2),transparent 62%),radial-gradient(56rem 40rem at 45% 108%,var(--glow3),transparent 62%);background-attachment:fixed;color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.4;padding-inline:16px;padding-block:28px 48px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.head h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,7vw,3.6rem);line-height:1;letter-spacing:-.02em;background:linear-gradient(90deg,var(--c1),#ff9d5c 45%,#ffd23f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.head p{margin:6px 0 0;color:var(--muted)}
+
+.chips{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity}
+.chip{all:unset;cursor:pointer;flex:none;scroll-snap-align:start;box-sizing:border-box;min-width:118px;border-radius:18px;padding:11px 15px;color:#f5f5f6;display:flex;flex-direction:column;gap:2px;background:linear-gradient(145deg,#424347,#2a2b2e 40%,#161719);box-shadow:8px 10px 14px -8px rgba(0,0,0,.7),inset 8px 8px 14px -10px rgba(255,255,255,.16),inset -8px -8px 14px -10px rgba(0,0,0,.6);outline:2px solid transparent;transition:transform .12s}
+.chip:active{transform:scale(.97)}.chip:focus-visible{outline-color:#35d0e6}
+.chip[aria-pressed=true]{outline:2px solid #ffb347;box-shadow:0 0 0 4px rgba(255,179,71,.18),8px 10px 14px -8px rgba(0,0,0,.7)}
+.chip b{font-family:var(--display);font-weight:800;font-size:.98rem;white-space:nowrap}
+.chip span{font-size:.7rem;font-weight:700;letter-spacing:.04em;color:#bec0c5;white-space:nowrap}
+.chip.live span{color:#3ddc84}.chip.soon span{color:#ffd23f}
+
+.tg{display:flex;flex-wrap:wrap;gap:8px 10px}
+.sg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.sg button{all:unset;cursor:pointer;padding:8px 15px;font-weight:700;font-size:.86rem;color:var(--muted)}
+.sg button[aria-pressed=true]{background:linear-gradient(90deg,var(--c1),#ff9d5c);color:#101214}
+.sg button:focus-visible{outline:3px solid var(--c5);outline-offset:-3px}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{border-radius:22px;padding:15px 17px;color:#f5f5f6;min-width:0;display:flex;flex-direction:column;gap:3px;background:linear-gradient(145deg,#424347 0%,#2a2b2e 40%,#161719 100%);box-shadow:14px 16px 20px -8px rgba(0,0,0,.75),5px 6px 8px -4px rgba(0,0,0,.5),inset 10px 10px 18px -12px rgba(255,255,255,.16),inset -12px -12px 20px -12px rgba(0,0,0,.6)}
+.tile .k{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#bec0c5}
+.tile .v{font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,5vw,1.9rem);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile .v.pos{background:linear-gradient(90deg,#3ddc84,#35d0e6);-webkit-background-clip:text;background-clip:text}.tile .v.neg{background:linear-gradient(90deg,#ff7b7f,#ff9d5c);-webkit-background-clip:text;background-clip:text}
+.tile .s{font-size:.78rem;color:#bec0c5;font-variant-numeric:tabular-nums}
+
+.box{background:linear-gradient(160deg,#2c2d31,#1b1c1f 55%,#151618);border:1px solid #38393d;border-radius:24px;padding:14px;min-width:0;color:#f5f5f6;box-shadow:14px 16px 24px -10px rgba(0,0,0,.7),inset 8px 8px 16px -12px rgba(255,255,255,.14)}
+.ptitle{margin:2px 4px 12px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bec0c5;display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.ptitle b{font-family:var(--display);font-weight:800;letter-spacing:0;text-transform:none;font-size:1rem;background:linear-gradient(90deg,#35d0e6,#b87dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.banner{margin:0 4px 12px;padding:9px 13px;border-radius:14px;font-size:.84rem;font-weight:700;background:linear-gradient(90deg,rgba(61,220,132,.18),rgba(53,208,230,.14));color:#3ddc84;border:1px solid rgba(61,220,132,.35)}
+.banner.soon{background:linear-gradient(90deg,rgba(255,210,63,.16),rgba(255,157,92,.12));color:#ffd23f;border-color:rgba(255,210,63,.35)}
+
+.cwrap{position:relative}
+#chart svg{width:100%;height:auto;display:block;touch-action:pan-y}
+#chart .ax{font:700 11px var(--body);fill:#bec0c5}#chart .gl{stroke:#3c3d40;stroke-width:1}#chart .ln{fill:none;stroke-linecap:round;stroke-linejoin:round}#chart .yl{font:800 12px var(--display)}#chart .gd{stroke:#bec0c5;stroke-width:1;stroke-dasharray:3 3}
+.tip{position:absolute;top:4px;left:50px;pointer-events:none;background:rgba(20,21,23,.94);border:1px solid #4a4b50;border-radius:12px;padding:7px 10px;font-size:.78rem;font-variant-numeric:tabular-nums;min-width:120px;box-shadow:6px 8px 14px -6px rgba(0,0,0,.7)}
+.tip b{display:block;font-family:var(--display);margin-bottom:3px;color:#ffd23f}.tip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.tip div{display:flex;justify-content:space-between;gap:14px}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 4px 0;font-size:.8rem;color:#bec0c5}.lgd span{display:inline-flex;align-items:center;gap:6px}.lgd i{width:12px;height:4px;border-radius:99px;display:inline-block}
+
+.tw{overflow:auto;max-height:560px;border-radius:16px;background:#141517;border:1px solid #2f3033}
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;text-align:right;white-space:nowrap;font-size:.82rem;min-width:64px}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;z-index:2;min-width:70px;background:#1d1e21;font-weight:800;font-family:var(--display);color:#f5f5f6}
+thead th{font-family:var(--display);font-weight:800;font-size:.86rem;color:#101214;border-bottom:2px solid #141517;position:sticky;top:0;z-index:3;line-height:1.15}
+thead th small{display:block;font:600 .62rem var(--body);opacity:.75}
+thead th:first-child{background:#1d1e21;color:#bec0c5;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;z-index:4}
+td.c{font-weight:700;color:#101214;border-bottom:2px solid #141517;border-right:2px solid #141517}td.c.dk{color:#f5f5f6}
+td.na{color:#5b5d63;font-weight:500;border-bottom:2px solid #141517;border-right:2px solid #141517}
+tr.fd td:first-child{color:#ffd23f}
+tfoot td{position:sticky;bottom:0;z-index:3;background:linear-gradient(180deg,#34353a,#222327);font-weight:800;color:#f5f5f6;border-top:2px solid #4a4b50}
+tfoot td:first-child{background:#2a2b2f;color:#ffd23f;z-index:4}
+.note{margin:12px 4px 2px;font-size:.76rem;color:#9a9ca2}
+.leg{display:flex;align-items:center;gap:8px;margin:10px 4px 0;font-size:.74rem;color:#bec0c5}.leg i{flex:1;height:9px;border-radius:99px;max-width:240px}
+@media (min-width:640px){th,td{padding:10px 12px;font-size:.9rem;min-width:78px}.box{padding:18px}}
+</style></head><body>
+<div class="wrap">
+  <header class="head"><h1>Festival Run-up</h1><p>Indifeels Australia · AUD · Melbourne time · as at __UPDATED__</p></header>
+
+  <div class="chips" id="chips" role="group" aria-label="Festival"></div>
+
+  <div class="tg">
+    <div class="sg" id="gC" role="group" aria-label="Daily or cumulative"><button data-v="d">Daily</button><button data-v="w">7-day avg</button><button data-v="c">Cumulative</button></div>
+    <div class="sg" id="gY" role="group" aria-label="Year label"><button data-v="cy">Year</button><button data-v="fy">Financial year</button></div>
+    <div class="sg" id="gS" role="group" aria-label="Shipping"><button data-v="in">Incl. shipping</button><button data-v="ex">Excl. shipping</button></div>
+    <div class="sg" id="gM" role="group" aria-label="Measure"><button data-v="s">Sales</button><button data-v="n">No. of orders</button><button data-v="a">AOV</button></div>
+  </div>
+
+  <div id="banner"></div>
+  <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
+
+  <section class="box"><h2 class="ptitle"><span id="ct">Days before the festival</span><b id="cm"></b></h2><div class="cwrap"><div id="chart"></div><div class="tip" id="tip" hidden></div></div><div class="lgd" id="lgd"></div></section>
+
+  <section class="box"><h2 class="ptitle"><span>Day by day</span><b id="tm"></b></h2>
+    <div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
+    <div class="leg"><span>Low</span><i id="lg"></i><span>High</span></div>
+    <p class="note" id="note"></p>
+  </section>
+</div>
+
+<script>
+var FEST=__FEST__;          // [{id,name,dates:{year:"YYYY-MM-DD"}}]
+var DAYS=__DAYS__;          // [ "YYYY-MM-DD", orders, sales incl. shipping, shipping ]
+var TODAY="__TODAY__",RUN=60;
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var PAL=["#7a93ff","#35d0e6","#3ddc84","#ffd23f","#ff9d5c","#ff6fa5","#b87dff","#ff4d8d"];
+var ST={f:"",c:"d",y:"cy",s:"in",m:"s"};
+try{var sv=JSON.parse(localStorage.getItem("fr-st")||"null");if(sv)for(var k in sv)ST[k]=sv[k]}catch(e){}
+function addDays(s,n){var d=new Date(s+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function diff(a,b){return Math.round((Date.parse(a+"T00:00:00Z")-Date.parse(b+"T00:00:00Z"))/864e5)}
+function pd(s){return+s.slice(8)+" "+MON[+s.slice(5,7)-1]}
+var DM={};DAYS.forEach(function(r){DM[r[0]]={n:r[1],s:r[2],h:r[3]}});
+var FIRSTDAY=DAYS.length?DAYS[0][0]:TODAY,LASTDAY=addDays(TODAY,-1);
+
+function money(n){return"$"+Math.round(n).toLocaleString("en-AU")}
+function kfmt(n){var a=Math.abs(n);return a>=1e6?"$"+(n/1e6).toFixed(2)+"M":a>=1e4?"$"+(n/1e3).toFixed(1)+"k":"$"+Math.round(n).toLocaleString("en-AU")}
+function nfmt(n){return Math.round(n).toLocaleString("en-AU")}
+function fv(v,compact){return v==null?"–":ST.m==="n"?nfmt(v):ST.m==="a"?money(v):(compact?kfmt(v):money(v))}
+
+/* festival info: next date, days away, live (inside its 60-day run) */
+function info(f){var nx=null;Object.keys(f.dates).forEach(function(y){var d=f.dates[y];if(d>=TODAY&&(nx===null||d<nx))nx=d});
+  var days=nx?diff(nx,TODAY):null;return{next:nx,days:days,live:nx!==null&&days<=RUN}}
+/* years that have a run to compare: the whole 60 days inside the order history, and already started */
+function runs(f){var out=[];Object.keys(f.dates).sort().forEach(function(y){var D=f.dates[y],st=addDays(D,-RUN);
+  if(st>=FIRSTDAY&&st<=LASTDAY){var m=+D.slice(5,7),yy=+D.slice(0,4),fy=m>=7?yy+1:yy;
+    out.push({y:yy,D:D,label:ST.y==="fy"?"FY"+String(fy).slice(2):String(yy),col:PAL[(yy-2021+80)%PAL.length],live:LASTDAY<D})}});return out}
+function cellAt(r,i){var d=addDays(r.D,i-RUN);return(d>=FIRSTDAY&&d<=LASTDAY)?(DM[d]||{n:0,s:0,h:0}):null}
+function sOf(c){return c.s-(ST.s==="ex"?c.h:0)}
+function series(r){var out=[],cn=0,cs=0,cum=ST.c==="c",wk=ST.c==="w",hist=[];
+  for(var i=0;i<=RUN;i++){var c=cellAt(r,i);if(!c){out.push(null);continue}var s=sOf(c);
+    if(cum){cn+=c.n;cs+=s;out.push(ST.m==="n"?cn:ST.m==="s"?cs:(cn>0?cs/cn:null))}
+    else if(wk){hist.push({n:c.n,s:s});if(hist.length>7)hist.shift();var wn=0,ws=0;hist.forEach(function(h){wn+=h.n;ws+=h.s});
+      out.push(ST.m==="n"?wn/hist.length:ST.m==="s"?ws/hist.length:(wn>0?ws/wn:null))}
+    else out.push(ST.m==="n"?c.n:ST.m==="s"?s:(c.n>0?s/c.n:null))}return out}
+function tot(r,upTo){var n=0,s=0;for(var i=0;i<=upTo;i++){var c=cellAt(r,i);if(c){n+=c.n;s+=sOf(c)}}return{n:n,s:s}}
+function tv(t){return ST.m==="n"?t.n:ST.m==="s"?t.s:(t.n>0?t.s/t.n:0)}
+function lastIdx(r){for(var i=RUN;i>=0;i--)if(cellAt(r,i))return i;return -1}
+
+/* colour ramp */
+var RAMP=[[0,[58,52,140]],[.22,[40,110,200]],[.45,[18,184,134]],[.68,[255,210,63]],[.84,[255,140,70]],[1,[255,77,141]]];
+function ramp(t){t=Math.max(0,Math.min(1,t));for(var i=1;i<RAMP.length;i++){if(t<=RAMP[i][0]){var a=RAMP[i-1],b=RAMP[i],f=(t-a[0])/(b[0]-a[0]);return a[1].map(function(v,j){return Math.round(v+(b[1][j]-v)*f)})}}return RAMP[RAMP.length-1][1]}
+function lum(c){return(.299*c[0]+.587*c[1]+.114*c[2])/255}
+
+function curFest(){var f=FEST.filter(function(x){return x.id===ST.f})[0];if(f)return f;
+  var live=FEST.filter(function(x){return info(x).live}).sort(function(a,b){return info(a).days-info(b).days})[0];if(live)return live;
+  var best=null,bd="";FEST.forEach(function(x){Object.keys(x.dates).forEach(function(y){var d=x.dates[y];if(d<TODAY&&d>bd){bd=d;best=x}})});return best||FEST[0]}
+
+function render(){
+  var F=curFest(),R=runs(F),I=info(F),cum=ST.c==="c",m=ST.m;
+  [["gC","c"],["gY","y"],["gS","s"],["gM","m"]].forEach(function(p){[].forEach.call(document.getElementById(p[0]).children,function(b){b.setAttribute("aria-pressed",b.dataset.v===ST[p[1]])})});
+  var mname={s:"Sales",n:"No. of orders",a:"Average order value"}[m],lab=mname+" · "+(cum?"cumulative":ST.c==="w"?"7-day average":"daily")+(m==="n"?"":" · "+(ST.s==="ex"?"excl.":"incl.")+" shipping");
+  document.getElementById("cm").textContent=lab;document.getElementById("tm").textContent=lab;
+  document.getElementById("ct").textContent=F.name+" · "+RUN+" days before";
+
+  /* festival chips, soonest first */
+  var order=FEST.slice().sort(function(a,b){var x=info(a).days,y=info(b).days;return(x==null?1e4:x)-(y==null?1e4:y)});
+  document.getElementById("chips").innerHTML=order.map(function(f){var i=info(f),cls=i.live?"live":(i.days!=null&&i.days<=120?"soon":""),sub=i.live?"LIVE · day "+(RUN-i.days)+"/"+RUN:(i.days!=null?"run starts in "+(i.days-RUN)+" days":"past runs only");
+    return'<button class="chip '+cls+'" data-f="'+f.id+'" aria-pressed="'+(f.id===F.id)+'"><b>'+f.name+'</b><span>'+sub+'</span></button>'}).join("");
+
+  var bn=document.getElementById("banner");
+  if(I.live)bn.innerHTML='<div class="banner">LIVE: '+F.name+' is on '+pd(I.next)+' · day '+(RUN-I.days)+' of its '+RUN+'-day run. This year’s line is drawn up to yesterday.</div>';
+  else if(I.days!=null)bn.innerHTML='<div class="banner soon">'+F.name+' is on '+pd(I.next)+'. Its '+RUN+'-day run starts in '+(I.days-RUN)+' days ('+pd(addDays(I.next,-RUN))+'); this year’s line will appear then.</div>';
+  else bn.innerHTML="";
+
+  if(!R.length){document.getElementById("tiles").innerHTML="";document.getElementById("chart").innerHTML='<p class="note">No full '+RUN+'-day runs in the order history for this festival yet.</p>';document.getElementById("lgd").innerHTML="";document.getElementById("th").innerHTML=document.getElementById("tb").innerHTML=document.getElementById("tf").innerHTML="";return}
+  var S=R.map(series);
+
+  /* heat scale across every cell shown */
+  var all=[];S.forEach(function(a){a.forEach(function(v){if(v!=null)all.push(v)})});
+  var mx=Math.max.apply(null,all.concat([1])),mn=Math.min.apply(null,all.concat([mx]));
+  function tOf(v){return mx===mn?.5:Math.pow(Math.max(0,(v-mn)/(mx-mn)),.8)}
+
+  tiles(R,F,I);chart(R,S,mx);
+
+  document.getElementById("th").innerHTML='<tr><th>Days to go</th>'+R.map(function(r){return'<th style="background:linear-gradient(135deg,'+r.col+',#ffffff55)">'+r.label+(r.live?" ●":"")+'<small>'+pd(r.D)+" "+r.D.slice(0,4)+'</small></th>'}).join("")+'</tr>';
+  var rows="";
+  for(var i=0;i<=RUN;i++){
+    rows+='<tr'+(i===RUN?' class="fd"':'')+'><td>'+(i===RUN?"Festival":(i-RUN))+'</td>';
+    S.forEach(function(a){var v=a[i];if(v==null){rows+='<td class="na">–</td>';return}var col=ramp(tOf(v)),dk=lum(col)>.5;rows+='<td class="c'+(dk?"":" dk")+'" style="background:rgb('+col.join(",")+')">'+fv(v,true)+'</td>'});
+    rows+='</tr>'}
+  document.getElementById("tb").innerHTML=rows;
+  document.getElementById("tf").innerHTML='<tr><td>Total</td>'+R.map(function(r){var li=lastIdx(r);return'<td>'+(li<0?"–":fv(tv(tot(r,li)),true))+'</td>'}).join("")+'</tr>';
+  document.getElementById("lg").style.background="linear-gradient(90deg,"+[0,.22,.45,.68,.84,1].map(function(t){return"rgb("+ramp(t).join(",")+")"}).join(",")+")";
+
+  var live=R.some(function(r){return r.live});
+  document.getElementById("note").textContent="Each column is one year’s run: 60 days up to the festival day. Dates move every year, so the rows count days to go, not calendar days. Orders by day placed (Melbourne time), cancelled and test orders left out; sales are order totals after refunds, GST included"+(ST.s==="ex"?", shipping taken out":", shipping included")+". AOV = sales ÷ orders. Colours compare every day in the table."+(ST.c==="w"?" 7-day average = the average of that day and the 6 before it.":"")+(live?" ● = run in progress, shown up to yesterday.":"")+" Runs that start before the first order in the store are left out. Eid dates can move by a day with the moon.";
+}
+
+function tiles(R,F,I){
+  var m=ST.m,L=R[R.length-1],li=lastIdx(L),P=R.length>1?R[R.length-2]:null;
+  var T=[],cur=tot(L,li);
+  T.push({k:L.label+" · "+(L.live?"day "+(li+1)+" of "+RUN:"full run"),v:tv(cur),s:nfmt(cur.n)+" orders · AOV "+money(cur.n?cur.s/cur.n:0),g:"linear-gradient(90deg,#35d0e6,#7a93ff)"});
+  if(P){var pp=tot(P,Math.max(li,0)),pv=tv(pp);T.push({k:P.label+" · same point",v:pv,s:nfmt(pp.n)+" orders · AOV "+money(pp.n?pp.s/pp.n:0),g:"linear-gradient(90deg,#ffd23f,#ff9d5c)"});
+    var ch=pv>0?(tv(cur)-pv)/pv*100:null;T.push({k:"Change vs "+P.label,v:ch,pct:true,s:"same days into the run",g:""})}
+  var best=null;R.forEach(function(r){if(r.live)return;var t=tot(r,RUN),v=tv(t);if(best===null||v>best.v)best={v:v,r:r,t:t}});
+  if(best)T.push({k:"Best full run · "+best.r.label,v:best.v,s:nfmt(best.t.n)+" orders · AOV "+money(best.t.n?best.t.s/best.t.n:0),g:"linear-gradient(90deg,#ff6fa5,#b87dff)"});
+  document.getElementById("tiles").innerHTML=T.map(function(t){
+    if(t.pct)return'<div class="tile"><span class="k">'+t.k+'</span><span class="v '+(t.v==null?"":t.v>=0?"pos":"neg")+'">'+(t.v==null?"–":(t.v>=0?"+":"")+t.v.toFixed(0)+"%")+'</span><span class="s">'+t.s+'</span></div>';
+    return'<div class="tile"><span class="k">'+t.k+'</span><span class="v" style="--g:'+t.g+'">'+fv(t.v,true)+'</span><span class="s">'+t.s+'</span></div>'}).join("");
+}
+
+var CH={};
+function chart(R,S,mx){
+  var W=700,H=300,L=46,Rr=46,T=14,B=30,pw=W-L-Rr,ph=H-T-B;
+  function X(i){return L+pw*i/RUN}function Y(v){return T+ph*(1-v/mx)}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sales by days before the festival, one line per year">';
+  for(var g=0;g<=4;g++){var v=mx*g/4,y=Y(v);s+='<line class="gl" x1="'+L+'" x2="'+(W-Rr)+'" y1="'+y+'" y2="'+y+'"/><text class="ax" x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end">'+(ST.m==="n"?nfmt(v):ST.m==="a"?"$"+Math.round(v):kfmt(v).replace(/\.0k/,"k"))+'</text>'}
+  [0,15,30,45,60].forEach(function(i){s+='<text class="ax" x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle">'+(i===RUN?"Festival":(i-RUN))+'</text>'});
+  var ends=[];
+  R.forEach(function(r,ri){var a=S[ri],d="",pen=false,lastI=-1;
+    a.forEach(function(v,i){if(v==null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)+" ";pen=true;lastI=i});
+    var latest=ri===R.length-1;
+    s+='<path class="ln" d="'+d+'" stroke="'+r.col+'" stroke-width="'+(latest?3.6:2.2)+'" opacity="'+(latest?1:.85)+'"/>';
+    if(lastI>=0){s+='<circle cx="'+X(lastI)+'" cy="'+Y(a[lastI])+'" r="'+(r.live?4.5:3)+'" fill="'+r.col+'"/>';ends.push({y:Y(a[lastI]),r:r,x:X(lastI)})}});
+  ends.sort(function(a,b){return a.y-b.y});for(var e=1;e<ends.length;e++)if(ends[e].y-ends[e-1].y<13)ends[e].y=ends[e-1].y+13;
+  ends.forEach(function(e){s+='<text class="yl" x="'+(e.x+7)+'" y="'+(e.y+4)+'" fill="'+e.r.col+'">'+e.r.label+'</text>'});
+  s+='<line class="gd" id="gd" x1="0" x2="0" y1="'+T+'" y2="'+(T+ph)+'" visibility="hidden"/></svg>';
+  var el=document.getElementById("chart");el.innerHTML=s;
+  document.getElementById("lgd").innerHTML=R.slice().reverse().map(function(r){return'<span><i style="background:'+r.col+'"></i>'+r.label+' · '+pd(r.D)+(r.live?" (live)":"")+'</span>'}).join("");
+  CH={R:R,S:S,W:W,L:L,pw:pw};
+  var svg=el.firstChild,tip=document.getElementById("tip"),gd=svg.querySelector("#gd");
+  function mv(ev){var b=svg.getBoundingClientRect(),px=(ev.clientX-b.left)/b.width*W,i=Math.round((px-L)/pw*RUN);if(i<0||i>RUN){hide();return}
+    gd.setAttribute("x1",X(i));gd.setAttribute("x2",X(i));gd.setAttribute("visibility","visible");
+    var h='<b>'+(i===RUN?"Festival day":(RUN-i)+" days to go")+'</b>';R.slice().reverse().forEach(function(r){var v=S[R.indexOf(r)][i];h+='<div><span><i style="background:'+r.col+'"></i>'+r.label+'</span><span>'+fv(v,false)+'</span></div>'});
+    tip.innerHTML=h;tip.hidden=false;var left=(X(i)/W)*b.width+12;tip.style.left=(left>b.width-150?left-160:left)+"px"}
+  function hide(){tip.hidden=true;gd.setAttribute("visibility","hidden")}
+  svg.addEventListener("pointermove",mv);svg.addEventListener("pointerdown",mv);svg.addEventListener("pointerleave",hide);
+}
+
+function save(){try{localStorage.setItem("fr-st",JSON.stringify(ST))}catch(e){}}
+[].forEach.call(document.querySelectorAll(".sg"),function(g){g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var k=g.id==="gC"?"c":g.id==="gY"?"y":g.id==="gS"?"s":"m";ST[k]=b.dataset.v;save();render()})});
+document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;ST.f=b.dataset.f;save();render()});
+render();
+</script></body></html>

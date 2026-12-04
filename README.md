@@ -25,6 +25,7 @@ Installable web app for IndiFeels performance reports.
 
 - Cash Report (Sales Analysis): cash-paid orders from 18 Apr 2026, rebuilt by `cash-report.yml` after every new order and daily at 12:00 am Melbourne time (Schedule Panel), so the Today tile resets overnight.
 - Past Sales (Sales Analysis, admin-only first): orders, sales and AOV by month since the store began, years as columns (financial or calendar), heat-map fill, totals, incl./excl. shipping; rebuilt by `past-sales.yml` daily at 12:00 am Melbourne time (Schedule Panel).
+- Festival Run-up (Sales Analysis, admin-only first): daily sales for the 60 days before each festival, one line per year, daily / 7-day average / cumulative, FY or calendar labels; festival dates live in `tools/festival_dates.json`; a festival within 60 days is shown live. Rebuilt by `festival-runup.yml` daily at 12:15 am Melbourne time (Schedule Panel).
 
 ## Security
 
