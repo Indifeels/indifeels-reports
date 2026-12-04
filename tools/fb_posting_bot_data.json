@@ -184,44 +184,53 @@
   {
    "code": "m417",
    "name": "Indian Community In Melton",
-   "result": "",
+   "result": "Join requested 4 Dec (private)",
    "note": "Thu/Fri only"
   },
   {
    "code": "m418",
    "name": "Hoppers Crossing Indians In Melbourne",
-   "result": "",
+   "result": "Pending admin approval",
    "note": ""
   },
   {
    "code": "m419",
    "name": "Point Cook Indian Community",
-   "result": "",
+   "result": "Join requested 4 Dec (private)",
    "note": ""
   },
   {
    "code": "m421",
    "name": "Indian/muslim community in westbrook (Truganina)",
-   "result": "",
-   "note": ""
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-04",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m423",
    "name": "INDIAN AUSTRALIAN MUSLIMS COMMUNITY -Melbourne",
-   "result": "",
+   "result": "Skipped: Marketplace restriction (buy/sell group)",
    "note": ""
   },
   {
    "code": "m425",
    "name": "Indians in Melbourne (IIM)",
-   "result": "",
-   "note": ""
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-04",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m426",
    "name": "Punjabi Sath Melbourne Australia",
-   "result": "",
-   "note": ""
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-04",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m428",
