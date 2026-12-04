@@ -32,6 +32,7 @@ a{color:var(--accent)}
 <div class="card"><h2>Photos in posting order</h2><div class="ph" id="ph"></div></div>
 <div class="card"><h2>Caption template</h2><div class="cap" id="cap"></div><p class="sub" style="margin:8px 0 0">Each group swaps its own code into the link. Example: <span class="mono" id="ex"></span></p></div>
 <div class="card"><h2>Tracking</h2><table id="trk"></table></div>
+<div class="card"><h2>Totals by day and month</h2><div class="sum" id="tot"></div><canvas id="ch" style="width:100%;height:260px"></canvas><table id="hist" style="margin-top:10px"></table></div>
 <div class="card"><h2 id="bh"></h2><p class="sub" id="rule" style="margin:0 0 8px"></p><table id="grp"></table></div>
 </div>
 <script id="data" type="application/json">__DATA__</script>
@@ -53,5 +54,18 @@ $("bh").textContent="Group tracking ("+all.length+" groups)";
 $("grp").innerHTML='<tr><th>Code</th><th>Group</th><th>Status</th><th>Sessions</th><th>Orders</th><th>Performance</th><th>Link</th></tr>'+all.map(function(g){var r=rag(g);var st=g.result?(g.result==="Y"?'<span class="pill ok">Live</span>':'<span class="pill '+(/Pending/.test(g.result)?"wait":"bad")+'">'+esc(g.result)+'</span>'):'<span style="color:var(--mute)">—</span>';return'<tr><td class="mono">'+esc(g.code)+'</td><td>'+esc(g.name)+'</td><td>'+st+'</td><td>'+(g.result==="Y"?(g.sessions||0):"–")+'</td><td>'+(g.result==="Y"?(g.orders||0):"–")+'</td><td><span class="dot d'+r[0]+'"></span>'+r[1]+'</td><td class="mono">r1-'+esc(g.code)+'</td></tr>'}).join("")+D.deferred.map(function(g){return'<tr><td class="mono">'+esc(g.code)+'</td><td>'+esc(g.name)+'</td><td><span class="pill wait">Deferred</span></td><td>–</td><td>–</td><td><span class="dot dn"></span>Not live</td><td>'+esc(g.day)+'</td></tr>'}).join("");
 $("sum").innerHTML+=[["Green",cnt.g],["Yellow",cnt.y],["Red",cnt.r]].map(function(k){return'<div class="k"><small>'+k[0]+'</small><b>'+k[1]+'</b></div>'}).join("");
 $("rule").textContent="Green = 1+ order or 10+ sessions. Yellow = 1-9 sessions. Red = no sessions 3+ days after going live. Grey = not live or too early.";
+
+var H=(D.history||[]).slice().sort(function(a,b){return a.date<b.date?-1:1}),M={};
+H.forEach(function(h){var m=h.date.slice(0,7);M[m]=M[m]||{posts:0,sessions:0,orders:0,groups:0,days:0};M[m].posts+=h.posts;M[m].sessions+=h.sessions;M[m].orders+=h.orders;M[m].groups+=h.groups;M[m].days++});
+function sm(k){return H.reduce(function(a,h){return a+(h[k]||0)},0)}
+$("tot").innerHTML=[["Total sessions",sm("sessions")],["Total orders",sm("orders")],["Total posts",sm("posts")],["Groups posted (sum of days)",sm("groups")]].map(function(k){return'<div class="k"><small>'+k[0]+'</small><b>'+k[1]+'</b></div>'}).join("");
+$("hist").innerHTML='<tr><th>Date / month</th><th>Posts</th><th>Groups</th><th>Sessions</th><th>Orders</th></tr>'+H.slice().reverse().map(function(h){return'<tr><td>'+h.date+'</td><td>'+h.posts+'</td><td>'+h.groups+'</td><td>'+h.sessions+'</td><td>'+h.orders+'</td></tr>'}).join("")+Object.keys(M).sort().map(function(m){var x=M[m];return'<tr style="font-weight:600"><td>'+m+' (month)</td><td>'+x.posts+'</td><td>'+x.groups+'</td><td>'+x.sessions+'</td><td>'+x.orders+'</td></tr>'}).join("");
+(function(){var c=$("ch"),w=c.clientWidth||800,h=260,r=window.devicePixelRatio||1;c.width=w*r;c.height=h*r;var x=c.getContext("2d");x.scale(r,r);var cs=getComputedStyle(document.body),ink=cs.color,mute="#9ba4ae";
+var S=[["posts","Posts","#2bb5a5"],["groups","Groups","#d9a23b"],["sessions","Sessions","#e0624f"],["orders","Orders","#6aa0ff"]];
+var n=H.length;if(!n)return;var mx=Math.max.apply(null,H.map(function(q){return Math.max(q.posts,q.groups,q.sessions,q.orders)}))||1,L=36,R=16,T=28,B=30;
+function X(i){return n==1?w/2:L+i*(w-L-R)/(n-1)}function Y(v){return T+(h-T-B)*(1-v/mx)}
+x.font="11px sans-serif";x.strokeStyle="#3a4047";x.beginPath();x.moveTo(L,Y(0));x.lineTo(w-R,Y(0));x.stroke();
+x.fillStyle=mute;x.textAlign="center";H.forEach(function(q,i){x.fillText(q.date.slice(5),X(i),h-10)});
+S.forEach(function(s,k){x.strokeStyle=s[2];x.fillStyle=s[2];x.lineWidth=2;x.beginPath();H.forEach(function(q,i){i?x.lineTo(X(i),Y(q[s[0]])):x.moveTo(X(i),Y(q[s[0]]))});x.stroke();H.forEach(function(q,i){x.beginPath();x.arc(X(i),Y(q[s[0]]),3.5,0,7);x.fill();x.textAlign="center";x.fillText(q[s[0]],X(i),Y(q[s[0]])-8-(k%2)*0)});x.fillText(s[1],L+k*80,12)});})();
 })();
 </script>

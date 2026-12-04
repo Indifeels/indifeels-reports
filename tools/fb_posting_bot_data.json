@@ -423,5 +423,14 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m459"
+ "next_group": "m459",
+ "history": [
+  {
+   "date": "2026-12-04",
+   "posts": 21,
+   "groups": 21,
+   "sessions": 17,
+   "orders": 0
+  }
+ ]
 }
