@@ -85,14 +85,20 @@
   {
    "code": "m403",
    "name": "Punjabi Melbournian",
-   "result": "Joined 4 Dec, will post next run",
-   "note": ""
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-04",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m404",
    "name": "Indian Community Living in Suburbs of Melbourne",
-   "result": "Joined 4 Dec, will post next run",
-   "note": ""
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-04",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m405",
@@ -106,14 +112,17 @@
   {
    "code": "m406",
    "name": "Tarneit Indian Community",
-   "result": "",
+   "result": "Group unavailable",
    "note": ""
   },
   {
    "code": "m407",
    "name": "Indians In Woodlea-Rockbank",
-   "result": "Joined 4 Dec, will post next run",
-   "note": ""
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-04",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m408",
@@ -124,31 +133,31 @@
   {
    "code": "m409",
    "name": "Punjabi community In Geelong",
-   "result": "Joined 4 Dec, will post next run",
+   "result": "Pending admin approval",
    "note": ""
   },
   {
    "code": "m410",
    "name": "Indian Community Melbourne Victoria",
-   "result": "",
+   "result": "Skipped: Marketplace restriction (buy/sell group)",
    "note": ""
   },
   {
    "code": "m411",
    "name": "Wyndham Council Indian Community Group",
-   "result": "Joined 4 Dec, will post next run",
+   "result": "Pending admin approval",
    "note": ""
   },
   {
    "code": "m412",
    "name": "Tarneit Truganina Williams Landing Community",
-   "result": "",
+   "result": "Skipped: Marketplace restriction (buy/sell group)",
    "note": ""
   },
   {
    "code": "m413",
    "name": "Melton council Indian Community Group",
-   "result": "Joined 4 Dec, will post next run",
+   "result": "Pending admin approval",
    "note": ""
   },
   {
@@ -160,14 +169,17 @@
   {
    "code": "m415",
    "name": "Indian Community In Woodlea (Aintree & Bonniebrook)",
-   "result": "",
+   "result": "Pending admin approval",
    "note": ""
   },
   {
    "code": "m416",
    "name": "Indians in Truganina",
-   "result": "",
-   "note": ""
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-04",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m417",
