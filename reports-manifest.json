@@ -345,7 +345,7 @@
       "workflow": "manual",
       "refresh_times": [
         "demand/stock on request",
-        "tracker weekly mornings 4 Dec 2026\u20131 Jan 2027 via ChatGPT automation"
+        "tracker weekly mornings 4 Dec 2026–1 Jan 2027 via ChatGPT automation"
       ],
       "required_env": [
         "SEO_FINAL_KEY"
@@ -538,6 +538,28 @@
       "outputs": [
         "r/seo-intelligence.bin",
         "r/seo-intelligence.meta.bin"
+      ],
+      "supabase_sync": false,
+      "schedule_control": "none"
+    },
+    {
+      "id": "fb-posting-bot",
+      "title": "Indifeels Facebook Posting Bot",
+      "workflow": "claude-scheduled-task",
+      "refresh_times": [
+        "on request"
+      ],
+      "required_env": [
+        "FB_POSTING_BOT_KEY"
+      ],
+      "builders": [
+        "tools/fb_posting_bot.py",
+        "tools/fb_posting_bot_template.html",
+        "tools/fb_posting_bot_data.json"
+      ],
+      "outputs": [
+        "r/fb-posting-bot.bin",
+        "r/fb-posting-bot.meta.bin"
       ],
       "supabase_sync": false,
       "schedule_control": "none"

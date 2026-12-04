@@ -1,0 +1,51 @@
+<title>Indifeels Facebook Posting Bot</title>
+<style>
+:root{--bg:#22252a;--ink:#eceff2;--mute:#9ba4ae;--line:#3a4047;--accent:#2bb5a5;--y:#d9a23b;--g:#3dbb8a;--r:#e0624f;--tile:linear-gradient(145deg,#1d1f23 0%,#0c0d0f 50%,#050506 100%);--sh:inset 0 -3px 0 rgba(0,0,0,.65),0 2px 3px rgba(0,0,0,.6),0 12px 22px rgba(0,0,0,.5);--panel:#1b1e22;color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eceff2;--ink:#1d2227;--mute:#5f6b76;--line:#d5dade;--accent:#0f8f82;--y:#b57f14;--g:#1f9d6e;--r:#c64a38;--tile:#fff;--sh:0 4px 14px rgba(20,30,40,.08);--panel:#f1f3f5;color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;padding:0 16px 56px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font:600 clamp(24px,5vw,34px)/1.1 "Space Grotesk",system-ui,sans-serif;margin:22px 0 4px}
+h2{font:600 16px "Space Grotesk",system-ui,sans-serif;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 16px}
+.sum{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.k{background:var(--tile);box-shadow:var(--sh);border-radius:14px;padding:12px 16px;min-width:130px}
+.k small{display:block;color:var(--mute);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.k b{font:700 22px "Space Grotesk",system-ui,sans-serif}
+.card{background:var(--tile);box-shadow:var(--sh);border-radius:14px;padding:14px;margin-bottom:14px}
+.ph{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ph div{min-width:0}.ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--panel)}
+.ph a{color:var(--ink);font-size:12px;font-weight:600;text-decoration:none}.ph .m{color:var(--mute);font-size:11px}
+.cap{padding:10px;border-radius:10px;background:var(--panel);white-space:pre-wrap;word-break:break-word;font-size:13px}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;margin-left:6px}
+.ok{background:color-mix(in srgb,var(--g) 16%,transparent);color:var(--g)}.wait{background:color-mix(in srgb,var(--y) 16%,transparent);color:var(--y)}.bad{background:color-mix(in srgb,var(--r) 16%,transparent);color:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mute);font-weight:500}
+.mono{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all}
+a{color:var(--accent)}
+@media(max-width:560px){.ph{grid-template-columns:repeat(2,1fr)}}
+</style>
+<div class="wrap">
+<h1>Indifeels Facebook Posting Bot</h1>
+<p class="sub">Approval-based group posting. Nothing is posted until you approve the photos, caption and scope.</p>
+<div class="sum" id="sum"></div>
+<div class="card"><h2>Posting profile</h2><div id="prof"></div></div>
+<div class="card"><h2>Photos in posting order</h2><div class="ph" id="ph"></div></div>
+<div class="card"><h2>Caption template</h2><div class="cap" id="cap"></div><p class="sub" style="margin:8px 0 0">Each group swaps its own code into the link. Example: <span class="mono" id="ex"></span></p></div>
+<div class="card"><h2>Tracking</h2><table id="trk"></table></div>
+<div class="card"><h2 id="bh"></h2><table id="grp"></table></div>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById("data").textContent),$=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var live=D.groups.filter(function(g){return g.result==="Y"}).length,pend=D.groups.filter(function(g){return g.result&&g.result!=="Y"}).length;
+$("sum").innerHTML=[["Round","R"+D.round],["Date",D.date],["Groups planned",D.groups.length],["Live",live],["Pending / blocked",pend],["Approval",D.approved?"Approved":"Waiting"]].map(function(k){return'<div class="k"><small>'+k[0]+'</small><b>'+esc(k[1])+'</b></div>'}).join("");
+$("prof").innerHTML='<a href="'+esc(D.profile.url)+'" target="_blank" rel="noopener">'+esc(D.profile.name)+'</a><span class="pill ok">Verified '+esc(D.profile.verified)+'</span>';
+$("ph").innerHTML=D.photos.map(function(p,i){return'<div><img src="'+esc(p.i)+'?width=240" alt="" loading="lazy"><a href="'+esc(p.u)+'" target="_blank" rel="noopener">'+(i+1)+'. '+esc(p.t)+'</a><div class="m">$'+p.p+' · '+esc(p.role)+'</div></div>'}).join("");
+$("cap").textContent=D.caption;$("ex").textContent=D.link_example;
+$("trk").innerHTML=D.tracking.map(function(t){var c=/Working/.test(t[1])?"ok":/Unavailable/.test(t[1])?"bad":"wait";return'<tr><td>'+esc(t[0])+'</td><td><span class="pill '+c+'">'+esc(t[1])+'</span></td></tr>'}).join("");
+$("bh").textContent="Today's batch ("+D.groups.length+" groups)";
+$("grp").innerHTML='<tr><th>Code</th><th>Group</th><th>Result</th><th>Note</th></tr>'+D.groups.map(function(g){return'<tr><td class="mono">'+esc(g.code)+'</td><td>'+esc(g.name)+'</td><td>'+(g.result?'<span class="pill '+(g.result==="Y"?"ok":"bad")+'">'+esc(g.result)+'</span>':'<span style="color:var(--mute)">—</span>')+'</td><td>'+esc(g.note)+'</td></tr>'}).join("")+D.deferred.map(function(g){return'<tr><td class="mono">'+esc(g.code)+'</td><td>'+esc(g.name)+'</td><td><span class="pill wait">Deferred</span></td><td>'+esc(g.day)+'</td></tr>'}).join("");
+})();
+</script>
