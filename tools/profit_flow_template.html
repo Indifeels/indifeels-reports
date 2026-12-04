@@ -314,7 +314,8 @@ function renderSf(){
   var S=F.snap,v=SF.view,u=v==="intro"?"count":SF.unit,f=u==="value"?mk:fmt;
   document.getElementById("sfu").style.display=v==="intro"?"none":"";
   function out(g){return S[g].products-S[g].stocked}
-  function tile(n,col,g){return'<div class="cd"><div class="cn">'+n+' stock</div><div class="big2" style="color:var(--'+col+')">'+mk(S[g].value)+'</div><div class="cap">'+fmt(S[g].stocked)+' in stock · '+fmt(out(g))+' sold out</div></div>'}
+  function un(g){var a=0,b=0;((D.plist&&D.plist.rows)||[]).forEach(function(r){if(!!r[4]===(g==="e")){if(r[6]>0)a+=r[6];else b+=r[8]||0}});return{inu:a,sold:b}}
+  function tile(n,col,g){var q=un(g);return'<div class="cd"><div class="cn">'+n+' stock</div><div class="big2" style="color:var(--'+col+')">'+mk(S[g].value)+'</div><div class="cap"><b>'+fmt(S[g].stocked)+'</b> products in stock<br><b>'+fmt(q.inu)+'</b> units in stock<br>'+fmt(out(g))+' sold out · '+fmt(q.sold)+' units sold</div></div>'}
   document.getElementById("sftiles").innerHTML=tile("Not eligible","red","n")+tile("Eligible","green","e");
   var H=D.hist||[],he=document.getElementById("sfhist");
   if(H.length){
