@@ -24,6 +24,7 @@ Installable web app for IndiFeels performance reports.
 - Tech Availability: maintained in Supabase by its monitoring function.
 
 - Cash Report (Sales Analysis): cash-paid orders from 18 Apr 2026, rebuilt by `cash-report.yml` after every new order and daily at 12:00 am Melbourne time (Schedule Panel), so the Today tile resets overnight.
+- Past Sales (Sales Analysis, admin-only first): orders, sales and AOV by month since the store began, years as columns (financial or calendar), heat-map fill, totals, incl./excl. shipping; rebuilt by `past-sales.yml` daily at 12:00 am Melbourne time (Schedule Panel).
 
 ## Security
 

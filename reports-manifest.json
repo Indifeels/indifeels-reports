@@ -563,6 +563,29 @@
       ],
       "supabase_sync": false,
       "schedule_control": "none"
+    },
+    {
+      "id": "past-sales",
+      "title": "Past Sales",
+      "workflow": "past-sales.yml",
+      "refresh_times": [
+        "schedule panel"
+      ],
+      "required_env": [
+        "SHOPIFY_TOKEN",
+        "PAST_SALES_KEY"
+      ],
+      "builders": [
+        "tools/past_sales.py",
+        "tools/past_sales_template.html",
+        "tools/restock_plan.py"
+      ],
+      "outputs": [
+        "r/past-sales.bin",
+        "r/past-sales.meta.bin"
+      ],
+      "supabase_sync": false,
+      "schedule_control": "report_schedules"
     }
   ]
 }

@@ -1,0 +1,208 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style><title>Past Sales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+/* Past Sales: years as columns, months as rows, heat-map fill, totals. Charcoal Stack tiles + colourful bars. */
+:root{
+  --bg:#f5f2ff; --surface:#ffffff; --fg:#1a1640; --muted:#655f8f; --line:#e2dcfa; --row:#efeaff;
+  --c1:#ff4d8d; --c5:#15aabf; --c6:#4c6ef5; --c7:#9c4dff;
+  --green:#1fa968; --amber:#c98200; --red:#e5484d;
+  --glow1:rgba(255,77,141,.20); --glow2:rgba(76,110,245,.20); --glow3:rgba(18,184,134,.18);
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111214; --surface:#1c1d20; --fg:#f5f5f6; --muted:#bec0c5; --line:#3c3d40; --row:#26272a;
+    --c1:#ff6fa5; --c5:#35d0e6; --c6:#7a93ff; --c7:#b87dff;
+    --green:#3ddc84; --amber:#ffc53d; --red:#ff7b7f;
+    --glow1:rgba(255,111,165,.26); --glow2:rgba(122,147,255,.26); --glow3:rgba(47,224,168,.18);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111214; --surface:#1c1d20; --fg:#f5f5f6; --muted:#bec0c5; --line:#3c3d40; --row:#26272a;
+  --c1:#ff6fa5; --c5:#35d0e6; --c6:#7a93ff; --c7:#b87dff;
+  --green:#3ddc84; --amber:#ffc53d; --red:#ff7b7f;
+  --glow1:rgba(255,111,165,.26); --glow2:rgba(122,147,255,.26); --glow3:rgba(47,224,168,.18);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background-color:var(--bg);background-image:radial-gradient(60rem 38rem at 8% -8%,var(--glow1),transparent 62%),radial-gradient(52rem 38rem at 100% 6%,var(--glow2),transparent 62%),radial-gradient(56rem 40rem at 45% 108%,var(--glow3),transparent 62%);background-attachment:fixed;color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.4;padding-inline:16px;padding-block:28px 48px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.head h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,7vw,3.6rem);line-height:1;letter-spacing:-.02em;background:linear-gradient(90deg,var(--c1),#ff9d5c 45%,#ffd23f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.head p{margin:6px 0 0;color:var(--muted)}
+
+.tg{display:flex;flex-wrap:wrap;gap:8px 10px}
+.sg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.sg button{all:unset;cursor:pointer;padding:8px 15px;font-weight:700;font-size:.86rem;color:var(--muted);transition:background .15s}
+.sg button[aria-pressed=true]{background:linear-gradient(90deg,var(--c1),#ff9d5c);color:#101214}
+.sg button:focus-visible{outline:3px solid var(--c5);outline-offset:-3px}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{border-radius:22px;padding:15px 17px;color:#f5f5f6;min-width:0;display:flex;flex-direction:column;gap:3px;background:linear-gradient(145deg,#424347 0%,#2a2b2e 40%,#161719 100%);box-shadow:14px 16px 20px -8px rgba(0,0,0,.75),5px 6px 8px -4px rgba(0,0,0,.5),inset 10px 10px 18px -12px rgba(255,255,255,.16),inset -12px -12px 20px -12px rgba(0,0,0,.6)}
+.tile .k{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#bec0c5}
+.tile .v{font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,5vw,1.9rem);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile .s{font-size:.78rem;color:#bec0c5;font-variant-numeric:tabular-nums}
+
+.box{background:linear-gradient(160deg,#2c2d31,#1b1c1f 55%,#151618);border:1px solid #38393d;border-radius:24px;padding:14px;min-width:0;color:#f5f5f6;box-shadow:14px 16px 24px -10px rgba(0,0,0,.7),inset 8px 8px 16px -12px rgba(255,255,255,.14)}
+.ptitle{margin:2px 4px 12px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bec0c5;display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.ptitle b{font-family:var(--display);font-weight:800;letter-spacing:0;text-transform:none;font-size:1rem;background:linear-gradient(90deg,#35d0e6,#b87dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+#chart svg{width:100%;height:auto;display:block}
+#chart .ax{font:700 11px var(--body);fill:#bec0c5}#chart .val{font:800 12px var(--display);fill:#f5f5f6}#chart .gl{stroke:#3c3d40;stroke-width:1}
+
+.tw{overflow-x:auto;border-radius:16px;background:#141517;border:1px solid #2f3033}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;text-align:right;white-space:nowrap;font-size:.82rem;min-width:60px}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;z-index:2;min-width:58px;background:#1d1e21;font-weight:800;font-family:var(--display);color:#f5f5f6}
+thead th{font-family:var(--display);font-weight:800;font-size:.86rem;color:#101214;border-bottom:2px solid #141517;position:sticky;top:0}
+thead th:first-child{background:#1d1e21;color:#bec0c5;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase}
+td.c{font-weight:700;color:#101214;border-bottom:2px solid #141517;border-right:2px solid #141517}
+td.c.dk{color:#f5f5f6}
+td.na{color:#5b5d63;font-weight:500;border-bottom:2px solid #141517;border-right:2px solid #141517}
+td.part::after{content:"*";margin-left:1px}
+td.tot,th.tot{background:linear-gradient(180deg,#34353a,#222327);color:#f5f5f6;font-weight:800;border-bottom:2px solid #141517}
+th.tot{color:#ffd23f}
+tfoot td{position:sticky;bottom:0;background:linear-gradient(180deg,#34353a,#222327);font-weight:800;color:#f5f5f6;border-top:2px solid #4a4b50}
+tfoot td:first-child{background:#2a2b2f;color:#ffd23f}
+tfoot td.gt{background:linear-gradient(135deg,#ff4d8d,#ff9d5c);color:#101214}
+.note{margin:12px 4px 2px;font-size:.76rem;color:#9a9ca2}
+.leg{display:flex;align-items:center;gap:8px;margin:10px 4px 0;font-size:.74rem;color:#bec0c5}.leg i{flex:1;height:9px;border-radius:99px;max-width:240px}
+@media (min-width:640px){th,td{padding:11px 12px;font-size:.92rem;min-width:78px}.box{padding:18px}}
+</style></head><body>
+<div class="wrap">
+  <header class="head"><h1>Past Sales</h1><p>Indifeels Australia · AUD · Melbourne time · as at __UPDATED__</p></header>
+
+  <div class="tg" id="tg">
+    <div class="sg" id="gY" role="group" aria-label="Year type"><button data-v="fy">Financial year</button><button data-v="cy">Calendar year</button></div>
+    <div class="sg" id="gS" role="group" aria-label="Shipping"><button data-v="in">Incl. shipping</button><button data-v="ex">Excl. shipping</button></div>
+    <div class="sg" id="gM" role="group" aria-label="Measure"><button data-v="n">No. of orders</button><button data-v="s">Sales</button><button data-v="a">AOV</button></div>
+  </div>
+
+  <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
+
+  <section class="box"><h2 class="ptitle"><span>By year</span><b id="ct"></b></h2><div id="chart"></div></section>
+
+  <section class="box"><h2 class="ptitle"><span id="tt"></span><b id="tm"></b></h2>
+    <div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table></div>
+    <div class="leg"><span>Low</span><i id="lg"></i><span>High</span></div>
+    <p class="note" id="note"></p>
+  </section>
+</div>
+
+<script>
+var ROWS=__ROWS__;           // [ "YYYY-MM", orders, sales incl. shipping, shipping ]
+var TODAY="__TODAY__";
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var ST={y:"fy",s:"in",m:"s"};
+try{var sv=JSON.parse(localStorage.getItem("ps-st")||"null");if(sv&&sv.y&&sv.s&&sv.m)ST=sv}catch(e){}
+var BY={};ROWS.forEach(function(r){BY[r[0]]={n:r[1],s:r[2],h:r[3]}});
+var CUR=TODAY.slice(0,7),FIRST=ROWS.length?ROWS[0][0]:CUR;
+
+function money(n){return"$"+Math.round(n).toLocaleString("en-AU")}
+function kfmt(n){var a=Math.abs(n);return a>=1e6?"$"+(n/1e6).toFixed(2)+"M":a>=1e5?"$"+Math.round(n/1e3)+"k":a>=1e4?"$"+(n/1e3).toFixed(1)+"k":"$"+Math.round(n).toLocaleString("en-AU")}
+function nfmt(n){return Math.round(n).toLocaleString("en-AU")}
+function val(c,m){if(!c)return null;var s=c.s-(ST.s==="ex"?c.h:0);return m==="n"?c.n:m==="s"?s:(c.n>0?s/c.n:0)}
+function fmtv(v,m,compact){return v==null?"–":m==="n"?nfmt(v):(m==="a"?money(v):(compact?kfmt(v):money(v)))}
+function sum(list){var n=0,s=0,h=0;list.forEach(function(c){if(c){n+=c.n;s+=c.s;h+=c.h}});return{n:n,s:s,h:h}}
+function ym(y,m){return y+"-"+(m<10?"0":"")+m}
+
+/* years and the 12 month rows for the chosen year type */
+function build(){
+  var fy=ST.y==="fy",years=[],seen={};
+  Object.keys(BY).forEach(function(k){var y=+k.slice(0,4),m=+k.slice(5),yr=fy&&m>=7?y+1:y;if(!seen[yr]){seen[yr]=1;years.push(yr)}});
+  var cy=+CUR.slice(0,4),cm=+CUR.slice(5);if(!seen[fy&&cm>=7?cy+1:cy])years.push(fy&&cm>=7?cy+1:cy);
+  years.sort();
+  var order=fy?[7,8,9,10,11,12,1,2,3,4,5,6]:[1,2,3,4,5,6,7,8,9,10,11,12];
+  var cols=years.map(function(yr){
+    var cells=order.map(function(m){
+      var y=fy?(m>=7?yr-1:yr):yr,k=ym(y,m);
+      if(k<FIRST||k>CUR)return{k:k,none:true};
+      return{k:k,c:BY[k]||{n:0,s:0,h:0},part:k===CUR};
+    });
+    return{yr:yr,label:fy?"FY"+String(yr).slice(2):String(yr),cells:cells,t:sum(cells.map(function(x){return x.c}))};
+  });
+  return{cols:cols,order:order};
+}
+
+/* colour ramp: indigo > blue > teal > yellow > orange > pink */
+var RAMP=[[0,[58,52,140]],[.22,[40,110,200]],[.45,[18,184,134]],[.68,[255,210,63]],[.84,[255,140,70]],[1,[255,77,141]]];
+function ramp(t){t=Math.max(0,Math.min(1,t));for(var i=1;i<RAMP.length;i++){if(t<=RAMP[i][0]){var a=RAMP[i-1],b=RAMP[i],f=(t-a[0])/(b[0]-a[0]);return a[1].map(function(v,j){return Math.round(v+(b[1][j]-v)*f)})}}return RAMP[RAMP.length-1][1]}
+function lum(c){return(.299*c[0]+.587*c[1]+.114*c[2])/255}
+
+function render(){
+  var B=build(),m=ST.m,cols=B.cols;
+  ["gY","gS","gM"].forEach(function(id){var k=id==="gY"?"y":id==="gS"?"s":"m";[].forEach.call(document.getElementById(id).children,function(b){b.setAttribute("aria-pressed",b.dataset.v===ST[k])})});
+  var mname={n:"No. of orders",s:"Sales",a:"Average order value"}[m],ship=ST.s==="ex"?"excl. shipping":"incl. shipping";
+  document.getElementById("tt").textContent=(ST.y==="fy"?"Financial years (Jul to Jun)":"Calendar years (Jan to Dec)");
+  document.getElementById("tm").textContent=mname+(m==="n"?"":" · "+ship);
+  document.getElementById("ct").textContent=mname+(m==="n"?"":" · "+ship);
+
+  /* heat scale across every full month so years compare; the running month is shown but not used for the scale */
+  var all=[];cols.forEach(function(c){c.cells.forEach(function(x){if(!x.none&&!x.part){var v=val(x.c,m);if(v!=null&&(m==="a"?x.c.n>0:true))all.push(v)}})});
+  var mx=Math.max.apply(null,all.concat([1])),mn=Math.min.apply(null,all.concat([mx]));
+  function tOf(v){return mx===mn?.5:Math.pow(Math.max(0,(v-mn)/(mx-mn)),.8)}
+
+  var h='<tr><th>Month</th>'+cols.map(function(c){return'<th style="background:'+gradHead(c.yr)+'">'+c.label+'</th>'}).join("")+'<th class="tot">Total</th></tr>';
+  document.getElementById("th").innerHTML=h;
+
+  var rowsHtml="",ci;
+  B.order.forEach(function(mo,ri){
+    var rowCells=[];
+    rowsHtml+='<tr><td>'+MON[mo-1]+'</td>';
+    cols.forEach(function(c){
+      var x=c.cells[ri];
+      if(x.none){rowsHtml+='<td class="na">–</td>';return}
+      rowCells.push(x.c);
+      var v=val(x.c,m);
+      if(m==="a"&&!(x.c.n>0)){rowsHtml+='<td class="na">–</td>';return}
+      var col=ramp(tOf(v)),dk=lum(col)>.5;
+      rowsHtml+='<td class="c'+(dk?"":" dk")+(x.part?" part":"")+'" style="background:rgb('+col.join(",")+')" title="'+x.k+'">'+fmtv(v,m,true)+'</td>';
+    });
+    rowsHtml+='<td class="tot">'+fmtv(val(sum(rowCells),m),m,true)+'</td></tr>';
+  });
+  document.getElementById("tb").innerHTML=rowsHtml;
+
+  var gt=sum(cols.map(function(c){return c.t}));
+  document.getElementById("tf").innerHTML='<tr><td>Total</td>'+cols.map(function(c){return'<td>'+fmtv(val(c.t,m),m,true)+'</td>'}).join("")+'<td class="gt">'+fmtv(val(gt,m),m,true)+'</td></tr>';
+
+  var lo=ramp(0),mid=ramp(.5),hi=ramp(1);
+  document.getElementById("lg").style.background="linear-gradient(90deg,"+[0,.22,.45,.68,.84,1].map(function(t){return"rgb("+ramp(t).join(",")+")"}).join(",")+")";
+
+  tiles(cols,m,gt);chart(cols,m);
+
+  var first=cols.length?cols[0]:null,partial=cols.length&&cols[cols.length-1].cells.some(function(x){return x.part});
+  document.getElementById("note").textContent="Orders are counted by the date they were placed (Melbourne time), cancelled and test orders left out. Sales are order totals after refunds, GST included"+(ST.s==="ex"?", with shipping taken out":", shipping included")+". AOV = sales ÷ orders. Colours compare every month in the table."+(partial?" * Month in progress, not used for the colour scale.":"")+(first&&first.cells.some(function(x){return x.none&&x.k<FIRST})?" – = before the first order or not happened yet.":"");
+}
+function gradHead(i){var cs=["#ff6fa5,#ff9d5c","#35d0e6,#7a93ff","#ffd23f,#ff9d5c","#3ddc84,#35d0e6","#b87dff,#ff6fa5","#ff9d5c,#ffd23f","#7a93ff,#b87dff"];return"linear-gradient(135deg,"+cs[i%cs.length]+")"}
+
+function tiles(cols,m,gt){
+  var latest=cols[cols.length-1],done=cols.filter(function(c){return !c.cells.some(function(x){return x.part})&&!c.cells.some(function(x){return x.none&&x.k<FIRST})});
+  var bestY=null;(done.length?done:cols).forEach(function(c){var v=val(c.t,m);if(bestY===null||v>bestY.v)bestY={v:v,c:c}});
+  var bestM=null;cols.forEach(function(c){c.cells.forEach(function(x){if(!x.none&&!x.part&&(m!=="a"||x.c.n>0)){var v=val(x.c,m);if(bestM===null||v>bestM.v)bestM={v:v,x:x}}})});
+  function sub(t){return nfmt(t.n)+" orders · AOV "+money(val(t,"a"))}
+  var T=[
+    {k:latest.label+" so far",v:val(latest.t,m),s:sub(latest.t),g:"linear-gradient(90deg,#35d0e6,#7a93ff)"},
+    {k:"Best year"+(bestY?" · "+bestY.c.label:""),v:bestY?bestY.v:0,s:bestY?sub(bestY.c.t):"",g:"linear-gradient(90deg,#ffd23f,#ff9d5c)"},
+    {k:"Best month"+(bestM?" · "+MON[+bestM.x.k.slice(5)-1]+" "+bestM.x.k.slice(0,4):""),v:bestM?bestM.v:0,s:bestM?sub(bestM.x.c):"",g:"linear-gradient(90deg,#ff6fa5,#b87dff)"},
+    {k:"All time",v:val(gt,m),s:sub(gt),g:"linear-gradient(90deg,#3ddc84,#35d0e6)"}
+  ];
+  document.getElementById("tiles").innerHTML=T.map(function(t){return'<div class="tile"><span class="k">'+t.k+'</span><span class="v" style="--g:'+t.g+'">'+fmtv(t.v,m,true)+'</span><span class="s">'+t.s+'</span></div>'}).join("");
+}
+
+function chart(cols,m){
+  var W=700,H=250,L=8,R=8,T=26,Bm=30,n=cols.length,vals=cols.map(function(c){return val(c.t,m)||0}),mx=Math.max.apply(null,vals.concat([1])),bw=Math.min(70,(W-L-R)/n*.62),step=(W-L-R)/n;
+  var pal=[["#ff6fa5","#ff9d5c"],["#35d0e6","#7a93ff"],["#ffd23f","#ff9d5c"],["#3ddc84","#35d0e6"],["#b87dff","#ff6fa5"],["#ff9d5c","#ffd23f"],["#7a93ff","#b87dff"]];
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Total by year"><defs>'+pal.map(function(p,i){return'<linearGradient id="bg'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p[0]+'"/><stop offset="1" stop-color="'+p[1]+'"/></linearGradient>'}).join("")+'</defs>';
+  [0,.5,1].forEach(function(f){var y=T+(H-T-Bm)*(1-f);s+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/>'});
+  cols.forEach(function(c,i){var v=vals[i],bh=(H-T-Bm)*v/mx,x=L+step*i+(step-bw)/2,y=H-Bm-bh,part=c.cells.some(function(z){return z.part});
+    s+='<rect x="'+(x+4)+'" y="'+(y+4)+'" width="'+bw+'" height="'+bh+'" rx="9" fill="#000" opacity=".35"/><rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(bh,2)+'" rx="9" fill="url(#bg'+(i%pal.length)+')"'+(part?' opacity=".8"':'')+'/>'
+     +'<text class="val" x="'+(x+bw/2)+'" y="'+(y-7)+'" text-anchor="middle">'+fmtv(v,m,true)+(part?"*":"")+'</text><text class="ax" x="'+(x+bw/2)+'" y="'+(H-10)+'" text-anchor="middle">'+c.label+'</text>'});
+  document.getElementById("chart").innerHTML=s+'</svg>';
+}
+
+[].forEach.call(document.querySelectorAll(".sg"),function(g){g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var k=g.id==="gY"?"y":g.id==="gS"?"s":"m";ST[k]=b.dataset.v;try{localStorage.setItem("ps-st",JSON.stringify(ST))}catch(x){}render()})});
+render();
+</script></body></html>
