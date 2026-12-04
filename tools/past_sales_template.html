@@ -134,12 +134,12 @@ function ramp(t){t=Math.max(0,Math.min(1,t));var L=88-t*54,S=78+t*6;return hsl(2
 function hsl(h,s,l){s/=100;l/=100;var a=s*Math.min(l,1-l);function f(n){var k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))}return[f(0),f(8),f(4)]}
 function lum(c){return(.299*c[0]+.587*c[1]+.114*c[2])/255}
 
-/* seasonal forecast for the year in progress: based only on 2023 and 2024 (FY23, FY24) */
+/* seasonal forecast for the year in progress: based only on 2025 and 2026 (FY25, FY26), the two-store years, not the start-up years */
 function forecast(cols){
   var cur=cols[cols.length-1];if(!cur)return null;
   var k=0;cur.cells.forEach(function(x,i){if(!x.none&&!x.part)k=i+1});
   if(!cur.cells.some(function(x){return x.part})||k<1)return null;
-  var prev=cols.slice(0,-1).filter(function(c){return(c.yr===2023||c.yr===2024)&&c.cells.every(function(x){return !x.none&&!x.part})});
+  var prev=cols.slice(0,-1).filter(function(c){return(c.yr===2025||c.yr===2026)&&c.cells.every(function(x){return !x.none&&!x.part})});
   if(!prev.length)return null;
   var out={k:k,years:prev.map(function(c){return c.label}),cells:[],t:{}};
   ["n","s","h"].forEach(function(f){
