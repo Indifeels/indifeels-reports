@@ -385,44 +385,158 @@
   {
    "code": "m451",
    "name": "Indians in Melbourne",
-   "result": "",
-   "note": ""
+   "result": "Y",
+   "note": "Posted: group rules say no promotions, check"
   },
   {
    "code": "m453",
    "name": "Indians In Geelong",
-   "result": "",
+   "result": "Y",
    "note": ""
   },
   {
    "code": "m454",
    "name": "INDIANS IN BLACKTOWN, GLENWOOD, SYDNEY, AUS",
-   "result": "",
+   "result": "Y",
    "note": ""
   },
   {
    "code": "m455",
    "name": "Delhi wale in Melbourne",
    "result": "",
-   "note": ""
+   "note": "Skipped: not relevant (property group)"
   },
   {
    "code": "m456",
    "name": "Indians in PointCook & Santuary Lakes",
-   "result": "",
+   "result": "Y",
    "note": ""
   },
   {
    "code": "m457",
    "name": "INDIANS IN PAKENHAM",
-   "result": "",
+   "result": "Y",
    "note": ""
   },
   {
    "code": "m458",
    "name": "Indians in Clayton",
-   "result": "",
+   "result": "Y",
    "note": ""
+  },
+  {
+   "code": "m459",
+   "name": "Indians in Melbourne",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m460",
+   "name": "Indians in Epping, Thomastown, Craigieburn, Wollert, Mernda, Donnybrook",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m462",
+   "name": "INDians in Australia (INDiA)",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m463",
+   "name": "Indians In Australia Group",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m464",
+   "name": "INDIANS IN MELTON",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m465",
+   "name": "Indians in Brisbane",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m468",
+   "name": "Indians in Epping and Wollert",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m470",
+   "name": "Indians in Sunshine Coast",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m473",
+   "name": "Pakistani Youth Australia",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m477",
+   "name": "Nepali Community in Australia",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m478",
+   "name": "Australia Nepal community",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m479",
+   "name": "Nepali In Australia",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m461",
+   "name": "Indians In Guildford",
+   "result": "Y",
+   "note": "Posted: UK group, check"
+  },
+  {
+   "code": "m466",
+   "name": "Indian Community in Australia",
+   "result": "",
+   "note": "Skipped: Marketplace restriction (buy/sell group)"
+  },
+  {
+   "code": "m469",
+   "name": "Indians in Ipswich, Redbank and Springfield area",
+   "result": "",
+   "note": "Skipped: Marketplace restriction (buy/sell group)"
+  },
+  {
+   "code": "m474",
+   "name": "Pakistani community In Australia",
+   "result": "",
+   "note": "Skipped: Marketplace restriction (buy/sell group)"
+  },
+  {
+   "code": "m467",
+   "name": "Indians in Mahogany/ Seton/ Auburn Bay",
+   "result": "",
+   "note": "Skipped: not relevant (Canada group)"
+  },
+  {
+   "code": "m475",
+   "name": "All Pakistanis In Australia",
+   "result": "Pending",
+   "note": "Posted: pending admin approval"
+  },
+  {
+   "code": "m476",
+   "name": "Nepalese in Australia",
+   "result": "Y",
+   "note": "Posted: group wants paid business promo, check"
   }
  ],
  "deferred": [
@@ -443,8 +557,8 @@
   },
   {
    "date": "2026-12-05",
-   "posts": 4,
-   "groups": 4,
+   "posts": 25,
+   "groups": 25,
    "sessions": 0,
    "orders": 0
   }
