@@ -139,21 +139,9 @@
    "orders": 0
   },
   {
-   "code": "m410",
-   "name": "Indian Community Melbourne Victoria",
-   "result": "Skipped: Marketplace restriction (buy/sell group)",
-   "note": ""
-  },
-  {
    "code": "m411",
    "name": "Wyndham Council Indian Community Group",
    "result": "Pending admin approval",
-   "note": ""
-  },
-  {
-   "code": "m412",
-   "name": "Tarneit Truganina Williams Landing Community",
-   "result": "Skipped: Marketplace restriction (buy/sell group)",
    "note": ""
   },
   {
@@ -216,12 +204,6 @@
    "live": "2026-12-04",
    "sessions": 0,
    "orders": 0
-  },
-  {
-   "code": "m423",
-   "name": "INDIAN AUSTRALIAN MUSLIMS COMMUNITY -Melbourne",
-   "result": "Skipped: Marketplace restriction (buy/sell group)",
-   "note": ""
   },
   {
    "code": "m425",
@@ -308,12 +290,6 @@
    "orders": 0
   },
   {
-   "code": "m437",
-   "name": "Indians in Melbourne...",
-   "result": "Skipped: link opens a different group (Dubai business)",
-   "note": ""
-  },
-  {
    "code": "m439",
    "name": "Indian Bazaar In Australia",
    "result": "Pending admin approval",
@@ -332,12 +308,6 @@
    "note": ""
   },
   {
-   "code": "m443",
-   "name": "Pakistani Community",
-   "result": "",
-   "note": ""
-  },
-  {
    "code": "m444",
    "name": "Pakistanis in Melbourne",
    "result": "Join requested 5 Dec (private)",
@@ -353,12 +323,6 @@
    "orders": 0
   },
   {
-   "code": "m447",
-   "name": "CRANBOURNE, CLYDE INDIAN COMMUNITY",
-   "result": "Skipped: Marketplace restriction (buy/sell group)",
-   "note": ""
-  },
-  {
    "code": "m448",
    "name": "Indians in Werribee, Wyndham vale, Mano",
    "result": "Y",
@@ -368,12 +332,6 @@
    "orders": 0
   },
   {
-   "code": "m449",
-   "name": "INDIAN COMMUNITY CRAIGIEBURN",
-   "result": "Posted: group rules say no promotions, check",
-   "note": ""
-  },
-  {
    "code": "m450",
    "name": "Punjabi Community in Cranbourne, Clyde a",
    "result": "Y",
@@ -381,12 +339,6 @@
    "live": "2026-12-05",
    "sessions": 0,
    "orders": 0
-  },
-  {
-   "code": "m451",
-   "name": "Indians in Melbourne",
-   "result": "Y",
-   "note": "Posted: group rules say no promotions, check"
   },
   {
    "code": "m453",
@@ -499,44 +451,14 @@
   {
    "code": "m461",
    "name": "Indians In Guildford",
-   "result": "Y",
-   "note": "Posted: UK group, check"
-  },
-  {
-   "code": "m466",
-   "name": "Indian Community in Australia",
    "result": "",
-   "note": "Skipped: Marketplace restriction (buy/sell group)"
-  },
-  {
-   "code": "m469",
-   "name": "Indians in Ipswich, Redbank and Springfield area",
-   "result": "",
-   "note": "Skipped: Marketplace restriction (buy/sell group)"
-  },
-  {
-   "code": "m474",
-   "name": "Pakistani community In Australia",
-   "result": "",
-   "note": "Skipped: Marketplace restriction (buy/sell group)"
-  },
-  {
-   "code": "m467",
-   "name": "Indians in Mahogany/ Seton/ Auburn Bay",
-   "result": "",
-   "note": "Skipped: not relevant (Canada group)"
+   "note": "Post deleted (UK group)"
   },
   {
    "code": "m475",
    "name": "All Pakistanis In Australia",
    "result": "Pending",
    "note": "Posted: pending admin approval"
-  },
-  {
-   "code": "m476",
-   "name": "Nepalese in Australia",
-   "result": "Y",
-   "note": "Posted: group wants paid business promo, check"
   }
  ],
  "deferred": [
@@ -557,8 +479,8 @@
   },
   {
    "date": "2026-12-05",
-   "posts": 25,
-   "groups": 25,
+   "posts": 21,
+   "groups": 21,
    "sessions": 0,
    "orders": 0
   }
