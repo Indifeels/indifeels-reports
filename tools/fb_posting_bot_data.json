@@ -459,6 +459,36 @@
    "name": "All Pakistanis In Australia",
    "result": "Pending",
    "note": "Posted: pending admin approval"
+  },
+  {
+   "code": "m480",
+   "name": "Nepalese Living in Australia",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m481",
+   "name": "Gujaratis In Sydney",
+   "result": "",
+   "note": "Skipped: Marketplace restriction (buy/sell group)"
+  },
+  {
+   "code": "m482",
+   "name": "Gujarati Community In Sydney",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m483",
+   "name": "Gujarati In Sydney",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m484",
+   "name": "Gujaratis In Sydney (NSW)",
+   "result": "Y",
+   "note": ""
   }
  ],
  "deferred": [
@@ -479,8 +509,8 @@
   },
   {
    "date": "2026-12-05",
-   "posts": 21,
-   "groups": 21,
+   "posts": 25,
+   "groups": 25,
    "sessions": 0,
    "orders": 0
   }
