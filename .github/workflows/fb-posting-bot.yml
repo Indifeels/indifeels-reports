@@ -80,6 +80,7 @@ jobs:
       - name: Validate report contract
         if: steps.gate.outputs.go == '1'
         env:
+          WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
           SHOPIFY_TOKEN: ${{ secrets.SHOPIFY_TOKEN }}
         run: python3 tools/report_preflight.py --phase pre fb-posting-bot
 
