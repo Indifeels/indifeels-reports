@@ -106,7 +106,7 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-04",
-   "sessions": 3,
+   "sessions": 6,
    "orders": 0
   },
   {
@@ -344,13 +344,17 @@
    "code": "m453",
    "name": "Indians In Geelong",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m454",
    "name": "INDIANS IN BLACKTOWN, GLENWOOD, SYDNEY, AUS",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m455",
@@ -362,91 +366,121 @@
    "code": "m456",
    "name": "Indians in PointCook & Santuary Lakes",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m457",
    "name": "INDIANS IN PAKENHAM",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m458",
    "name": "Indians in Clayton",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m459",
    "name": "Indians in Melbourne",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m460",
    "name": "Indians in Epping, Thomastown, Craigieburn, Wollert, Mernda, Donnybrook",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m462",
    "name": "INDians in Australia (INDiA)",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m463",
    "name": "Indians In Australia Group",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m464",
    "name": "INDIANS IN MELTON",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m465",
    "name": "Indians in Brisbane",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m468",
    "name": "Indians in Epping and Wollert",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m470",
    "name": "Indians in Sunshine Coast",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m473",
    "name": "Pakistani Youth Australia",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m477",
    "name": "Nepali Community in Australia",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m478",
    "name": "Australia Nepal community",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m479",
    "name": "Nepali In Australia",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m461",
@@ -464,7 +498,9 @@
    "code": "m480",
    "name": "Nepalese Living in Australia",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m481",
@@ -476,19 +512,25 @@
    "code": "m482",
    "name": "Gujarati Community In Sydney",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m483",
    "name": "Gujarati In Sydney",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m484",
    "name": "Gujaratis In Sydney (NSW)",
    "result": "Y",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   }
  ],
  "deferred": [
@@ -511,8 +553,9 @@
    "date": "2026-12-05",
    "posts": 25,
    "groups": 25,
-   "sessions": 0,
+   "sessions": 3,
    "orders": 0
   }
- ]
+ ],
+ "refreshed_at": "05 Dec 2026, 16:48"
 }
