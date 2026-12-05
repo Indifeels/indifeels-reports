@@ -5,7 +5,7 @@
   "verified": "2026-12-04"
  },
  "round": 1,
- "date": "2026-12-04",
+ "date": "2026-12-05",
  "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
@@ -340,38 +340,47 @@
   {
    "code": "m444",
    "name": "Pakistanis in Melbourne",
-   "result": "",
+   "result": "Join requested 5 Dec (private)",
    "note": ""
   },
   {
    "code": "m445",
    "name": "INDIANS IN CLAYTON, DANDENONG, CLYDE, BE",
-   "result": "",
-   "note": ""
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-05",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m447",
    "name": "CRANBOURNE, CLYDE INDIAN COMMUNITY",
-   "result": "",
+   "result": "Skipped: Marketplace restriction (buy/sell group)",
    "note": ""
   },
   {
    "code": "m448",
    "name": "Indians in Werribee, Wyndham vale, Mano",
-   "result": "",
-   "note": ""
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-05",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m449",
    "name": "INDIAN COMMUNITY CRAIGIEBURN",
-   "result": "",
+   "result": "Posted: group rules say no promotions, check",
    "note": ""
   },
   {
    "code": "m450",
    "name": "Punjabi Community in Cranbourne, Clyde a",
-   "result": "",
-   "note": ""
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-05",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m451",
@@ -430,6 +439,13 @@
    "posts": 21,
    "groups": 21,
    "sessions": 17,
+   "orders": 0
+  },
+  {
+   "date": "2026-12-05",
+   "posts": 4,
+   "groups": 4,
+   "sessions": 0,
    "orders": 0
   }
  ]
