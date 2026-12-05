@@ -1,0 +1,121 @@
+name: Facebook Posting Bot
+
+# Facebook Posting Bot: refreshes GA4 sessions and Shopify orders per group code, then republishes. Manual Refresh button in the report.
+run-name: "${{ github.event.action == 'report-schedule' && format('Schedule {0}', github.event.client_payload.schedule_group) || github.workflow }}"
+
+on:
+  repository_dispatch:
+    types: [report-schedule]
+  workflow_dispatch:
+
+concurrency:
+  # Per-workflow lock: prevents duplicate runs of this workflow from cancelling unrelated report refreshes.
+  group: ${{ github.event.action == 'report-schedule' && !(contains(github.event.client_payload.report_ids, 'fb-posting-bot')) && format('ignored-{0}', github.event.client_payload.schedule_group) || 'indifeels-fb-posting-bot' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    if: (github.event.action != 'report-schedule' || (contains(github.event.client_payload.report_ids, 'fb-posting-bot')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Schedule Panel dispatch gate
+        id: gate
+        run: |
+          echo "go=1" >> "$GITHUB_OUTPUT"
+
+      - name: Let a new order settle in Shopify
+        if: steps.gate.outputs.go == '1' && github.event.action == 'report-schedule'
+        run: sleep 30
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == '1'
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == '1'
+        with:
+          python-version: "3.12"
+
+      - name: Install report dependency
+        if: steps.gate.outputs.go == '1'
+        run: pip install cryptography
+
+      - name: Load Facebook Posting Bot encryption key
+        if: steps.gate.outputs.go == '1'
+        env:
+          SYNC_READ_TOKEN: ${{ secrets.SYNC_READ_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, re, urllib.request
+
+          cfg = open("config.js", encoding="utf-8").read()
+          url = re.search(r'url:\s*"([^"]+)"', cfg).group(1)
+          anon = re.search(r'key:\s*"([^"]+)"', cfg).group(1)
+          req = urllib.request.Request(
+              url + "/rest/v1/rpc/sync_get_report_keys",
+              method="POST",
+              data=json.dumps({
+                  "p_token": os.environ["SYNC_READ_TOKEN"],
+                  "p_report_ids": ["fb-posting-bot"],
+              }).encode(),
+              headers={"apikey": anon, "Content-Type": "application/json"},
+          )
+          rows = json.load(urllib.request.urlopen(req, timeout=60))
+          if not rows or not rows[0].get("key_b64"):
+              raise SystemExit("Facebook Posting Bot encryption key is unavailable in Supabase")
+          key = rows[0]["key_b64"].strip()
+          if len(base64.b64decode(key)) != 32:
+              raise SystemExit("Facebook Posting Bot encryption key is invalid")
+          print("::add-mask::" + key)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+              env.write("FB_POSTING_BOT_KEY=" + key + "\n")
+          print("Facebook Posting Bot encryption key loaded")
+          PY
+
+      - name: Validate report contract
+        if: steps.gate.outputs.go == '1'
+        env:
+          SHOPIFY_TOKEN: ${{ secrets.SHOPIFY_TOKEN }}
+        run: python3 tools/report_preflight.py --phase pre fb-posting-bot
+
+      - name: Fetch latest sessions and orders
+        if: steps.gate.outputs.go == '1'
+        env:
+          WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
+          SHOPIFY_TOKEN: ${{ secrets.SHOPIFY_TOKEN }}
+          SHOPIFY_SHOP: bvdxj3-r8.myshopify.com
+        run: python3 tools/fb_posting_bot_refresh.py
+
+      - name: Build Facebook Posting Bot
+        if: steps.gate.outputs.go == '1'
+        run: python3 tools/fb_posting_bot.py
+
+      - name: Verify report files
+        if: steps.gate.outputs.go == '1'
+        run: |
+          test -s r/fb-posting-bot.bin
+          test -s r/fb-posting-bot.meta.bin
+          grep -q '"fb-posting-bot"' r/status.json
+
+      - name: Publish report
+        if: always() && steps.gate.outputs.go == '1'
+        run: |
+          python3 tools/report_preflight.py --phase post fb-posting-bot
+          git config user.name "Indifeels fb posting bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add r/status.json tools/fb_posting_bot_data.json
+          [ -f r/fb-posting-bot.bin ] && git add r/fb-posting-bot.bin || true
+          [ -f r/fb-posting-bot.meta.bin ] && git add r/fb-posting-bot.meta.bin || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh Facebook Posting Bot (${{ github.event.client_payload.order || github.event_name }})"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

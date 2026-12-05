@@ -1687,6 +1687,33 @@
     }
   });
 
+  // ---------- Facebook Posting Bot: Refresh button ----------
+  // Queues the report's GitHub refresh through the signed-in session, waits for it, then reopens the report.
+  window.addEventListener("message", async (event) => {
+    const fr = $("#rep-frame");
+    if (!fr || event.source !== fr.contentWindow) return;
+    const d = event.data || {};
+    if (d.type !== "fbbot" || d.action !== "refresh" || location.hash !== "#fb-posting-bot") return;
+    const reply = (o) => { try { fr.contentWindow?.postMessage(Object.assign({ type: "fbbot-result" }, o), "*"); } catch (_) {} };
+    try {
+      const { data, error } = await sb.rpc("request_report_refresh", { p_report: "fb-posting-bot" });
+      if (error) throw new Error(error.message);
+      const since = Date.now() - 60000;
+      for (let i = 0; i < 80; i++) {
+        await sleep(8000);
+        const { data: rows } = await sb.from("report_refresh_runs").select("status,detail,scheduled_at").eq("report_id", "fb-posting-bot").order("scheduled_at", { ascending: false }).limit(1);
+        const r = rows && rows[0];
+        if (!r || Date.parse(r.scheduled_at) < since) continue;
+        reply({ ok: true, status: r.status });
+        if (r.status === "completed") { await sleep(15000); if (location.hash === "#fb-posting-bot") openReport("fb-posting-bot"); return; }
+        if (r.status === "failed") throw new Error(r.detail || "Refresh failed");
+      }
+      throw new Error("Refresh is taking too long. Check Schedule Panel > Refresh activity.");
+    } catch (err) {
+      reply({ ok: false, status: "failed", error: err?.message || "Couldn't refresh." });
+    }
+  });
+
   // ---------- Google Scorecard: save an order's attribution to Shopify ----------
   // The report page never holds credentials. It asks here; this uses the signed-in user's session and the same
   // "order-attribution" function the Order Attribution report uses, which writes custom.order_source to Shopify via GitHub.

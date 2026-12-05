@@ -545,17 +545,21 @@
     {
       "id": "fb-posting-bot",
       "title": "Indifeels Facebook Posting Bot",
-      "workflow": "claude-scheduled-task",
+      "workflow": "fb-posting-bot.yml",
       "refresh_times": [
-        "on request"
+        "refresh button"
       ],
       "required_env": [
+        "WINDSOR_API_KEY",
+        "SHOPIFY_TOKEN",
         "FB_POSTING_BOT_KEY"
       ],
       "builders": [
         "tools/fb_posting_bot.py",
+        "tools/fb_posting_bot_refresh.py",
         "tools/fb_posting_bot_template.html",
-        "tools/fb_posting_bot_data.json"
+        "tools/fb_posting_bot_data.json",
+        "tools/website_link_tracking.py"
       ],
       "outputs": [
         "r/fb-posting-bot.bin",

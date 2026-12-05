@@ -22,11 +22,13 @@ h2{font:600 16px "Space Grotesk",system-ui,sans-serif;margin:0 0 10px}
 table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mute);font-weight:500}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}.dg{background:var(--g)}.dy{background:var(--y)}.dr{background:var(--r)}.dn{background:var(--mute);opacity:.5}.mono{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all}
 a{color:var(--accent)}
+#rf{background:var(--tile);box-shadow:var(--sh);color:var(--ink);border:0;border-radius:99px;padding:9px 16px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}#rf:disabled{opacity:.6;cursor:default}
 @media(max-width:560px){.ph{grid-template-columns:repeat(2,1fr)}}
 </style>
 <div class="wrap">
-<h1>Indifeels Facebook Posting Bot</h1>
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px"><h1>Indifeels Facebook Posting Bot</h1><button id="rf" type="button" style="margin-top:22px;white-space:nowrap">↻ Refresh</button></div>
 <p class="sub">Approval-based group posting. Nothing is posted until you approve the photos, caption and scope.</p>
+<p class="sub" id="ts" style="margin:-8px 0 12px;font-size:12px"></p>
 <div class="sum" id="sum"></div>
 <div class="card"><h2>Posting profile</h2><div id="prof"></div></div>
 <div class="card"><h2>Photos in posting order</h2><div class="ph" id="ph"></div></div>
@@ -40,6 +42,10 @@ a{color:var(--accent)}
 (function(){
 var D=JSON.parse(document.getElementById("data").textContent),$=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+$("ts").textContent="Last refreshed: "+(D.refreshed_at||"not yet refreshed");
+(function(){var b=$("rf");b.addEventListener("click",function(){b.disabled=true;b.textContent="Refreshing…";window.parent.postMessage({type:"fbbot",action:"refresh"},"*")});
+window.addEventListener("message",function(e){var d=e.data||{};if(d.type!=="fbbot-result")return;if(d.ok===false){b.disabled=false;b.textContent="↻ Refresh";$("ts").textContent="Refresh failed: "+(d.error||"try again");return}
+b.textContent=d.status==="in_progress"?"Fetching latest data…":"Queued…"})})();
 var live=D.groups.filter(function(g){return g.result==="Y"}).length,pend=D.groups.filter(function(g){return g.result&&g.result!=="Y"}).length;
 $("sum").innerHTML=[["Round","R"+D.round],["Date",D.date],["Groups planned",D.groups.length],["Live",live],["Pending / blocked",pend],["Approval",D.approved?"Approved":"Waiting"]].map(function(k){return'<div class="k"><small>'+k[0]+'</small><b>'+esc(k[1])+'</b></div>'}).join("");
 $("prof").innerHTML='<a href="'+esc(D.profile.url)+'" target="_blank" rel="noopener">'+esc(D.profile.name)+'</a><span class="pill ok">Verified '+esc(D.profile.verified)+'</span>';
