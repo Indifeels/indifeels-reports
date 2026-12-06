@@ -301,7 +301,7 @@ function bJourney(o){if(o.js==="-")return null;const us=(o.us||"").toLowerCase()
   if(us==="google"&&um==="cpc")return"Google";
   if(um.startsWith("tracked")||um==="paid")return"Facebook";
   return"Organic"}
-const CODE_BY_ID={"24024424291":"A","24030760799":"B","24038797431":"C","24331135133":"E","24383403560":"F"};
+const CODE_BY_ID={"24024424291":"A","24030760799":"B","24038797431":"C","24331135133":"E","24383403560":"F","24545908217":"G","23024479117":"H"};
 function campCode(uc){if(!uc)return null;if(CODE_BY_ID[uc])return CODE_BY_ID[uc];
   if(uc.startsWith("Tracked_MM_Feed"))return"A";if(uc.startsWith("Tracked_MM_Sales"))return"B";if(uc.startsWith("Tracked_MM_Best"))return"C";return null}
 const QD=D.qd||{};
@@ -334,7 +334,7 @@ const gCode=o=>eff(o)==="Google"?campCode(o.uc):null;
 /* ---------- ads ---------- */
 const ADSROWS=D.ads;const CAMP=D.camps;
 const DATES=[...new Set(ADSROWS.map(r=>r.d))].sort();
-const TRACKED=["A","B","C","E","F"];
+const TRACKED=["A","B","C","E","F","G","H"];
 function adsDay(d,codes){let s=0,v=0;ADSROWS.forEach(r=>{if(r.d===d&&codes.includes(r.c)){s+=r.sp;v+=r.val}});return{s,v}}
 function dayRev(d){return ORD.filter(o=>o.d===d&&eff(o)==="Google").reduce((a,o)=>a+o.a,0)}
 function profitDays(){return DATES.map(d=>{const a=adsDay(d,TRACKED);const rev=BASIS==="shopify"?dayRev(d):a.v;const net=rev*NET;return{d,spend:a.s,rev,net,fixed:EXPERT_DAY,profit:net-a.s-EXPERT_DAY}})}
