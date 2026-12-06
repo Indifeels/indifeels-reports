@@ -89,6 +89,7 @@ jobs:
         env:
           SHOPIFY_TOKEN: ${{ secrets.SHOPIFY_TOKEN }}
           SHOPIFY_SHOP: bvdxj3-r8.myshopify.com
+          WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
         run: python3 tools/past_sales.py
 
       - name: Verify report files

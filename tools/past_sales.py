@@ -62,10 +62,42 @@ def monthly(orders, now):
     return out
 
 
-def build_page(rows, now):
+def keep_rate(now):
+    """Average 'you keep per $100 sold' over every FULL month since Profit Flow's data starts (18 Apr 2026).
+    Same rules as the Profit Flow report: sales less GST (card only), product cost 32%, Google + Meta ads, fixed costs.
+    Returns {"rate", "months": [[YYYY-MM, sales, net]]} or None (never blocks the report)."""
+    try:
+        import calendar
+        import profit_flow as pf
+        start, end = pf.START, now.date().isoformat()
+        share = pf.ads_share(end)
+        days = pf.daily(pf.fetch_orders(start), pf.windsor("google_ads", pf.GOOGLE_ACCT, start, end),
+                        pf.windsor("facebook", pf.META_ACCT, start, end), start, now.date(), share)
+        fixed = sum(f["amount"] for f in pf.CONFIG["fixed_monthly"] if f["amount"] is not None)
+        by = {}
+        for r in days:
+            k = r["d"][:7]
+            dim = calendar.monthrange(int(k[:4]), int(k[5:]))[1]
+            card = sum(r[c][0] for c in "GFO")
+            sales = card + sum(r[c][1] for c in "GFO")
+            net = sales - card / 11 - sales * pf.CONFIG["product_cost_pct"] - r["g"] - r["m"] - fixed / dim
+            b = by.setdefault(k, [0.0, 0.0, 0])
+            b[0] += sales; b[1] += net; b[2] += 1
+        full = [[k, round(v[0]), round(v[1])] for k, v in sorted(by.items())
+                if v[2] == calendar.monthrange(int(k[:4]), int(k[5:]))[1] and v[0] > 0]
+        if not full:
+            return None
+        return {"rate": round(sum(m[2] for m in full) / sum(m[1] for m in full), 4), "months": full}
+    except Exception as exc:
+        print("keep rate skipped:", str(exc)[:300])
+        return None
+
+
+def build_page(rows, now, keep=None):
     h = open(TEMPLATE, encoding="utf-8").read()
     updated = now.strftime("%-d %b %Y, %-I:%M %p").replace("AM", "am").replace("PM", "pm")
     h = (h.replace("__ROWS__", json.dumps(rows, separators=(",", ":")))
+          .replace("__KEEP__", json.dumps(keep, separators=(",", ":")))
           .replace("__TODAY__", now.date().isoformat())
           .replace("__UPDATED__", updated))
     assert "__" not in h.replace("__proto__", ""), "unfilled template placeholder"
@@ -87,7 +119,7 @@ def build():
     rows = monthly(fetch_orders(), now)
     if len(rows) < 12:
         raise RuntimeError("fewer than 12 months of orders returned")
-    page, meta = build_page(rows, now)
+    page, meta = build_page(rows, now, keep_rate(now))
     key = os.environ["PAST_SALES_KEY"]
     pv.write_encrypted(key, f"{RID}.bin", page.encode())
     pv.write_encrypted(key, f"{RID}.meta.bin", json.dumps(meta).encode())

@@ -76,6 +76,8 @@ th.tot{color:#ffd23f}
 tfoot td{position:sticky;bottom:0;background:linear-gradient(180deg,#34353a,#222327);font-weight:800;color:#f5f5f6;border-top:2px solid #4a4b50}
 tfoot td:first-child{background:#2a2b2f;color:#ffd23f}
 tfoot td.gt{background:linear-gradient(135deg,#ff4d8d,#ff9d5c);color:#101214}
+[hidden]{display:none!important}
+.kpm{display:flex;flex-wrap:wrap;gap:8px}.kpm span{background:#202226;border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;min-width:56px}.kpm i{font-style:normal;font-size:.66rem;color:#bec0c5}.kpm b{font-family:var(--display);font-size:.95rem;color:#3ddc84}
 .note{margin:12px 4px 2px;font-size:.76rem;color:#9a9ca2}
 .tg2{margin-left:14px;color:#ffb347;font-weight:700}
 .leg{display:flex;align-items:center;gap:8px;margin:10px 4px 0;font-size:.74rem;color:#bec0c5}.leg i{flex:1;height:9px;border-radius:99px;max-width:240px}
@@ -87,8 +89,10 @@ tfoot td.gt{background:linear-gradient(135deg,#ff4d8d,#ff9d5c);color:#101214}
   <div class="tg" id="tg">
     <div class="sg" id="gY" role="group" aria-label="Year type"><button data-v="fy">Financial year</button><button data-v="cy">Calendar year</button></div>
     <div class="sg" id="gS" role="group" aria-label="Shipping"><button data-v="in">Incl. shipping</button><button data-v="ex">Excl. shipping</button></div>
-    <div class="sg" id="gM" role="group" aria-label="Measure"><button data-v="n">No. of orders</button><button data-v="s">Sales</button><button data-v="a">AOV</button></div>
+    <div class="sg" id="gM" role="group" aria-label="Measure"><button data-v="n">No. of orders</button><button data-v="s">Sales</button><button data-v="a">AOV</button><button data-v="k" id="bk" hidden>You keep</button></div>
   </div>
+
+  <section class="box" id="kp" hidden></section>
 
   <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
 
@@ -104,9 +108,11 @@ tfoot td.gt{background:linear-gradient(135deg,#ff4d8d,#ff9d5c);color:#101214}
 <script>
 var ROWS=__ROWS__;           // [ "YYYY-MM", orders, sales incl. shipping, shipping ]
 var TODAY="__TODAY__";
+var KEEP=__KEEP__;           // {rate, months:[[YYYY-MM,sales,net]]} average "you keep" share from Profit Flow, or null
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var ST={y:"fy",s:"in",m:"s"};
 try{var sv=JSON.parse(localStorage.getItem("ps-st")||"null");if(sv&&sv.y&&sv.s&&sv.m)ST=sv}catch(e){}
+if(!KEEP&&ST.m==="k")ST.m="s";
 var BY={};ROWS.forEach(function(r){BY[r[0]]={n:r[1],s:r[2],h:r[3]}});
 var TARGET=335000,STRETCH=340000;   // goal for the year in progress (sales incl. shipping)
 /* Simar's own monthly sales estimates (incl. shipping); these replace the model for those months */
@@ -118,7 +124,7 @@ var CUR=TODAY.slice(0,7),FIRST=ROWS.length?ROWS[0][0]:CUR;
 function money(n){return"$"+Math.round(n).toLocaleString("en-AU")}
 function kfmt(n){var a=Math.abs(n);return a>=1e6?"$"+(n/1e6).toFixed(2)+"M":a>=1e5?"$"+Math.round(n/1e3)+"k":a>=1e4?"$"+(n/1e3).toFixed(1)+"k":"$"+Math.round(n).toLocaleString("en-AU")}
 function nfmt(n){return Math.round(n).toLocaleString("en-AU")}
-function val(c,m){if(!c)return null;var s=c.s-(ST.s==="ex"?c.h:0);return m==="n"?c.n:m==="s"?s:(c.n>0?s/c.n:0)}
+function val(c,m){if(!c)return null;var s=c.s-(ST.s==="ex"?c.h:0);return m==="n"?c.n:m==="s"?s:m==="k"?s*KEEP.rate:(c.n>0?s/c.n:0)}
 function fmtv(v,m,compact){return v==null?"–":m==="n"?nfmt(v):(m==="a"?money(v):(compact?kfmt(v):money(v)))}
 function sum(list){var n=0,s=0,h=0;list.forEach(function(c){if(c){n+=c.n;s+=c.s;h+=c.h}});return{n:n,s:s,h:h}}
 function ym(y,m){return y+"-"+(m<10?"0":"")+m}
@@ -186,10 +192,20 @@ function forecast(cols){
   return out;
 }
 
+function keepBox(m){
+  var bx=document.getElementById("kp"),bt=document.getElementById("bk");
+  if(!KEEP){bx.hidden=true;return}
+  bt.hidden=false;
+  if(m!=="k"){bx.hidden=true;return}
+  var r=KEEP.rate,ms=KEEP.months,f=ms[0][0],l=ms[ms.length-1][0];
+  function lab(k){return MON[+k.slice(5)-1]+" "+k.slice(2,4)}
+  bx.hidden=false;
+  bx.innerHTML='<h2 class="ptitle"><span>You keep out of every $100 sold</span><b>$'+(r*100).toFixed(0)+'</b></h2><p class="note" style="margin:0 0 8px">Average of '+ms.length+' full months ('+lab(f)+' to '+lab(l)+'), the same maths as Profit Flow: after GST, product cost, ads and fixed costs. Every cell below = that month\u2019s sales \u00d7 $'+(r*100).toFixed(1)+' per $100. An estimate, not the real profit of each month.</p><div class="kpm">'+ms.map(function(x){var p=x[2]/x[1]*100;return'<span><i>'+lab(x[0])+'</i><b>$'+p.toFixed(0)+'</b></span>'}).join("")+'</div>'}
 function render(){
   var B=build(),m=ST.m,cols=B.cols,FC=forecast(cols);
+  keepBox(m);
   ["gY","gS","gM"].forEach(function(id){var k=id==="gY"?"y":id==="gS"?"s":"m";[].forEach.call(document.getElementById(id).children,function(b){b.setAttribute("aria-pressed",b.dataset.v===ST[k])})});
-  var mname={n:"No. of orders",s:"Sales",a:"Average order value"}[m],ship=ST.s==="ex"?"excl. shipping":"incl. shipping";
+  var mname={n:"No. of orders",s:"Sales",a:"Average order value",k:"You keep (est.)"}[m],ship=ST.s==="ex"?"excl. shipping":"incl. shipping";
   document.getElementById("tt").textContent=(ST.y==="fy"?"Financial years (Jul to Jun)":"Calendar years (Jan to Dec)");
   document.getElementById("tm").textContent=mname+(m==="n"?"":" · "+ship);
   document.getElementById("ct").textContent=mname+(m==="n"?"":" · "+ship);
