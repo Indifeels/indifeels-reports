@@ -61,6 +61,7 @@ thead th{font-family:var(--display);font-weight:800;font-size:.86rem;color:#1012
 thead th:first-child{background:#1d1e21;color:#bec0c5;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase}
 td.c{font-weight:700;color:#101214;border-bottom:2px solid #141517;border-right:2px solid #141517}
 td.c.dk{color:#f5f5f6}
+td.c .fc{display:block;font-size:.62rem;font-style:italic;font-weight:600;opacity:.8;margin-top:1px}
 td.est{color:#8f95a8;font-style:italic;font-weight:600;background:#202226}
 tfoot tr.estrow td{background:linear-gradient(180deg,#2c2640,#1d1a2b);color:#d9c8ff;font-style:italic}
 td.two{position:relative}
@@ -210,7 +211,7 @@ function render(){
       var v=val(x.c,m);
       if(m==="a"&&!(x.c.n>0)){rowsHtml+='<td class="na">–</td>';return}
       var col=ramp(tOf(v)),dk=lum(col)>.5;
-      rowsHtml+='<td class="c'+(dk?"":" dk")+(x.part?" part":"")+(two(x.k)?" two":"")+'" style="background:rgb('+col.join(",")+')" title="'+x.k+(two(x.k)?" · 2 stores"+(x.k==="2024-08"?" (from 5 Aug)":""):"")+'">'+fmtv(v,m,true)+'</td>';
+      rowsHtml+='<td class="c'+(dk?"":" dk")+(x.part?" part":"")+(two(x.k)?" two":"")+'" style="background:rgb('+col.join(",")+')" title="'+x.k+(two(x.k)?" · 2 stores"+(x.k==="2024-08"?" (from 5 Aug)":""):"")+'">'+fmtv(v,m,true)+(x.part&&FC&&c===cols[cols.length-1]&&FC.cells[ri]?'<span class="fc">~'+fmtv(val(FC.cells[ri],m),m,true)+' est.</span>':'')+'</td>';
     });
     rowsHtml+='<td class="tot">'+fmtv(val(sum(rowCells),m),m,true)+'</td></tr>';
   });
