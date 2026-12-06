@@ -99,6 +99,7 @@ def build_page(rows, now, keep=None):
     h = (h.replace("__ROWS__", json.dumps(rows, separators=(",", ":")))
           .replace("__KEEP__", json.dumps(keep, separators=(",", ":")))
           .replace("__TODAY__", now.date().isoformat())
+          .replace("__DAYFRAC__", str(round((now.hour * 60 + now.minute) / 1440, 4)))
           .replace("__UPDATED__", updated))
     assert "__" not in h.replace("__proto__", ""), "unfilled template placeholder"
     cur = now.strftime("%Y-%m")

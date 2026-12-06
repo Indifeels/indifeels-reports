@@ -107,7 +107,7 @@ tfoot td.gt{background:linear-gradient(135deg,#ff4d8d,#ff9d5c);color:#101214}
 
 <script>
 var ROWS=__ROWS__;           // [ "YYYY-MM", orders, sales incl. shipping, shipping ]
-var TODAY="__TODAY__";
+var TODAY="__TODAY__",DAYFRAC=__DAYFRAC__;
 var KEEP=__KEEP__;           // {rate, months:[[YYYY-MM,sales,net]]} average "you keep" share from Profit Flow, or null
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var ST={y:"fy",s:"in",m:"s"};
@@ -175,7 +175,7 @@ function forecast(cols){
   var lvA=mix(yN>0&&baov(0,k)>0?(yS/yN)/baov(0,k):1,rN>0&&baov(r3,k)>0?(rS/rN)/baov(r3,k):1);
   var hr=rS>0?rH/rS:0;
   var out={k:k,years:prev.map(function(c){return c.label}),cells:[],t:{n:0,s:0,h:0},lvN:lvN,lvA:lvA};
-  var el=+TODAY.slice(8)-1,dm=new Date(+TODAY.slice(0,4),+TODAY.slice(5,7),0).getDate();
+  var el=+TODAY.slice(8)-1+DAYFRAC,dm=new Date(+TODAY.slice(0,4),+TODAY.slice(5,7),0).getDate();
   for(i=0;i<12;i++){
     var n,s2,h2;
     if(i<k){var c=cur.cells[i].c;n=c.n;s2=c.s;h2=c.h}
@@ -259,7 +259,7 @@ function tiles(cols,m,gt,FC){
     {k:"All time",v:val(gt,m),s:sub(gt),g:"linear-gradient(90deg,#3ddc84,#35d0e6)"}
   ];
   if(FC){var lt=cols[cols.length-1],ev=val(FC.t,m),pv=null,pc=cols[cols.length-2];if(pc)pv=val(pc.t,m);T.splice(1,0,{k:"Projected "+lt.label,v:ev,s:(m==="a"?"":nfmt(FC.t.n)+" orders · ")+"AOV "+money(FC.t.n>0?(FC.t.s-(ST.s==="ex"?FC.t.h:0))/FC.t.n:0)+(pv?" · "+(ev>=pv?"+":"")+Math.round((ev/pv-1)*100)+"% vs "+pc.label:""),g:"linear-gradient(90deg,#b87dff,#35d0e6)"})}
-  if(FC&&m==="s"&&ST.s==="in"){var lt2=cols[cols.length-1],done2=0;for(var q=0;q<FC.k;q++)done2+=lt2.cells[q].c.s;var cm2=lt2.cells[FC.k]&&lt2.cells[FC.k].c?lt2.cells[FC.k].c.s:0,so=done2+cm2,el2=+TODAY.slice(8)-1,dm2=new Date(+TODAY.slice(0,4),+TODAY.slice(5,7),0).getDate(),rem=(11-FC.k)+(dm2-el2)/dm2,need=Math.max(0,TARGET-so)/rem,pace=Math.max(0,FC.t.s-so)/rem,nS=Math.max(0,STRETCH-so)/rem;
+  if(FC&&m==="s"&&ST.s==="in"){var lt2=cols[cols.length-1],done2=0;for(var q=0;q<FC.k;q++)done2+=lt2.cells[q].c.s;var cm2=lt2.cells[FC.k]&&lt2.cells[FC.k].c?lt2.cells[FC.k].c.s:0,so=done2+cm2,el2=+TODAY.slice(8)-1+DAYFRAC,dm2=new Date(+TODAY.slice(0,4),+TODAY.slice(5,7),0).getDate(),rem=(11-FC.k)+(dm2-el2)/dm2,need=Math.max(0,TARGET-so)/rem,pace=Math.max(0,FC.t.s-so)/rem,nS=Math.max(0,STRETCH-so)/rem;
     T.splice(2,0,{k:"Target "+kfmt(TARGET)+" · "+lt2.label,v:need,s:"per month needed for the next "+rem.toFixed(1)+" months · est. pace "+money(pace)+" · "+kfmt(STRETCH)+" needs "+money(nS),g:"linear-gradient(90deg,#3ddc84,#ffd23f)"})}
   document.getElementById("tiles").innerHTML=T.map(function(t){return'<div class="tile"><span class="k">'+t.k+'</span><span class="v" style="--g:'+t.g+'">'+fmtv(t.v,m,true)+'</span><span class="s">'+t.s+'</span></div>'}).join("");
 }
