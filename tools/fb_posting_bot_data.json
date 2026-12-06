@@ -73,7 +73,7 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-04",
-   "sessions": 3,
+   "sessions": 4,
    "orders": 0
   },
   {
@@ -560,11 +560,11 @@
    "date": "2026-12-06",
    "posts": 25,
    "groups": 25,
-   "sessions": 1,
+   "sessions": 8,
    "orders": 0
   }
  ],
- "refreshed_at": "06 Dec 2026, 23:43",
+ "refreshed_at": "07 Dec 2026, 09:20",
  "questions": [
   "Some groups ask entry questions before a post goes live (e.g. 'Do you live in Melbourne?', 'Are you a business?'). May I answer them truthfully for the Tarneit business (yes / yes)? Until you answer, I skip groups that need this and post elsewhere.",
   "Short links: r1-m459 onwards had no redirect (404) until 6 Dec; I created redirects up to m530. Posts made 5 Dec for m459+ now work too."
@@ -660,7 +660,7 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-06",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0
   },
   {
@@ -723,7 +723,7 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-06",
-   "sessions": 0,
+   "sessions": 2,
    "orders": 0
   },
   {
@@ -858,7 +858,7 @@
    "name": "Indians In Melbourne",
    "result": "Y",
    "note": "",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0
   },
   {
@@ -872,7 +872,7 @@
    "name": "INDIAN in Melbourne",
    "result": "Y",
    "note": "",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0
   }
  ]
