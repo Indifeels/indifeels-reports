@@ -237,6 +237,7 @@
     "tech-availability": { c: "teal", icon: "alert", stat: ["bars", "alert", "alert"], line: ["teal", "orange", "rose"] },
     "color-game": { c: "orange", icon: "tag", stat: ["box", "tag"], line: [] },
     "project-board": { c: "purple", icon: "bars", stat: ["tag", "alert", "clock", "alert"], line: [] },
+    "bot-army": { c: "teal", icon: "bars", stat: [], line: [] },
   };
   const SPARE = ["purple", "teal", "rose"];
   function look(id) {
@@ -1433,6 +1434,7 @@
   // ---------- report viewer ----------
   async function openReport(id, full) {
     const r = reports.find((x) => x.id === id); if (!r) return go("home");
+    if (id === "bot-army") { window.open("bot-army/", "_blank", "noopener"); return; } // standalone page, not an encrypted report
     if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
     try { localStorage.setItem("ir-last-route", id); } catch (_) {}
     if (id === "report-access") { if(me?.is_admin) return go("admin"); return go("home"); }
