@@ -1434,7 +1434,7 @@
   // ---------- report viewer ----------
   async function openReport(id, full) {
     const r = reports.find((x) => x.id === id); if (!r) return go("home");
-    if (id === "bot-army") { window.open("bot-army/", "_blank", "noopener"); return; } // standalone page, not an encrypted report
+    if (id === "bot-army") { location.assign("bot-army/"); return; } // standalone page, not an encrypted report; same tab so browsers cannot block it
     if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
     try { localStorage.setItem("ir-last-route", id); } catch (_) {}
     if (id === "report-access") { if(me?.is_admin) return go("admin"); return go("home"); }
