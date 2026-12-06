@@ -2507,11 +2507,11 @@
     if (!me || !reports.length) return;
     let id = location.hash.slice(1);
     if (!id) { try { id = new URLSearchParams(location.search).get("open") || ""; } catch (_) {} }
-    if (id && reports.some((r) => r.id === id) && localStorage.getItem("ir-last-route") !== id) openReport(id);
+    if (id && id !== "bot-army" && reports.some((r) => r.id === id) && localStorage.getItem("ir-last-route") !== id) openReport(id);
   };
   window.addEventListener("hashchange", followLink);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") followLink(); });
-  window.addEventListener("popstate", () => { const id = location.hash.slice(1); if (id && reports.some((r) => r.id === id)) openReport(id); else { page("home"); renderHome(); } });
+  window.addEventListener("popstate", () => { const id = location.hash.slice(1); if (id && id !== "bot-army" && reports.some((r) => r.id === id)) openReport(id); else { page("home"); renderHome(); } });
 
   // Startup is retried automatically: a slow or dropped connection (common when the installed app wakes from the background)
   // used to leave a blank screen until the user pressed refresh.
@@ -2534,6 +2534,7 @@
     let id = location.hash.slice(1);
     if (!id) { try { id = new URLSearchParams(location.search).get("open") || ""; } catch (_) {} }   // home-screen shortcuts: ?open=<report id>
     if (!id) { try { id = localStorage.getItem("ir-last-route") || ""; } catch (_) {} }   // reload / reopened app: back to the screen that was open
+    if (id === "bot-army") { try { localStorage.removeItem("ir-last-route"); } catch (_) {} if (location.hash) history.replaceState(null, "", location.pathname + location.search); id = ""; } // external page: never auto-restore it, or the hub would bounce straight back to it
     if (id && reports.some((r) => r.id === id)) openReport(id); else { page("home"); renderHome(); }
   }
   function showStartFailure() {
