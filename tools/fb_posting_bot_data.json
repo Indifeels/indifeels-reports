@@ -5,7 +5,7 @@
   "verified": "2026-12-04"
  },
  "round": 1,
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
@@ -540,7 +540,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m459",
+ "next_group": "m502",
  "history": [
   {
    "date": "2026-12-04",
@@ -555,7 +555,131 @@
    "groups": 25,
    "sessions": 8,
    "orders": 0
+  },
+  {
+   "date": "2026-12-06",
+   "posts": 10,
+   "groups": 10,
+   "sessions": 0,
+   "orders": 0
   }
  ],
- "refreshed_at": "06 Dec 2026, 12:47"
+ "refreshed_at": "06 Dec 2026, 12:47",
+ "questions": [
+  "Some groups ask entry questions before a post goes live (e.g. 'Do you live in Melbourne?', 'Are you a business?'). May I answer them truthfully for the Tarneit business (yes / yes)? Until you answer, I skip groups that need this and post elsewhere.",
+  "Short links: r1-m459 onwards had no redirect (404) until 6 Dec; I created redirects up to m530. Posts made 5 Dec for m459+ now work too."
+ ],
+ "more": [
+  {
+   "code": "m485",
+   "name": "Sydney Indians",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m486",
+   "name": "United Gujarati Community of Melbourne",
+   "result": "Pending admin approval",
+   "note": "entry questions not submitted"
+  },
+  {
+   "code": "m489",
+   "name": "Gujaratizz in Melbourne",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m490",
+   "name": "Northern Melbourne Gujarati Community",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m491",
+   "name": "Indians in Australia !",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m492",
+   "name": "INDIAN IN AUSTRALIA",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m494",
+   "name": "Indians in Tarneit, Werribee, Truganina, Point cook",
+   "result": "Skipped: group paused",
+   "note": ""
+  },
+  {
+   "code": "m495",
+   "name": "Hoppers crossing, Wyndham, Tarneit, point cook",
+   "result": "Skipped: group paused",
+   "note": ""
+  },
+  {
+   "code": "m496",
+   "name": "Melton, Thornhill Park, Rockbank Indian Community",
+   "result": "Skipped: group paused",
+   "note": ""
+  },
+  {
+   "code": "m497",
+   "name": "Indians In Woodlea-Rockbank",
+   "result": "Pending admin approval",
+   "note": "earlier post already pending"
+  },
+  {
+   "code": "m498",
+   "name": "Indians in Adelaide",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m499",
+   "name": "Indians in Adelaide",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m500",
+   "name": "Indians In Adelaide - Official",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m501",
+   "name": "Indian In Bunbury Western Australia",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  }
+ ]
 }
