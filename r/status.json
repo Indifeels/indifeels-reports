@@ -99,10 +99,10 @@
   "reason": ""
  },
  "order-source": {
-  "at": "2026-12-06T14:00+11:00",
-  "code_sha": "86e15c75658c2b63c1d88c37428b6d916b248c3f",
+  "at": "2026-12-06T20:00+11:00",
+  "code_sha": "040a91ef0c2193187b91178690ab57eebd9dc0ec",
   "data_through": null,
-  "last_ok": "2026-12-06T14:00+11:00",
+  "last_ok": "2026-12-06T20:00+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
