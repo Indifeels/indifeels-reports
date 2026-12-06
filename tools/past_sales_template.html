@@ -185,9 +185,9 @@ function forecast(cols){
         if(el>=1){n=cc.n/el*dm;var w=cc.n;aov=cc.n>0?(cc.n*(cc.s/cc.n)+30*aov)/(cc.n+30):aov}
         n=Math.max(n,cc.n)}
       s2=n*aov;
-      var mk=cur.cells[i].k;if(MANUAL[mk]!=null){out.model=(out.model||0);s2=MANUAL[mk];n=aov>0?s2/aov:n;if(i===k&&cur.cells[k].c)n=Math.max(n,cur.cells[k].c.n)}
+      var mk=cur.cells[i].k;if(MANUAL[mk]!=null&&i>k){out.model=(out.model||0);s2=MANUAL[mk];n=aov>0?s2/aov:n;if(i===k&&cur.cells[k].c)n=Math.max(n,cur.cells[k].c.n)}
       h2=s2*hr}
-    if(i>=k&&MANUAL[cur.cells[i].k]!=null)out.man=1;
+    if(i>k&&MANUAL[cur.cells[i].k]!=null)out.man=1;
     out.cells.push({n:n,s:s2,h:h2});out.t.n+=n;out.t.s+=s2;out.t.h+=h2}
   return out;
 }
