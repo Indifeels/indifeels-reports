@@ -540,7 +540,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m502",
+ "next_group": "m509",
  "history": [
   {
    "date": "2026-12-04",
@@ -558,8 +558,8 @@
   },
   {
    "date": "2026-12-06",
-   "posts": 10,
-   "groups": 10,
+   "posts": 15,
+   "groups": 15,
    "sessions": 0,
    "orders": 0
   }
@@ -675,6 +675,60 @@
   {
    "code": "m501",
    "name": "Indian In Bunbury Western Australia",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m502",
+   "name": "Indians in Perth",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m503",
+   "name": "Indians in Surrey Delta Burnaby Vancouver",
+   "result": "Skipped: Canada group (non-Australian)",
+   "note": ""
+  },
+  {
+   "code": "m504",
+   "name": "Indians living in Central Auckland & Melbourne",
+   "result": "Pending admin approval",
+   "note": "entry questions (NZ) not answered"
+  },
+  {
+   "code": "m505",
+   "name": "Indians In Australia",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m506",
+   "name": "Nepalese in Australia",
+   "result": "Skipped: group paused",
+   "note": ""
+  },
+  {
+   "code": "m507",
+   "name": "Nepalese in Australia !!",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m508",
+   "name": "Melbourne West Nepalese Community",
    "result": "Y",
    "note": "",
    "live": "2026-12-06",
