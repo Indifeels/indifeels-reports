@@ -540,7 +540,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m509",
+ "next_group": "m519",
  "history": [
   {
    "date": "2026-12-04",
@@ -558,8 +558,8 @@
   },
   {
    "date": "2026-12-06",
-   "posts": 15,
-   "groups": 15,
+   "posts": 21,
+   "groups": 21,
    "sessions": 0,
    "orders": 0
   }
@@ -729,6 +729,72 @@
   {
    "code": "m508",
    "name": "Melbourne West Nepalese Community",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m509",
+   "name": "(buy/sell group)",
+   "result": "Skipped: Marketplace restriction",
+   "note": ""
+  },
+  {
+   "code": "m510",
+   "name": "NEPALESE IN VICTORIA",
+   "result": "Pending admin approval",
+   "note": ""
+  },
+  {
+   "code": "m512",
+   "name": "Indians In Perth, Western Australia",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m513",
+   "name": "Indians of WA",
+   "result": "Group unavailable",
+   "note": ""
+  },
+  {
+   "code": "m514",
+   "name": "Malaysian Indians Perth",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m515",
+   "name": "Perth Indians Group",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-06",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m516",
+   "name": "Indian Mums In Perth",
+   "result": "Skipped: group paused",
+   "note": ""
+  },
+  {
+   "code": "m517",
+   "name": "Indians in Western Australia (Perth)",
+   "result": "Pending admin approval",
+   "note": "entry questions not answered"
+  },
+  {
+   "code": "m518",
+   "name": "South indians in perth",
    "result": "Y",
    "note": "",
    "live": "2026-12-06",
