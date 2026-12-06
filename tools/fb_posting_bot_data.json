@@ -540,7 +540,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m519",
+ "next_group": "m531",
  "history": [
   {
    "date": "2026-12-04",
@@ -558,9 +558,9 @@
   },
   {
    "date": "2026-12-06",
-   "posts": 21,
-   "groups": 21,
-   "sessions": 0,
+   "posts": 25,
+   "groups": 25,
+   "sessions": 26,
    "orders": 0
   }
  ],
@@ -800,6 +800,72 @@
    "live": "2026-12-06",
    "sessions": 0,
    "orders": 0
+  },
+  {
+   "code": "m519",
+   "name": "Indian in Perth",
+   "result": "Join requested",
+   "note": "private; join requested 6 Dec"
+  },
+  {
+   "code": "m520",
+   "name": "Indian Community in Perth",
+   "result": "Pending admin approval",
+   "note": "entry questions (city/postcode) not answered"
+  },
+  {
+   "code": "m521",
+   "name": "South Indians in Melbourne",
+   "result": "Skipped",
+   "note": "private, 1 post a month"
+  },
+  {
+   "code": "m522",
+   "name": "Indians In Melbourne-Help,Discuss,Promote Business",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m523",
+   "name": "The Indian-Melbournian",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m524",
+   "name": "Indians in Melbourne",
+   "result": "Skipped",
+   "note": "not attempted today"
+  },
+  {
+   "code": "m525",
+   "name": "Indians in Melton",
+   "result": "Skipped",
+   "note": "composer not available"
+  },
+  {
+   "code": "m526",
+   "name": "Indian Community in Melbourne",
+   "result": "Group unavailable",
+   "note": ""
+  },
+  {
+   "code": "m527",
+   "name": "Indians In Melbourne",
+   "result": "Y",
+   "note": ""
+  },
+  {
+   "code": "m529",
+   "name": "Melbourne Indian Group",
+   "result": "Skipped",
+   "note": "Marketplace restriction"
+  },
+  {
+   "code": "m530",
+   "name": "INDIAN in Melbourne",
+   "result": "Y",
+   "note": ""
   }
  ]
 }
