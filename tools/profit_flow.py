@@ -288,6 +288,7 @@ def build_page(rows, now, share=FALLBACK_ADS_SHARE, stock=None, flow=None, hist=
     data = json.dumps({"rows": rows, "cfg": dict(CONFIG, ads_share=round(share, 4), stock=stock or {}), "flow": flow, "hist": hist or [],
                        "plist": plist}, separators=(",", ":")).replace("</", "<\\/")
     h = h.replace("__TODAY__", now.date().isoformat()).replace("__UPDATED__", updated)
+    h = h.replace("__DAYFRAC__", str(round((now.hour * 60 + now.minute) / 1440, 4)))
     assert h.count("__DATA__") == 1
     h = h.replace("__DATA__", data)
     t = now.date()

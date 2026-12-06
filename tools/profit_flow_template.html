@@ -82,7 +82,7 @@ table.ct{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;f
 <script id="data" type="application/json">__DATA__</script>
 <script>
 (function(){
-var D=JSON.parse(document.getElementById("data").textContent),ROWS=D.rows,CFG=D.cfg,TODAY="__TODAY__",GST=1/11;
+var D=JSON.parse(document.getElementById("data").textContent),ROWS=D.rows,CFG=D.cfg,TODAY="__TODAY__",DAYFRAC=__DAYFRAC__,GST=1/11;
 var DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MF=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function dim(s){var a=s.split("-");return new Date(+a[0],+a[1],0).getDate()}
 function money(n){var r=Math.round(n);return(r<0?"-":"")+"$"+Math.abs(r).toLocaleString("en-AU")}
@@ -131,10 +131,10 @@ function renderTiles(){
     b.setAttribute("aria-pressed",sel.mode===q.id&&sel.i===0);
     b.innerHTML='<span class="k">'+q.label+'</span><span class="v">'+money(c.sales)+'</span><span class="s">Net <b class="'+(c.net>=0?"pos":"neg")+'">'+money(c.net)+'</b></span>';
     b.onclick=function(){sel={mode:q.id,i:0};fillValues();save();renderAll()};tilesEl.appendChild(b)});
-  var ms=TODAY.slice(0,8)+"01",ye=addDays(TODAY,-1),nd=dim(TODAY),pj=document.createElement("div");pj.className="tile proj";
-  if(ye>=ms&&ye>=FIRST){var pc=calc(ms,ye),dn=+ye.slice(8),ps=pc.sales/dn*nd,pn=pc.net/dn*nd;
-    pj.innerHTML='<span class="k">Projected this month</span><span class="v">'+money(ps)+'</span><span class="s r">Net <b class="'+(pn>=0?"pos":"neg")+'">'+money(pn)+'</b></span><span class="cap">'+money(pc.sales)+' sold &divide; '+dn+' days &times; '+nd+' days. Today not counted.</span>'}
-  else pj.innerHTML='<span class="k">Projected this month</span><span class="v">&ndash;</span><span class="cap">Needs at least 1 full day this month.</span>';
+  var ms=TODAY.slice(0,8)+"01",nd=dim(TODAY),td=+TODAY.slice(8),el=td-1+DAYFRAC,pj=document.createElement("div");pj.className="tile proj";
+  if(TODAY>=FIRST&&el>=1){var pc=calc(ms,TODAY),ps=pc.sales/el*nd,pn=(pc.net+pc.fx)/el*nd-pc.fx/td*nd;
+    pj.innerHTML='<span class="k">Projected this month</span><span class="v">'+money(ps)+'</span><span class="s r">Net <b class="'+(pn>=0?"pos":"neg")+'">'+money(pn)+'</b></span><span class="cap">'+money(pc.sales)+' sold &divide; '+el.toFixed(2)+' days &times; '+nd+' days. Includes today so far.</span>'}
+  else pj.innerHTML='<span class="k">Projected this month</span><span class="v">&ndash;</span><span class="cap">Needs at least 1 day of data this month.</span>';
   tilesEl.appendChild(pj);
 }
 var COL={G:"#ffb703",F:"#4c6ef5",O:"#12b886",gst:"#9b8cc9",prod:"#f08c4a",ads:"#ffb703",meta:"#6f86ff",fixed:"#ff6b6b",net:"#2fbf71",loss:"#e5484d"};
