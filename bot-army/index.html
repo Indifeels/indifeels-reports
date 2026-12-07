@@ -140,6 +140,10 @@ h2{font-size:24px;margin:4px 0 4px;font-weight:800}
 .dq .r{display:flex;gap:8px;margin-top:6px;align-items:center;flex-wrap:wrap}.dq .r input{flex:1;min-width:160px;width:auto}
 .sec{display:block;margin-top:18px;font-size:15px}
 #msg{color:var(--gold)}
+.go{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.pick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 12px 10px}
+.pick input{background:#0e0e11;border:1px solid var(--ln);border-radius:8px;color:#fff;padding:6px;font:inherit;color-scheme:dark}
+.warn{margin-top:12px;border:1px solid #e8b34166;background:#e8b34114;border-radius:12px;padding:10px 12px;font-size:13px}
 @media(max-width:700px){.dir .prof{flex-wrap:nowrap;gap:12px;align-items:flex-start}.dir .prof>svg,.dir .prof>img{width:56px;height:56px}.dir .prof h2{font-size:22px}.dir .prof .acts{display:none}.brief{gap:4px;padding:8px}.brief div{min-width:0;flex:1 1 0}.brief b{font-size:20px}.brief span{font-size:9.5px}.top{position:static}}
 </style>
 
@@ -182,14 +186,14 @@ const BOTS=[
 ];
 /* ---------- LIVE DATA: boards that report to the Director ---------- */
 const LIVE={seo:['Veronica · SEO','veronica','seo'],gads:['Google Ads bot']};
-let ROWS=[],RUNS=[],WHO='',LOADMSG='Loading tasks…';
+let ROWS=[],RUNS=[],WHO='',READY=false,LOADMSG='Loading tasks…';
 const sb=window.supabase.createClient(window.APP_CONFIG.url,window.APP_CONFIG.key,{auth:{persistSession:true,autoRefreshToken:true}});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const boardOf=r=>Object.keys(LIVE).find(k=>LIVE[k].includes(r.bot));
 const DESC={gads:'Watches Google Ads daily, finds wasted spend and tasks to fix it.',seo:'Audits indifeels.com, fixes low-risk SEO issues, queues risky ones for approval.',meta:'Tracks Meta ad sets and flags rising costs and tired creative.',stock:'Spots fast sellers and low stock, drafts restock lists for suppliers.',price:'Checks margin per product after ads and costs, flags low-profit items.',local:'Reads new reviews, drafts replies, keeps the Google profile fresh.',track:'Matches orders to ad sources and checks tracking is healthy.',social:'Plans posts and tests products free on social before paid ads.',gsc:'Reads Search Console and passes rising queries to SEO and Google Ads.',semrush:'Reads your open Semrush, lists pending tasks, asks approval in one line. Also covers Google Business Profile.',leads:'Finds public posts asking for Indian wear in Australia and builds lookalike audiences from group traffic.',aisha:'Answers customers on Facebook, Instagram and the website. Next: comment replies and fixing answer gaps.',fbpost:'Posts approved photos to Facebook groups every day and tracks results by group code.',igtips:'Reads an Instagram account\'s posts and reels, rates the SEO tips, does the easy ones.',dir:'Sees every board and ranks what matters today.'};
 BOTS.forEach(b=>{b.desc=DESC[b.id]});
 const NOTIF={};BOTS.forEach(b=>NOTIF[b.id]={on:b.live,inapp:true,email:false});
-const S={q:'',who:'simar',tab:'director',tag:null,bot:null,open:{},draft:{}};
+const S={q:'',who:'simar',tab:'director',tag:null,bot:null,open:{},draft:{},pick:null,when:''};
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -287,8 +291,11 @@ const isRun=r=>r.status==='approved'&&r.work_state!=='merged';
 const isDone=r=>['applied','failed'].includes(r.status);
 const byRank=(a,b)=>(a.director_rank||999)-(b.director_rank||999);
 const of=id=>ROWS.filter(r=>boardOf(r)===id);
-function counts(list){return {ok:list.filter(isOk).length,start:list.filter(r=>isRun(r)&&!r.work_state&&boardOf(r)==='seo').length,queued:list.filter(r=>isRun(r)&&(['start','working'].includes(r.work_state)||boardOf(r)==='gads')).length,help:list.filter(r=>isRun(r)&&r.work_state==='help').length,done:list.filter(r=>r.status==='applied').length}}
-const tiles=c=>`<div class="brief"><div><b>${c.ok}</b><span>Need approval</span></div><div><b>${c.start}</b><span>Waiting to start</span></div><div><b>${c.queued}</b><span>Queued</span></div><div><b>${c.help}</b><span>Need help</span></div><div><b>${c.done}</b><span>Done</span></div></div>`;
+const running=()=>ROWS.find(r=>r.status==='approved'&&['start','working'].includes(r.work_state));
+const blocker=r=>{const d=r.depends_on&&ROWS.find(x=>x.id===r.depends_on);return d&&!['applied','seen','rejected','cancelled'].includes(d.status)?d:null};
+const whenTxt=t=>new Date(t).toLocaleString('en-AU',{weekday:'short',hour:'numeric',minute:'2-digit'});
+function counts(list){return {ok:list.filter(isOk).length,start:list.filter(r=>isRun(r)&&!r.work_state).length,queued:list.filter(r=>isRun(r)&&['start','working','scheduled'].includes(r.work_state)).length,help:list.filter(r=>isRun(r)&&r.work_state==='help').length,done:list.filter(r=>r.status==='applied').length}}
+const tiles=c=>`<div class="brief"><div><b>${c.ok}</b><span>Need approval</span></div><div><b>${c.start}</b><span>Waiting to start</span></div><div><b>${c.queued}</b><span>Running / scheduled</span></div><div><b>${c.help}</b><span>Need help</span></div><div><b>${c.done}</b><span>Done</span></div></div>`;
 
 function lineRow(r,showBoard){
  const k=boardOf(r),b=bot(k),open=S.open['t'+r.id],d=Array.isArray(r.director_doubts)?r.director_doubts:[],openQ=d.filter(x=>!x.a).length;
@@ -296,12 +303,19 @@ function lineRow(r,showBoard){
  let acts='';
  if(isOk(r))acts=r.risk==='info'?(r.status==='pending'?btn('seen','Got it'):''):btn('approve','Approve','grn')+btn('reject','Not approve','red');
  else if(isRun(r)){
-  if(k==='gads')acts='<span class="note">Ads bot: next run</span>'+btn('cancel','Cancel');
-  else if(r.work_state==='working')acts='<span class="note">⚙️ Working</span>';
-  else if(r.work_state==='start')acts='<span class="note">✓ Starts 12 am</span>'+btn('stop','Stop');
-  else acts=(r.work_state==='help'?'<span class="note" style="color:var(--red)">Needs help</span>':'')+btn('start','Start · 12 am','gold')+btn('done','Completed','grn')+(r.work_state==='help'?'':btn('help','Needs help'));
+  const wait=blocker(r),other=running();
+  if(r.work_state==='working'||r.work_state==='start')acts='<span class="note">⚙️ Working</span>'+(r.work_state==='start'?btn('stop','Stop'):'');
+  else if(r.work_state==='scheduled')acts=`<span class="note">⏰ ${whenTxt(r.start_at)}${wait?' (after #'+esc(wait.director_rank)+')':''}</span>`+btn('unschedule','Cancel time');
+  else{
+   if(r.work_state==='help')acts='<span class="note" style="color:var(--red)">❗ Needs help</span>';
+   if(wait)acts+=`<span class="note">🔒 Start after #${esc(wait.director_rank)}</span>`;
+   else if(other)acts+=`<span class="note">Waits for #${esc(other.director_rank)}</span>`;
+   else acts+=`<button class="btn gold go" data-go-start="${esc(r.id)}" title="Hold to pick a time">▶ Start</button>`;
+   acts+=`<button class="btn" data-pick="${esc(r.id)}" aria-label="Schedule start" title="Schedule start">⏰</button>`;
+  }
  }else acts=`<span class="note">${r.status==='failed'?'Failed':'Done'}</span>`+(k==='seo'?btn('incomplete','Incomplete'):'');
  let h=`<div class="ln" style="--bc:${b.c}"><div class="lh"><i>${esc(r.director_rank||'•')}</i>${showBoard?`<span class="bt">${esc(PEOPLE[b.owner].n)} · ${b.role}</span>`:''}<button class="lt" data-open="${esc(r.id)}">${open?'▾':'▸'} ${esc(r.director_line||r.title)}</button>${d.length&&!isDone(r)?`<button class="btn blu" data-open="${esc(r.id)}">${openQ?openQ+' doubt'+(openQ>1?'s':''):'Doubts answered'}</button>`:''}${acts}</div>`;
+ if(S.pick===r.id)h+=`<div class="pick"><span class="note">Start at</span><input type="datetime-local" data-time value="${esc(S.when)}"><button class="btn gold" data-sched="${esc(r.id)}">Schedule</button><button class="btn" data-pick="">Close</button></div>`;
  if(!open)return h+'</div>';
  const p=r.payload||{},th=Array.isArray(r.thread)?r.thread:[],ag=[...th].reverse().find(x=>x.by==='agent');
  h+=`<div class="lb"><p><b>${esc(r.title)}</b> <span class="note">${esc(r.id)}</span></p>`;
@@ -309,10 +323,11 @@ function lineRow(r,showBoard){
  else h+=(r.why?`<p>${esc(r.why)}</p>`:'')+(r.change_detail?`<p><b>Change:</b> ${esc(r.change_detail)}</p>`:'');
  const links=(Array.isArray(p.products)?p.products:[]).slice(0,12).map(q=>{const u=/^https:\/\/indifeels\.com\//.test(q.u||'')?q.u:q.h?'https://indifeels.com/products/'+encodeURIComponent(q.h):'';return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(q.t||q.h)}</a>`:''}).filter(Boolean);
  if(links.length)h+=`<p>${links.join('<br>')}</p>`;
- if(r.result_note&&isDone(r))h+=`<p><b>Result:</b> ${esc(r.result_note)}</p>`;
+ if(r.result_note&&(isDone(r)||r.work_state==='help'))h+=`<p><b>Result:</b> ${esc(r.result_note)}</p>`;
  if(ag&&ag.text)h+=`<p><b>Bot says:</b> ${esc(ag.text)}</p>`;
  if(d.length)h+=`<b>Director's doubts</b>`+d.map((x,i)=>{const key=r.id+'|'+i;return `<div class="dq">${i+1}. ${esc(x.q)}${x.a?`<div class="r"><span>↳ ${esc(x.a)}</span><span class="tag">${x.ai?(x.v?'Drafted by AI, vouched by '+esc(x.v):'Drafted by AI'):'Answered by '+esc(x.by)}</span>${x.ai&&!x.v?`<button class="btn grn" data-vouch="${esc(key)}">Vouch</button>`:''}</div>`:''}<div class="r"><input data-draft="${esc(key)}" value="${esc(S.draft[key]||'')}" placeholder="${x.a?'Change the answer':'Your answer'}"><button class="btn blu" data-answer="${esc(key)}">Send</button></div></div>`}).join('');
  h+=`<div class="dq"><div class="r" style="margin-top:0"><input data-draft="${esc(r.id)}" value="${esc(S.draft[r.id]||'')}" placeholder="Doubt or note for the bot"><button class="btn" data-note-send="${esc(r.id)}">Send note</button></div></div>`;
+ if(isRun(r)&&!['start','working'].includes(r.work_state))h+=`<div class="acts">${btn('done','Completed by me','grn')}${r.work_state==='help'?'':btn('help','Needs help')}${btn('cancel','Cancel task')}</div>`;
  return h+'</div></div>';
 }
 function lists(list,showBoard){
@@ -323,7 +338,7 @@ function lists(list,showBoard){
  return sec('🟠 Needs your approval',f.filter(isOk).sort(byRank))+sec('▶️ Approved: start in this order',f.filter(isRun).sort(byRank))+
   `<button class="btn sec" data-toggle="done">${S.open.done?'▾':'▸'} ✅ Done (${done.length})</button>${S.open.done?done.slice(0,20).map(r=>lineRow(r,showBoard)).join(''):''}`;
 }
-const status=()=>LOADMSG?`<div class="note" style="margin-top:12px">${LOADMSG}</div>`:'<div id="msg"></div>';
+const status=()=>LOADMSG?`<div class="note" style="margin-top:12px">${LOADMSG}</div>`:READY?'':'<div class="warn">⚠️ Start is not connected yet. One 2-minute setup is needed before Start or ⏰ will work.</div>';
 
 function sumStrip(){const c=counts(ROWS);return `<div class="sum"><div><span>Boards active</span><b>${Object.keys(LIVE).length}</b></div><div><span>Boards to set up</span><b>${BOTS.length-Object.keys(LIVE).length}</b></div><div><span>Need your approval</span><b>${c.ok}</b></div><div><span>Waiting to start</span><b>${c.start}</b></div></div>`}
 function vArmy(){
@@ -422,11 +437,12 @@ async function load(){
   if(!session){LOADMSG='Sign in on the <a href="../">Reports hub</a> first, then open Bot Army.';return render()}
   WHO=(session.user.email||'').split('@')[0];
   const names=Object.values(LIVE).flat();
-  const [d,run]=await Promise.all([
-   sb.from('cc_decisions').select('id,bot,title,why,change_detail,risk,status,result_note,thread,awaiting,payload,updated_at,work_state,director_rank,director_line,director_doubts').in('bot',names).order('created_at',{ascending:false}).limit(300),
-   sb.from('cc_bot_runs').select('bot,ran_at,summary').in('bot',names).order('ran_at',{ascending:false}).limit(20)]);
+  const [d,run,ready]=await Promise.all([
+   sb.from('cc_decisions').select('id,bot,title,why,change_detail,risk,status,result_note,thread,awaiting,payload,updated_at,work_state,director_rank,director_line,director_doubts,start_at,depends_on').in('bot',names).order('created_at',{ascending:false}).limit(300),
+   sb.from('cc_bot_runs').select('bot,ran_at,summary').in('bot',names).order('ran_at',{ascending:false}).limit(20),
+   sb.rpc('bot_ready')]);
   if(d.error)throw d.error;
-  ROWS=d.data||[];RUNS=run.data||[];
+  ROWS=d.data||[];RUNS=run.data||[];READY=ready.data===true;
   LOADMSG=ROWS.length?'':'No tasks visible for this sign-in. Only admins see the lists.';
  }catch(e){LOADMSG='Could not load: '+esc(e.message)}
  render();
@@ -438,10 +454,11 @@ async function change(id,kind,text,i){
  const th=Array.isArray(c.thread)?c.thread.slice(-60):[];
  const d=Array.isArray(c.director_doubts)?c.director_doubts:[];
  const u={updated_at:now};let from,label;
- if(kind==='approve'){from=ok;label='Approved';Object.assign(u,{status:'approved',decided_at:now,awaiting:text?'agent':null,work_state:boardOf(c)==='seo'?'start':null})}
+ if(kind==='approve'){from=ok;label='Approved';Object.assign(u,{status:'approved',decided_at:now,awaiting:text?'agent':null,work_state:null})}
  else if(kind==='reject'){from=ok;label='Rejected';Object.assign(u,{status:'rejected',decided_at:now,awaiting:text?'agent':null})}
  else if(kind==='seen'){from=['pending'];label='Seen';Object.assign(u,{status:'seen',decided_at:now,awaiting:null})}
- else if(kind==='start'){from=['approved'];label='Start at 12 am';Object.assign(u,{work_state:'start',awaiting:null})}
+ else if(kind==='schedule'){from=['approved'];label='Scheduled start';if(['start','working'].includes(c.work_state))throw new Error('Already running.');Object.assign(u,{work_state:'scheduled',start_at:i,awaiting:null})}
+ else if(kind==='unschedule'){from=['approved'];label='Schedule cancelled';if(c.work_state!=='scheduled')throw new Error('Already started. Reload the page.');Object.assign(u,{work_state:null,start_at:null})}
  else if(kind==='stop'){from=['approved'];label='Stop';u.work_state=null;if(c.work_state!=='start')throw new Error('Already picked up. Reload the page.')}
  else if(kind==='help'){from=['approved'];label='Needs help';Object.assign(u,{work_state:'help',awaiting:'agent'})}
  else if(kind==='cancel'){from=['approved'];label='Cancelled';Object.assign(u,{status:'cancelled',work_state:null})}
@@ -457,6 +474,18 @@ async function change(id,kind,text,i){
  if(r.error)throw r.error;
  if(!r.data.length)throw new Error('This task already changed. Reload the page.');
 }
+async function startNow(el,id){
+ el.disabled=true;
+ try{const r=await sb.rpc('bot_start',{p_id:id});if(r.error)throw r.error;await load()}
+ catch(e){el.disabled=false;alert(e.message)}
+}
+const localInput=d=>new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+function openPick(id){S.pick=id;if(id){const d=new Date();d.setHours(23,0,0,0);if(d<new Date())d.setDate(d.getDate()+1);S.when=localInput(d)}render()}
+let HOLD=null,HELD=false;
+document.addEventListener('pointerdown',e=>{HELD=false;const el=e.target.closest('[data-go-start]');if(!el)return;HOLD=setTimeout(()=>{HELD=true;openPick(el.dataset.goStart)},600)});
+['pointerup','pointercancel','scroll'].forEach(n=>document.addEventListener(n,()=>clearTimeout(HOLD),true));
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-go-start]'))e.preventDefault()});
+setInterval(()=>{if(ROWS.some(r=>r.status==='approved'&&['start','working','scheduled'].includes(r.work_state))&&!S.pick&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!document.hidden)load()},30000);
 async function run(el,id,kind,text,i,key){
  el.disabled=true;
  try{await change(id,kind,text,i);if(key)delete S.draft[key];await load()}
@@ -466,6 +495,10 @@ async function run(el,id,kind,text,i,key){
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
  const q=s=>e.target.closest(s);let el;
+ if(HELD){HELD=false;return}
+ if(el=q('[data-go-start]')){startNow(el,el.dataset.goStart);return}
+ if(el=q('[data-pick]')){openPick(el.dataset.pick||null);return}
+ if(el=q('[data-sched]')){const t=new Date(S.when);if(!READY){alert('Start is not connected yet.');return}if(!(t>new Date())){alert('Pick a time in the future.');return}const id=el.dataset.sched;S.pick=null;run(el,id,'schedule','',t.toISOString());return}
  if(el=q('[data-do]')){const id=el.dataset.id;run(el,id,el.dataset.do,(S.draft[id]||'').trim(),null,id);return}
  if(el=q('[data-answer]')){const k=el.dataset.answer,[id,i]=k.split('|'),t=(S.draft[k]||'').trim();if(t)run(el,id,'answer',t,+i,k);return}
  if(el=q('[data-vouch]')){const [id,i]=el.dataset.vouch.split('|');run(el,id,'vouch','',+i);return}
@@ -488,7 +521,7 @@ document.addEventListener('change',e=>{
  if(e.target.dataset.face){const f=e.target.files[0],id=e.target.dataset.face;if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=320;const m=Math.min(im.width,im.height),x=c.getContext('2d');x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,320,320);FACE[id]=c.toDataURL('image/jpeg',.88);try{localStorage.setItem('faces',JSON.stringify(FACE))}catch(x){}render()};im.src=URL.createObjectURL(f);return}
  const d=e.target.dataset;if(d.ch){NOTIF[d.id][d.ch]=e.target.checked}
 });
-document.addEventListener('input',e=>{const k=e.target.dataset.draft;if(k)S.draft[k]=e.target.value});
+document.addEventListener('input',e=>{if(e.target.hasAttribute('data-time'))S.when=e.target.value;const k=e.target.dataset.draft;if(k)S.draft[k]=e.target.value});
 $('#who').innerHTML=Object.entries(PEOPLE).map(([k,p])=>`<option value="${k}">${p.n}${p.admin?' (admin)':''}</option>`).join('');
 $('#q').addEventListener('input',e=>{S.q=e.target.value;if(S.tab!=='army'&&S.tab!=='director')S.tab='director';S.bot=null;render()});
 $('#who').onchange=e=>{S.who=e.target.value;S.bot=null;S.tab='director';render()};

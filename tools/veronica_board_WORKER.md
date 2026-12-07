@@ -5,7 +5,7 @@ Skills: `veronica-seo-agent`, `veronica-semrush`. Never the Semrush API or conne
 
 ## Each run, in order
 1. Notes: cards with `awaiting='agent'`. Answer or redraft, append `{by:'agent', action:'Question'|'Reviewed', text, at}` to `thread`, set `awaiting='owner'` if an answer is needed, else null. A redrafted review reply goes in `payload.draft` and stays `pending`.
-2. Runs once a day at 12 am Melbourne. Only cards the owner tapped Approve on in the board (`status='approved'` and `work_state='start'`), by `director_rank`. Set `work_state='working'`; when stuck set `work_state='help'`. Max 5 per run. Re-check each against live data first. Done and verified: `status='applied'`, `applied_at`, `result_note`, before/after logged. Stale or unclear: `work_state='help'`, `awaiting='owner'`, one short question. Error: `status='failed'` with the reason.
+2. Approve does not run anything. Only cards where Start was pressed or a chosen time arrived (the start runner fires this worker for browser tasks) (`status='approved'` and `work_state='start'`), by `director_rank`. Set `work_state='working'`; when stuck set `work_state='help'`. Max 5 per run. Re-check each against live data first. Done and verified: `status='applied'`, `applied_at`, `result_note`, before/after logged. Stale or unclear: `work_state='help'`, `awaiting='owner'`, one short question. Error: `status='failed'` with the reason.
 3. Reviews, only when 3+ days since `seo_agent_state.review_check.last`.
 4. New cards: up to 3, no duplicates of pending, approved, applied or rejected ones.
 5. Mondays: refresh `seo_agent_state.gbp_stats`.
@@ -14,3 +14,6 @@ Skills: `veronica-seo-agent`, `veronica-semrush`. Never the Semrush API or conne
 ## Review card
 `id` rev-YYYYMMDD-n, `bot` 'Veronica · SEO', `area` 'Google reviews', `approver` 'both', `payload` {reviewer, stars, review, draft}.
 Only reviews newer than the watermark in `review_check.watermark_reviewer`. Older reviews are never answered.
+
+## Start button
+Bot Army Start calls `bot_start()`; scheduled times are handled by `bot_dispatch()` (pg_cron, every minute). Both fire a Claude API-triggered task using the Vault secrets `routine_fire_url` and `routine_fire_token`. One task runs at a time; `depends_on` blocks until the earlier task is finished. Never commit those values.
