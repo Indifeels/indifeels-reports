@@ -48,6 +48,8 @@ h2{font-size:24px;margin:4px 0 4px;font-weight:800}
 .rb{display:block;margin-top:2px;font-size:15px;font-weight:700;letter-spacing:.01em;color:color-mix(in srgb,var(--bc) 55%,#fff)}
 .rb.big{font-size:19px;margin:4px 0 2px}
 .who{flex:1;min-width:0}
+.dsc{font-size:12.5px;color:#cfcfda;margin-top:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
+.dsc2{font-size:14px;color:#d8d8e2;margin:6px 0 4px;max-width:520px}
 .live{font-size:11px;display:inline-flex;align-items:center;gap:5px;color:var(--grn);margin-top:4px}
 .live i{width:8px;height:8px;border-radius:50%;background:var(--grn);animation:pu 1.4s infinite;box-shadow:0 0 8px var(--grn)}
 .live.idle{color:var(--mu)}.live.idle i{background:#777;animation:none;box-shadow:none}
@@ -142,7 +144,7 @@ h2{font-size:24px;margin:4px 0 4px;font-weight:800}
 const PEOPLE={
  simar:{n:'Simar',admin:true},jess:{n:'Jess',admin:true},
  stvinder:{n:'Stvinder'},veronica:{n:'Veronica'},
- arjun:{n:'Arjun'},priya:{n:'Priya'},rohan:{n:'Rohan'},neha:{n:'Neha'},karan:{n:'Karan'},mia:{n:'Mia'},sam:{n:'Sam'}
+ arjun:{n:'Arjun'},priya:{n:'Priya'},rohan:{n:'Rohan'},neha:{n:'Neha'},karan:{n:'Karan'},mia:{n:'Mia'},sam:{n:'Sam'},riya:{n:'Riya'},laila:{n:'Laila'},aisha:{n:'AIsha'},fiza:{n:'Fiza'},ira:{n:'Ira'}
 };
 const BOTS=[
  {id:'gads',owner:'stvinder',role:'Google Ads',c:'#4da3ff',tags:['Ads','Paid'],live:false,active:'Checking search terms',base:[10,8,6,82],spark:[3,5,4,6,5,8,7],src:'Pulls Google Ads data'},
@@ -153,7 +155,12 @@ const BOTS=[
  {id:'local',owner:'neha',role:'Local and Reviews',c:'#f472b6',tags:['Local','Organic'],live:false,active:'Reading new reviews',base:[8,6,5,79],spark:[2,2,3,4,3,3,5],src:'Google Business Profile'},
  {id:'track',owner:'karan',role:'Tracking and Orders',c:'#22d3ee',tags:['Orders','Data'],live:false,active:null,base:[5,5,5,91],spark:[2,1,2,2,3,2,2],src:'Shopify + Nimbata'},
  {id:'social',owner:'mia',role:'Social',c:'#fb923c',tags:['Social','Organic'],live:false,active:null,base:[6,3,2,63],spark:[1,2,1,3,2,2,3],src:'Facebook groups + posts'},
- {id:'gsc',owner:'sam',role:'Search Console',c:'#84cc16',tags:['SEO','Data'],live:true,active:'Reading query changes',base:[11,9,8,85],spark:[3,4,5,5,6,7,8],src:'Google Search Console',hub:true}
+ {id:'gsc',owner:'sam',role:'Search Console',c:'#84cc16',tags:['SEO','Data'],live:true,active:'Reading query changes',base:[11,9,8,85],spark:[3,4,5,5,6,7,8],src:'Google Search Console',hub:true},
+ {id:'semrush',owner:'riya',role:'Semrush Strategy',c:'#ff6b35',tags:['SEO','Local','Data'],live:false,active:'Reading open Semrush tab',base:[6,4,3,77],spark:[1,2,2,3,2,3,4],src:'Semrush (via Chrome) + Google Business Profile'},
+ {id:'leads',owner:'laila',role:'Lead Radar',c:'#eab308',tags:['Social','Paid'],live:false,active:null,base:[5,3,2,69],spark:[0,1,2,1,2,3,2],src:'Public Facebook posts + Meta lookalikes'},
+ {id:'aisha',owner:'aisha',role:'Customer Chat',c:'#38bdf8',tags:['Chat','Orders'],live:true,active:'Answering Instagram DMs',base:[9,7,6,81],spark:[4,5,4,6,7,6,8],src:'Chatwoot: Facebook, Instagram, Shopify'},
+ {id:'fbpost',owner:'fiza',role:'Facebook Posting',c:'#e879f9',tags:['Social','Organic'],live:false,active:null,base:[7,6,5,84],spark:[3,3,4,2,4,5,4],src:'Facebook groups sheet + GA4'},
+ {id:'igtips',owner:'ira',role:'Instagram Tips',c:'#14b8a6',tags:['SEO','Organic'],live:false,active:null,base:[4,2,1,62],spark:[0,0,1,1,2,1,2],src:'Instagram posts and reels'}
 ];
 const STAFF_TASK_OWNER={gads:'stvinder',seo:'veronica'}; /* people who really work on it */
 let TASKS=[
@@ -169,6 +176,11 @@ let TASKS=[
  {id:10,bot:'stock',t:'Restock 6 best-selling SKUs',s:['Check list','Send PO to supplier'],risk:'med',ai:false,clr:76},
  {id:11,bot:'price',t:'Margin below 20% on 5 products',s:['Review the 5','Raise price or drop'],risk:'med',ai:false,clr:58},
  {id:12,bot:'meta',t:'Ad set CPM up 30% this week',s:['Check audience overlap','Refresh creative'],risk:'med',ai:false,clr:66}
+  ,{id:13,bot:'semrush',t:'Review 6 pending Semrush tasks and 3 Google Business Profile updates',s:['Open the list','Approve safe ones alone','Flag the rest for Veronica'],risk:'low',ai:false,clr:80},
+ {id:14,bot:'leads',t:'5 new public posts asking for sarees in Melbourne',s:['Read the 5 posts','Approve reply drafts'],risk:'low',ai:true,clr:75},
+ {id:15,bot:'aisha',t:'Start gap analysis on last 30 days of chats',s:['Bot reads Chatwoot history','You supply right answers','Answers go into her knowledge'],risk:'low',ai:true,clr:90},
+ {id:16,bot:'fbpost',t:'Approve today\'s 25-group post: photos and caption',s:['Check 5 photos','Check caption','Approve to publish'],risk:'med',ai:false,clr:92},
+ {id:17,bot:'igtips',t:'Rate 12 SEO tips from the Instagram scan',s:['Review easy + high impact','Approve the ones to implement'],risk:'low',ai:true,clr:68}
 ].map(x=>({...x,st:'new',note:'',sched:false}));
 const LOG_TPL={
  gads:['Scanned 14 campaigns','Found 4 wasteful search terms','Wrote task: pause terms','Checked conversion tracking'],
@@ -179,7 +191,10 @@ const LOG_TPL={
  price:['Calculated margins','Flagged 5 low-margin items'],track:['Matched orders to ads','All tracking healthy'],social:['Scanned group posts','Drafted 2 posts']
 };
 const EX={gads:{avg:1.8,tr:-.3,lg:[1,2,0,3,2,0,1],last:'Yesterday 4:12 pm'},seo:{avg:2.4,tr:-.5,lg:[3,2,3,4,3,1,2],last:'Today 9:05 am'},meta:{avg:3.1,tr:.4,lg:[0,1,1,0,2,0,0],last:'Fri 11:40 am'},stock:{avg:1.2,tr:-.2,lg:[1,1,0,1,2,0,0],last:'Thu 2:30 pm'},price:{avg:2.6,tr:.1,lg:[0,1,0,1,0,0,0],last:'Wed 10:15 am'},local:{avg:.9,tr:-.1,lg:[2,2,1,2,3,1,1],last:'Today 8:50 am'},track:{avg:.6,tr:-.1,lg:[1,1,1,1,1,0,0],last:'Fri 5:20 pm'},social:{avg:4.2,tr:.8,lg:[0,1,0,0,1,0,0],last:'Tue 1:05 pm'},gsc:{avg:.8,tr:-.2,lg:[2,3,2,3,3,1,2],last:'Today 9:40 am'}};
-BOTS.forEach(b=>Object.assign(b,EX[b.id]));
+EX.semrush={avg:2.9,tr:-.2,lg:[1,1,0,2,1,0,1],last:'Fri 3:10 pm'};EX.leads={avg:3.4,tr:.3,lg:[0,1,1,0,1,0,0],last:'Thu 9:30 am'};EX.aisha={avg:.5,tr:-.1,lg:[2,3,2,3,4,1,1],last:'Today 10:20 am'};EX.fbpost={avg:1.1,tr:-.2,lg:[2,2,2,3,2,1,1],last:'Yesterday 6:45 pm'};EX.igtips={avg:3.8,tr:.5,lg:[0,0,1,0,1,0,0],last:'Wed 12:00 pm'};
+const DESC={gads:'Watches Google Ads daily, finds wasted spend and tasks to fix it.',seo:'Audits indifeels.com, fixes low-risk SEO issues, queues risky ones for approval.',meta:'Tracks Meta ad sets and flags rising costs and tired creative.',stock:'Spots fast sellers and low stock, drafts restock lists for suppliers.',price:'Checks margin per product after ads and costs, flags low-profit items.',local:'Reads new reviews, drafts replies, keeps the Google profile fresh.',track:'Matches orders to ad sources and checks tracking is healthy.',social:'Plans posts and tests products free on social before paid ads.',gsc:'Reads Search Console and passes rising queries to SEO and Google Ads.',semrush:'Reads your open Semrush, lists pending tasks, asks approval in one line. Also covers Google Business Profile.',leads:'Finds public posts asking for Indian wear in Australia and builds lookalike audiences from group traffic.',aisha:'Answers customers on Facebook, Instagram and the website. Next: comment replies and fixing answer gaps.',fbpost:'Posts approved photos to Facebook groups every day and tracks results by group code.',igtips:'Reads an Instagram account\'s posts and reels, rates the SEO tips, does the easy ones.',dir:'Sees every board and ranks what matters today.'};
+BOTS.forEach(b=>{Object.assign(b,EX[b.id]);b.desc=DESC[b.id]});
+Object.assign(LOG_TPL,{semrush:['Read open Semrush tab','Listed 6 pending tasks','Checked Google Business Profile'],leads:['Scanned public group posts','Found 5 asking for sarees','Queued reply drafts'],aisha:['Answered 14 DMs','Flagged 3 unknown questions'],fbpost:['Planned today\'s 25 groups','Waiting for photo approval'],igtips:['Read 40 posts and reels','Rated 12 SEO tips']});
 const NOTIF={};BOTS.forEach(b=>NOTIF[b.id]={on:b.live,inapp:true,email:false});
 const S={q:'',who:'simar',tab:'army',tag:null,bot:null,open:{}};
 
@@ -197,11 +212,16 @@ const CFG={
  track:{g:'m',hair:['#0e7490','#082f49'],skin:['#e5b48d','#b5835d'],c2:'#67e8f9',style:'long',gear:'radar'},
  social:{g:'f',hair:['#ff7a59','#e11d48'],skin:['#fcdcc8','#e3ab95'],c2:'#fda4af',style:'long',gear:'hearts'},
  gsc:{g:'m',hair:['#84cc16','#365314'],skin:['#efc29b','#c18d66'],c2:'#bef264',style:'long',gear:'lens'},
+ semrush:{g:'f',hair:['#ffb347','#c2410c'],skin:['#f3cdb0','#d29b7e'],c2:'#ffd2a8',style:'long',gear:'visor'},
+ leads:{g:'f',hair:['#fde047','#a16207'],skin:['#e8b48c','#b98262'],c2:'#fef08a',style:'long',gear:'radar'},
+ aisha:{g:'f',hair:['#7dd3fc','#1d4ed8'],skin:['#fbdccc','#e0a994'],c2:'#e0f2fe',style:'long',gear:'headset'},
+ fbpost:{g:'f',hair:['#f0abfc','#86198f'],skin:['#f7d2bd','#d9a088'],c2:'#f5d0fe',style:'long',gear:'hearts'},
+ igtips:{g:'f',hair:['#5eead4','#0f766e'],skin:['#f0c3a0','#c98f6b'],c2:'#99f6e4',style:'long',gear:'lens'},
  dir:{g:'f',hair:['#f6d365','#b45309'],skin:['#f5cdb2','#d29b7e'],c2:'#fff1a8',style:'long',gear:'crown'}
 };
 const DIRB={id:'dir',c:'#e8b341'};
 let FACE={};try{FACE=JSON.parse(localStorage.getItem('faces')||'{}')}catch(e){}
-const PR={gads:['man','short quiff hair, light stubble','a glowing electric-blue headset with mic','electric blue and cyan'],seo:['woman','long pink-to-purple hair','neon green smart glasses with HUD','green and magenta'],meta:['man','short violet-dyed hair','a translucent violet visor over the eyes','violet and indigo'],stock:['woman','orange-gold bob haircut','a lit amber hard-band helmet and ear implant','amber and orange'],price:['man','dark hair, short beard','a gold monocle HUD showing a dollar sign','red, gold and orange'],local:['woman','pastel pink bob','a floating holographic map pin and headset','pink and lilac'],track:['man','teal quiff','a cyan radar earpiece with antenna arcs','cyan and teal'],social:['woman','long coral-red hair','a headset with floating holographic hearts','coral, pink and orange'],gsc:['man','short lime-green hair','a glowing magnifier lens over one eye','lime and emerald'],dir:['woman','long golden hair','a gold crown-like circlet with a ruby gem and executive cyber-suit','gold and amber']};
+const PR={gads:['man','short quiff hair, light stubble','a glowing electric-blue headset with mic','electric blue and cyan'],seo:['woman','long pink-to-purple hair','neon green smart glasses with HUD','green and magenta'],meta:['man','short violet-dyed hair','a translucent violet visor over the eyes','violet and indigo'],stock:['woman','orange-gold bob haircut','a lit amber hard-band helmet and ear implant','amber and orange'],price:['man','dark hair, short beard','a gold monocle HUD showing a dollar sign','red, gold and orange'],local:['woman','pastel pink bob','a floating holographic map pin and headset','pink and lilac'],track:['man','teal quiff','a cyan radar earpiece with antenna arcs','cyan and teal'],social:['woman','long coral-red hair','a headset with floating holographic hearts','coral, pink and orange'],gsc:['man','short lime-green hair','a glowing magnifier lens over one eye','lime and emerald'],semrush:['woman','long orange-gold hair','a translucent orange visor with chart HUD','orange and amber'],leads:['woman','long yellow-blonde hair','a cyan-yellow radar earpiece with antenna arcs','yellow and gold'],aisha:['woman','long sky-blue hair','a glowing blue headset with mic','sky blue and indigo'],fbpost:['woman','long fuchsia hair','a headset with floating holographic hearts','fuchsia and pink'],igtips:['woman','long teal hair','a glowing magnifier lens over one eye','teal and mint'],dir:['woman','long golden hair','a gold crown-like circlet with a ruby gem and executive cyber-suit','gold and amber']};
 function prompt(b){const r=PR[b.id];return `Photorealistic cyberpunk AI avatar portrait, ${r[0]}, ${r[1]}, wearing ${r[2]}, glossy futuristic suit with glowing trim, ${r[3]} neon colour palette, blurred neon city bokeh background, cinematic lighting, ultra detailed, upper body, square 1:1, no text, no watermark`}
 function avatar(b,size=72){
  if(FACE[b.id])return `<img src="${FACE[b.id]}" width="${size}" height="${size}" alt="" style="flex:none;border-radius:${size*.22}px;object-fit:cover;display:block">`;
@@ -291,7 +311,7 @@ function sumStrip(){const A=BOTS.map(stats);const avg=A.reduce((a,x)=>a+x.eff,0)
 function vArmy(){
  const words=S.q.toLowerCase().split(/\s+/).filter(Boolean);
  const hit=txt=>words.every(w=>txt.toLowerCase().includes(w));
- const list=visibleBots().filter(b=>!S.tag||b.tags.includes(S.tag)).filter(b=>hit(PEOPLE[b.owner].n+' '+b.role+' '+b.tags.join(' ')+' '+b.src+' '+(b.active||'')+' bot'));
+ const list=visibleBots().filter(b=>!S.tag||b.tags.includes(S.tag)).filter(b=>hit(PEOPLE[b.owner].n+' '+b.role+' '+b.tags.join(' ')+' '+b.src+' '+b.desc+' '+(b.active||'')+' bot'));
  const showDir=isAdmin()&&!S.tag&&hit('director e-commerce ecommerce');
  return `<h2>The Army</h2><p class="sub">${isAdmin()?'All bots. Click a face for the profile.':'Your bot.'}</p>
  ${isAdmin()?sumStrip():''}
@@ -304,6 +324,7 @@ function botCard(b){
  const s=stats(b);
  return `<div class="card bot" data-bot="${b.id}" style="--bc:${b.c}">
   <div class="head">${avatar(b,76)}<div class="who"><h3>${PEOPLE[b.owner].n}</h3><div class="rb">${b.role}</div><span class="live ${b.active?'':'idle'}"><i></i>${b.active?'Active now':'Idle'}</span></div><div class="rg">${ring(s.eff,74)}<small>EFFICIENCY</small></div></div>
+  <div class="dsc">${b.desc}</div>
   <div class="stats"><div><b>${s.given}</b><span>Given</span></div><div><b>${s.acc}</b><span>Accepted</span></div><div><b>${s.worked}</b><span>Done</span></div><div><b>${s.pending}</b><span>Pending</span></div></div>
   <div class="avg">⏱ <span>Avg time to clear</span> <b>${b.avg}d</b>${trend(b)}</div>
   <div class="tags">${b.tags.map(t=>`<span class="tag">${t}</span>`).join('')}${b.hub?'<span class="tag" style="color:var(--gold)">hub</span>':''}<span class="tag" style="margin-left:auto"><span class="dot" style="background:${NOTIF[b.id].on?'var(--grn)':'#888'}"></span> board ${NOTIF[b.id].on?'live':'test'}</span></div>
@@ -325,7 +346,7 @@ function vProfile(id){
  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],mx=Math.max(...b.lg,1),tot=b.lg.reduce((a,x)=>a+x,0);
  return `<button class="btn back" data-go="army">‹ Back</button>
  <div class="card" style="--bc:${b.c}"><div class="prof">${avatar(b,130)}
-  <div><h2>${p.n}</h2><div class="rb big">${b.role}</div><div class="role">${b.src}</div>
+  <div><h2>${p.n}</h2><div class="rb big">${b.role}</div><div class="dsc2">${b.desc}</div><div class="role">Source: ${b.src}</div>
    <div class="tags"><span class="live ${b.active?'':'idle'}"><i></i>${b.active?'Active now: '+b.active:'Idle'}</span></div>
    <div class="acts" style="margin-top:12px"><label class="btn blu">📷 Upload face<input type="file" accept="image/*" data-face="${b.id}" hidden></label><button class="btn" data-copy="${b.id}">Copy face prompt</button>${FACE[b.id]?`<button class="btn" data-clearface="${b.id}">Use drawn face</button>`:''}</div></div>
   <div class="ring">${ring(s.eff,128)}<small>EFFICIENCY</small></div></div>
