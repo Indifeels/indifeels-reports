@@ -552,13 +552,15 @@ function ProductFind(input, opt) {
   let prods = null;
   const build = () => { if (prods) return prods; const m = new Map(); V.forEach(v => { if (!m.has(v.pid)) m.set(v.pid, {pid: v.pid, pt: v.pt, image: v.image, vs: []}); m.get(v.pid).vs.push(v); }); return prods = [...m.values()]; };
   const hasText = () => /[a-z]/i.test(input.value);
-  const matches = () => { const t = input.value.toLowerCase().split(/\s+/).filter(Boolean); return build().filter(p => { const n = p.pt.toLowerCase(); return (!opt.only || opt.only(p)) && t.every(x => n.includes(x)); }).slice(0, 24); };
+  const norm = x => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  /* every typed keyword must appear somewhere in the title, in any order; no result cap */
+  const matches = () => { const t = norm(input.value).split(' ').filter(Boolean); return build().filter(p => { const n = ' ' + norm(p.pt) + ' '; return (!opt.only || opt.only(p)) && t.every(x => n.includes(x)); }); };
   const clear = () => { box.innerHTML = ''; };
-  const img = p => p.image ? `<img src="${E(p.image)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : E(p.pt.slice(0, 2).toUpperCase());
+  const img = p => p.image ? `<img src="${E(p.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : E(p.pt.slice(0, 2).toUpperCase());
   function suggest() {
     if (!hasText()) { clear(); return; }
     const m = matches();
-    box.innerHTML = m.length ? '<div class="pfs">' + m.map(p => { const st = stockOf(p.vs); return `<button type="button" data-p="${E(p.pid)}"><span class="im">${img(p)}<span class="bd${st.out ? ' out' : ''}">${cn(st.txt)}</span></span><span>${E(p.pt)}</span></button>`; }).join('') + '</div>' : '<div class="msg">No product with that name.</div>';
+    box.innerHTML = m.length ? '<div class="sum" style="margin:6px 0">' + m.length + ' product' + (m.length === 1 ? '' : 's') + ' found</div><div class="pfs">' + m.map(p => { const st = stockOf(p.vs); return `<button type="button" data-p="${E(p.pid)}"><span class="im">${img(p)}<span class="bd${st.out ? ' out' : ''}">${cn(st.txt)}</span></span><span>${E(p.pt)}</span></button>`; }).join('') + '</div>' : '<div class="msg">No product with that name.</div>';
   }
   function pick(pid) {
     input.value = ''; clear();
@@ -1309,7 +1311,7 @@ $('tkHist').onclick = () => {
   const list = [...pool.values()].sort((a, b) => a.pt.localeCompare(b.pt));
   const ov = document.createElement('div'); ov.className = 'dupov';
   ov.innerHTML = '<div><div style="display:flex;align-items:center;gap:8px"><h3 style="margin:0;flex:1">Stock take history: pick a product</h3><button type="button" data-x>Close</button></div><input type="text" id="hqIn" placeholder="Search product…" autocomplete="off" style="margin:8px 0"><div class="pfs" id="hqGrid"></div></div>';
-  const draw = () => { const t = ov.querySelector('#hqIn').value.toLowerCase().split(/\s+/).filter(Boolean); ov.querySelector('#hqGrid').innerHTML = list.filter(p => t.every(x => p.pt.toLowerCase().includes(x))).slice(0, 60).map(p => `<button type="button" data-p="${E(p.pid)}"><span class="im">${p.image ? `<img src="${E(p.image)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : E(p.pt.slice(0, 2).toUpperCase())}<span class="bd${stockOf(p.vs).out ? ' out' : ''}">${cn(stockOf(p.vs).txt)}</span></span><span>${E(p.pt)}</span></button>`).join('') || '<div class="msg">No product found.</div>'; };
+  const draw = () => { const nm = x => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), t = nm(ov.querySelector('#hqIn').value).split(' ').filter(Boolean); ov.querySelector('#hqGrid').innerHTML = list.filter(p => t.every(x => (' ' + nm(p.pt) + ' ').includes(x))).map(p => `<button type="button" data-p="${E(p.pid)}"><span class="im">${p.image ? `<img src="${E(p.image)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : E(p.pt.slice(0, 2).toUpperCase())}<span class="bd${stockOf(p.vs).out ? ' out' : ''}">${cn(stockOf(p.vs).txt)}</span></span><span>${E(p.pt)}</span></button>`).join('') || '<div class="msg">No product found.</div>'; };
   ov.onclick = e => { if (e.target === ov || e.target.closest('[data-x]')) { ov.remove(); return; } const b = e.target.closest('[data-p]'); if (b) { ov.remove(); showHistory(b.dataset.p); } };
   ov.addEventListener('input', draw); document.body.appendChild(ov); draw(); ov.querySelector('#hqIn').focus();
 };
