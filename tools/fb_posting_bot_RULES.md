@@ -2,11 +2,13 @@
 
 Answers must be true. Never claim to live or trade somewhere we don't.
 
+Keep answers minimal: "Yes" or "No". Add detail only when the question asks for it.
+
 | Question | Answer |
 |---|---|
-| Do you live in Melbourne / your suburb or postcode? | Yes, Tarneit 3029 |
-| Do you live in Sydney? | No, we're in Tarneit, Melbourne 3029. We previously had a store in Blacktown 2148 and sell online Australia-wide. |
-| Are you a business? | Yes, Indifeels, Indian ethnic wear |
+| Do you live in Melbourne? | Yes (if suburb or postcode asked: Tarneit 3029) |
+| Do you live in Sydney? | No, Melbourne |
+| Are you a business? | Yes |
 | Do you agree to the group rules? | Read them. Yes only if we will follow them. If they ban promotion or selling, don't join or post. |
 
 Anything else (unclear, illogical, another residency claim, or a conflict with a group rule):
