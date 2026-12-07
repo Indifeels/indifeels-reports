@@ -106,7 +106,7 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-04",
-   "sessions": 9,
+   "sessions": 12,
    "orders": 0
   },
   {
@@ -312,7 +312,9 @@
    "name": "Pakistanis in Melbourne",
    "result": "Y",
    "note": "posted 7 Dec",
-   "live": "2026-12-07"
+   "live": "2026-12-07",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m445",
@@ -362,7 +364,9 @@
    "name": "Delhi wale in Melbourne",
    "result": "Y",
    "note": "posted 7 Dec in error - property group, earlier skipped as not relevant; consider deleting",
-   "live": "2026-12-07"
+   "live": "2026-12-07",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m456",
@@ -541,7 +545,9 @@
    "name": "Gujarati in Australia",
    "result": "Y",
    "note": "posted 7 Dec",
-   "live": "2026-12-07"
+   "live": "2026-12-07",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m532",
@@ -613,7 +619,9 @@
    "name": "Indians in Craigieburn, Thomastown, Epping, St Albans",
    "result": "Y",
    "note": "posted 7 Dec",
-   "live": "2026-12-07"
+   "live": "2026-12-07",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m552",
@@ -625,7 +633,9 @@
    "code": "m542",
    "name": "Indian Community Of Australia",
    "result": "Y",
-   "note": "earlier post exists, not re-posted"
+   "note": "earlier post exists, not re-posted",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m543",
@@ -641,19 +651,25 @@
    "code": "m546",
    "name": "Indian Community in Warrnambool",
    "result": "Y",
-   "note": "earlier post exists, not re-posted"
+   "note": "earlier post exists, not re-posted",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m550",
    "name": "Indian women in Australia",
    "result": "Y",
-   "note": "earlier post exists, not re-posted"
+   "note": "earlier post exists, not re-posted",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m553",
    "name": "Melton Indians Club",
    "result": "Y",
-   "note": "earlier post exists, not re-posted"
+   "note": "earlier post exists, not re-posted",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m547",
@@ -695,11 +711,11 @@
    "date": "2026-12-07",
    "posts": 15,
    "groups": 15,
-   "sessions": 34,
+   "sessions": 9,
    "orders": 0
   }
  ],
- "refreshed_at": "07 Dec 2026, 09:20",
+ "refreshed_at": "08 Dec 2026, 09:30",
  "questions": [
   "Some groups ask entry questions before a post goes live (e.g. 'Do you live in Melbourne?', 'Are you a business?'). May I answer them truthfully for the Tarneit business (yes / yes)? Until you answer, I skip groups that need this and post elsewhere.",
   "Short links: r1-m459 onwards had no redirect (404) until 6 Dec; I created redirects up to m530. Posts made 5 Dec for m459+ now work too."
@@ -719,7 +735,9 @@
    "name": "United Gujarati Community of Melbourne",
    "result": "Y",
    "note": "posted 7 Dec",
-   "live": "2026-12-07"
+   "live": "2026-12-07",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m489",
@@ -796,7 +814,7 @@
    "result": "Y",
    "note": "re-posted 7 Dec (also 6 Dec)",
    "live": "2026-12-07",
-   "sessions": 1,
+   "sessions": 4,
    "orders": 0
   },
   {
@@ -1168,9 +1186,7 @@
   "m439": "2026-12-05",
   "m440": "2026-12-04",
   "m442": "2026-12-07",
-  "m444": "2026-12-05",
   "m475": "2026-12-05",
-  "m486": "2026-12-06",
   "m488": "2026-12-07",
   "m497": "2026-12-06",
   "m504": "2026-12-06",
