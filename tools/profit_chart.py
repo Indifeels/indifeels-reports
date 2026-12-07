@@ -18,7 +18,7 @@ def card(uid, spd, rvd, end, sales_label, note=""):
             '<div class="pch"><h2>Profit after ads, GST and product cost</h2>'
             '<div class="pcseg" role="group" aria-label="Days shown"><button type="button" data-n="7">7 days</button><button type="button" data-n="10">10 days</button><button type="button" data-n="30">30 days</button></div></div>'
             '<div class="pcs"></div>'
-            '<div class="pcc">Cumulative profit, every day labelled</div><div class="pcx pcx1"></div>'
+            '<div class="pcc">Cumulative profit vs cumulative ad spend (red line), every day labelled</div><div class="pcx pcx1"></div>'
             '<div class="pcc">Profit per day vs ad spend (red line)</div><div class="pcx pcx2"></div>'
             '<div class="pcl"><span><i style="background:var(--pcg)"></i>Profit day</span><span><i style="background:var(--pcy)"></i>Thin day</span>'
             '<span><i style="background:var(--pcr)"></i>Loss day</span><span><i style="background:var(--pcb)"></i>Cumulative</span><span><i style="background:var(--pcr);height:3px;vertical-align:3px"></i>Ad spend</span></div>'
@@ -59,12 +59,14 @@ function init(el){
  function draw(){
   var d=D.d.slice(-per).map(function(r){return{d:r[0],s:r[1],r:r[2],p:r[2]/1.1*.75-r[1]}}),cum=0,c=d.map(function(x){return cum+=x.p});
   var bw=44,W=Math.max(300,d.length*bw+60),pl=46,iw=W-pl-12,w=iw/d.length,H=224,pt=26,pb=40,ih=H-pt-pb;
-  var mx=Math.max.apply(0,c.concat(0)),mn=Math.min.apply(0,c.concat(0)),y1=function(v){return pt+ih-((v-mn)/((mx-mn)||1))*ih};
+  var csp=0,cs=d.map(function(x){return csp+=x.s});var mx=Math.max.apply(0,c.concat(cs,0)),mn=Math.min.apply(0,c.concat(0)),y1=function(v){return pt+ih-((v-mn)/((mx-mn)||1))*ih};
   var s1='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Cumulative profit by day">',i,v,yy;
   for(i=0;i<=3;i++){v=mn+(mx-mn)*i/3;yy=y1(v);s1+='<line x1="'+pl+'" x2="'+(W-8)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)" stroke-width=".6"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+f(v)+'</text>'}
   s1+='<line x1="'+pl+'" x2="'+(W-8)+'" y1="'+y1(0)+'" y2="'+y1(0)+'" stroke="var(--muted)" stroke-dasharray="3 3"/>';
   s1+='<polyline fill="none" stroke="var(--pcb)" stroke-width="2.4" points="'+c.map(function(v,i){return(pl+i*w+w/2)+','+y1(v)}).join(' ')+'"/>';
   c.forEach(function(v,i){var x=pl+i*w+w/2;s1+='<circle cx="'+x+'" cy="'+y1(v)+'" r="3" fill="var(--pcb)"/><text x="'+x+'" y="'+(y1(v)-8)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+(v<0?'var(--pcr)':'var(--ink)')+'">'+f(v)+'</text><text x="'+x+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="var(--muted)">'+lab(d[i].d)+'</text>'});
+  s1+='<polyline fill="none" stroke="var(--pcr)" stroke-width="2.2" points="'+cs.map(function(v,i){return(pl+i*w+w/2)+','+y1(v)}).join(' ')+'"/>';
+  cs.forEach(function(v,i){var x=pl+i*w+w/2;s1+='<circle cx="'+x+'" cy="'+y1(v)+'" r="2.8" fill="var(--pcr)"/><text x="'+x+'" y="'+(y1(v)+13)+'" text-anchor="middle" font-size="9" font-weight="700" fill="var(--pcr)">'+f(v)+'</text>'});
   s1+='</svg>';
   var dm=Math.max.apply(0,d.map(function(x){return Math.max(x.p,x.s)}).concat(1)),dn=Math.min.apply(0,d.map(function(x){return x.p}).concat(0)),y2=function(v){return pt+ih-((v-dn)/((dm-dn)||1))*ih};
   var s2='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Profit per day">';

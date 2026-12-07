@@ -673,12 +673,14 @@ function renderProfit(){
  const lab=ds=>{const [y,m,dd]=ds.split("-").map(Number);return dd+" "+new Date(Date.UTC(y,m-1,dd)).toLocaleDateString("en-AU",{month:"short",timeZone:"UTC"})};
  const f=v=>(v<0?"−":"")+"$"+Math.abs(Math.round(v));
  /* cumulative */
- const H1=210,pt=26,pb=26,ih=H1-pt-pb;const mx=Math.max(...c,0),mn=Math.min(...c,0),y1=v=>pt+ih-((v-mn)/((mx-mn)||1))*ih;
+ const H1=210,pt=26,pb=26,ih=H1-pt-pb;let csp=0;const cs=d.map(x=>csp+=x.spend);const mx=Math.max(...c,...cs,0),mn=Math.min(...c,0),y1=v=>pt+ih-((v-mn)/((mx-mn)||1))*ih;
  let s1=`<svg width="${W}" height="${H1}" viewBox="0 0 ${W} ${H1}" role="img" aria-label="Cumulative profit by day">`;
  for(let i=0;i<=3;i++){const v=mn+(mx-mn)*i/3,yy=y1(v);s1+=`<line x1="${pl}" x2="${W-8}" y1="${yy}" y2="${yy}" stroke="var(--tile-track)" stroke-width=".6"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="var(--tile-muted)">${f(v)}</text>`}
  s1+=`<line x1="${pl}" x2="${W-8}" y1="${y1(0)}" y2="${y1(0)}" stroke="var(--tile-muted)" stroke-width="1" stroke-dasharray="3 3"/>`;
  s1+=`<polyline fill="none" stroke="var(--a2)" stroke-width="2.4" points="${c.map((v,i)=>`${pl+i*bw+bw/2},${y1(v)}`).join(" ")}"/>`;
  c.forEach((v,i)=>{const x=pl+i*bw+bw/2;s1+=`<circle cx="${x}" cy="${y1(v)}" r="3" fill="var(--a2)"/><text x="${x}" y="${y1(v)-8}" text-anchor="middle" font-size="9.5" fill="${v<0?"var(--bad)":"var(--tile-fg)"}" font-weight="600">${f(v)}</text><text x="${x}" y="${H1-8}" text-anchor="middle" font-size="9" fill="var(--tile-muted)">${lab(d[i].d)}</text>`});
+ s1+=`<polyline fill="none" stroke="var(--bad)" stroke-width="2.2" points="${cs.map((v,i)=>`${pl+i*bw+bw/2},${y1(v)}`).join(" ")}"/>`;
+ cs.forEach((v,i)=>{const x=pl+i*bw+bw/2;s1+=`<circle cx="${x}" cy="${y1(v)}" r="2.8" fill="var(--bad)"/><text x="${x}" y="${y1(v)+13}" text-anchor="middle" font-size="9" fill="var(--bad)" font-weight="700">${f(v)}</text>`});
  s1+="</svg>";
  /* daily */
  const H2=210,dm=Math.max(...d.map(x=>Math.max(x.profit,x.spend)),1),dn=Math.min(...d.map(x=>x.profit),0),y2=v=>pt+ih-((v-dn)/((dm-dn)||1))*ih;
@@ -696,7 +698,7 @@ function renderProfit(){
  <div class="sx"><div class="l">Ad spend (tracked)</div><div class="v num">${fmt$(sp)}</div><div class="p">${fmt$(sp/d.length)}/day</div></div>
  <div class="sx"><div class="l">Revenue</div><div class="v num">${fmt$(rv)}</div><div class="p">${BASIS==="shopify"?"online orders from Google":"Google Ads conv. value"}</div></div>
  <div class="sx"><div class="l">Loss days</div><div class="v num">${neg}</div><div class="p">of ${d.length}</div></div></div>
- <div class="cap">Cumulative profit — every day labelled</div><div class="chartx">${s1}</div>
+ <div class="cap">Cumulative profit vs cumulative ad spend (red line), every day labelled</div><div class="chartx">${s1}</div>
  <div class="cap">Profit per day vs ad spend (red line)</div><div class="chartx">${s2}</div>
  <div class="legend"><span><i style="background:var(--good)"></i>Profit day</span><span><i style="background:var(--warn)"></i>Thin day</span><span><i style="background:var(--bad)"></i>Loss day</span><span><i style="background:var(--a2)"></i>Cumulative</span><span><i style="background:var(--bad);height:3px;vertical-align:3px"></i>Ad spend</span></div>
  <div class="note" style="background:rgba(255,255,255,.07);color:var(--tile-muted)">Tracked campaigns only. Calls and store visits from Google (about 70% of revenue) are not included yet, so real profit is higher than this. Non-tracked PMax spend is excluded. Profit days run to 15 Oct (last full Google Ads day); orders from 16 Oct show in the attribution grid only.</div>
