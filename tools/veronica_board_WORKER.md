@@ -5,7 +5,7 @@ Skills: `veronica-seo-agent`, `veronica-semrush`. Never the Semrush API or conne
 
 ## Each run, in order
 1. Notes: cards with `awaiting='agent'`. Answer or redraft, append `{by:'agent', action:'Question'|'Reviewed', text, at}` to `thread`, set `awaiting='owner'` if an answer is needed, else null. A redrafted review reply goes in `payload.draft` and stays `pending`.
-2. Only cards the owner pressed Start on (`status='approved'` and `work_state='start'`), by `director_rank`. Set `work_state='working'`; when stuck set `work_state='help'`. Max 5 per run. Re-check each against live data first. Done and verified: `status='applied'`, `applied_at`, `result_note`, before/after logged. Stale or unclear: `work_state='help'`, `awaiting='owner'`, one short question. Error: `status='failed'` with the reason.
+2. Runs once a day at 12 am Melbourne. Only cards the owner tapped Approve on in the board (`status='approved'` and `work_state='start'`), by `director_rank`. Set `work_state='working'`; when stuck set `work_state='help'`. Max 5 per run. Re-check each against live data first. Done and verified: `status='applied'`, `applied_at`, `result_note`, before/after logged. Stale or unclear: `work_state='help'`, `awaiting='owner'`, one short question. Error: `status='failed'` with the reason.
 3. Reviews, only when 3+ days since `seo_agent_state.review_check.last`.
 4. New cards: up to 3, no duplicates of pending, approved, applied or rejected ones.
 5. Mondays: refresh `seo_agent_state.gbp_stats`.

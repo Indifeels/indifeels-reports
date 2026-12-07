@@ -93,13 +93,13 @@ textarea{width:100%;margin-top:8px;background:var(--tile);color:var(--tx);border
     if (kind === "ok") {
       h += `<textarea placeholder="${rev ? "How should we tweak it?" : "Note or question (optional)"}"></textarea><div class="row">` +
         (r.risk === "info" ? `<button class="y" data-a="seen">Got it</button>` :
-          `<button class="y" data-a="approved">${rev ? "Yes, post it" : "Approve · AI completes"}</button><button class="n" data-a="rejected">No</button>`) +
+          `<button class="y" data-a="approved">${rev ? "Yes, post at 12 am" : "Approve · starts 12 am"}</button><button class="n" data-a="rejected">No</button>`) +
         `<button data-a="note">${rev ? "Tweak" : "Discuss"}</button></div>`;
     }
     if (kind === "queue") {
       if (r.work_state === "working") h += `<p style="color:var(--blue)"><b>⚙️ Working on it</b></p>`;
-      else if (r.work_state === "start") h += `<p style="color:var(--blue)"><b>⏳ Queued. Next pick-up: 2:37 pm daily (computer on)</b></p><div class="row"><button data-a="stop">Stop</button></div>`;
-      else h += (r.work_state === "help" ? `<p class="q">Needs your help</p>` : "") + `<textarea placeholder="Note or answer (optional)"></textarea><div class="row"><button class="y" data-a="start">▶ Start</button><button data-a="cancelled">Cancel</button></div>`;
+      else if (r.work_state === "start") h += `<p style="color:var(--blue)"><b>✅ Approved. Starts at 12 am tonight (keep computer on)</b></p><div class="row"><button data-a="stop">Stop</button></div>`;
+      else h += (r.work_state === "help" ? `<p class="q">Needs your help</p>` : "") + `<textarea placeholder="Note or answer (optional)"></textarea><div class="row"><button class="y" data-a="start">✅ Approve · starts 12 am</button><button data-a="cancelled">Cancel</button></div>`;
     }
     return h + `</div>`;
   }
@@ -114,9 +114,9 @@ textarea{width:100%;margin-top:8px;background:var(--tile);color:var(--tx);border
     const ready = rows.filter((r) => r.status === "approved" && r.work_state !== "merged").sort((a, b) => (a.director_rank || 999) - (b.director_rank || 999));
     const n = (f) => ready.filter(f).length;
     $("#counts").hidden = false;
-    $("#counts").textContent = `${n((r) => !r.work_state)} waiting to start · ${n((r) => r.work_state === "start" || r.work_state === "working")} queued · ${n((r) => r.work_state === "help")} need help`;
+    $("#counts").textContent = `${n((r) => !r.work_state)} waiting for Approve · ${n((r) => r.work_state === "start" || r.work_state === "working")} starting 12 am · ${n((r) => r.work_state === "help")} need help`;
     $("#lists").innerHTML =
-      section("queue", "▶️ Ready to start (Director's order)", ready, "queue", "Nothing approved.") +
+      section("queue", "▶️ To run (Director's order)", ready, "queue", "Nothing approved.") +
       section("reviews", "⭐ Review replies", rows.filter((r) => isReview(r) && waiting(r)), "ok", "No new reviews to answer.") +
       section("ok", "🟠 Needs your OK", rows.filter((r) => !isReview(r) && waiting(r)), "ok", "Nothing waiting.") +
       
@@ -149,7 +149,7 @@ textarea{width:100%;margin-top:8px;background:var(--tile);color:var(--tx);border
       if (cur.error || !cur.data) throw new Error("Card not found.");
       const th = Array.isArray(cur.data.thread) ? cur.data.thread.slice(-60) : [];
       const now = new Date().toISOString();
-      th.push({ at: now, by: "owner", who, action: action === "start" ? "Start" : "Stop", text: note });
+      th.push({ at: now, by: "owner", who, action: action === "start" ? "Approved to run at 12 am" : "Stop", text: note });
       let q = sb.from("cc_decisions").update({ work_state: action === "start" ? "start" : null, awaiting: null, thread: th, updated_at: now }).eq("id", id).eq("status", "approved");
       if (action === "stop") q = q.eq("work_state", "start");
       const r = await q.select("id");
@@ -166,8 +166,8 @@ textarea{width:100%;margin-top:8px;background:var(--tile);color:var(--tx);border
     th.push({ at: now, by: "owner", who, action: LBL[action], text: note });
     const upd = { thread: th, updated_at: now, awaiting: note || action === "note" ? "agent" : null };
     if (action !== "note") { upd.status = action; upd.decided_at = now; }
-    // "Yes, post it" on a review is the Start for that reply
-    if (action === "approved" && document.querySelector(`.card[data-id="${id}"][data-rev="1"]`)) upd.work_state = "start";
+    // one tap: Approve queues the card for the 12 am run
+    if (action === "approved") upd.work_state = "start";
     const r = await sb.from("cc_decisions").update(upd).eq("id", id).in("status", FROM[action]).select("id");
     if (r.error) throw r.error;
     if (!r.data.length) throw new Error("This card already changed. Press Refresh.");
