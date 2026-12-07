@@ -1689,6 +1689,47 @@
     }
   });
 
+  // ---------- Facebook Posting Bot: questions, voice-to-text and saved answers (admin RLS) ----------
+  let fbRec = null;
+  window.addEventListener("message", async (event) => {
+    const fr = $("#rep-frame");
+    if (!fr || event.source !== fr.contentWindow || location.hash !== "#fb-posting-bot") return;
+    const d = event.data || {};
+    if (d.type !== "fbbot-q") return;
+    const reply = (o) => { try { fr.contentWindow?.postMessage(Object.assign({ type: "fbbot-q-result", action: d.action }, o), "*"); } catch (_) {} };
+    if (d.action === "mic_stop") { try { fbRec?.stop(); } catch (_) {} return; }
+    if (d.action === "mic_start") {
+      // The report page is sandboxed and cannot reach the microphone, so voice-to-text runs here and only the text goes back.
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const send = (o) => reply(Object.assign({ action: "mic", id: d.id }, o));
+      if (!SR) { send({ error: "unsupported" }); return; }
+      try { fbRec?.abort(); } catch (_) {}
+      const rec = new SR(); rec.lang = "en-AU"; rec.continuous = true; rec.interimResults = false;
+      rec.onresult = (ev) => { let t = ""; for (let i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) t += ev.results[i][0].transcript + " "; if (t) send({ text: t }); };
+      rec.onerror = (ev) => send({ error: String(ev.error || "error") });
+      rec.onend = () => { if (fbRec === rec) fbRec = null; send({ ended: true }); };
+      fbRec = rec;
+      try { rec.start(); } catch (_) { fbRec = null; send({ error: "start-failed" }); }
+      return;
+    }
+    try {
+      if (d.action === "load") {
+        const r = await sb.from("fbbot_questions").select("id,group_name,question,answer,status").order("created_at", { ascending: false }).limit(100);
+        if (r.error) throw r.error;
+        reply({ ok: true, rows: r.data || [] });
+      } else if (d.action === "save") {
+        const id = Number(d.id), answer = String(d.answer || "").trim().slice(0, 2000);
+        if (!Number.isInteger(id) || !answer) throw new Error("Nothing to save.");
+        const r = await sb.from("fbbot_questions").update({ answer, status: "answered", answered_at: new Date().toISOString() }).eq("id", id).select("id");
+        if (r.error) throw r.error;
+        if (!r.data?.length) throw new Error("Not saved. Sign in as admin and try again.");
+        reply({ ok: true, id, answer });
+      }
+    } catch (err) {
+      reply({ ok: false, id: d.id, error: err?.message || "Something went wrong." });
+    }
+  });
+
   // ---------- Facebook Posting Bot: Refresh button ----------
   // Queues the report's GitHub refresh through the signed-in session, waits for it, then reopens the report.
   window.addEventListener("message", async (event) => {

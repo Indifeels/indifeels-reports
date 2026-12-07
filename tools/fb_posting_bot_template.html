@@ -39,6 +39,9 @@ a{color:var(--accent)}
 .row .pill,.act .tag{margin:0;font-weight:600}
 .tag{display:inline-block;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.06em;padding:4px 10px;border-radius:8px;color:var(--c);background:color-mix(in srgb,var(--c) 20%,transparent);box-shadow:0 3px 0 rgba(0,0,0,.35);margin-right:8px}
 .why{color:var(--mute);font-size:12px}
+.qa{padding:10px 0;border-bottom:1px solid var(--line)}.qq{font-weight:600;margin-bottom:6px}.qq small{display:block;color:var(--mute);font-weight:500}
+.qa textarea{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:16px/1.4 Inter,system-ui,sans-serif;resize:vertical;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
+details summary{cursor:pointer;padding-top:10px}
 @media(max-width:760px){.gh{display:none}.gr{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .row .rkw{grid-column:1;grid-row:1}.row .nm{grid-column:2/-1;grid-row:1;padding-left:4px}.row .stw{grid-column:1/-1}.row .n{grid-column:span 2}.row .n small{display:block;color:var(--mute);font:500 10px Inter,system-ui,sans-serif;text-transform:uppercase}.row .act{grid-column:1/-1}}
 </style>
@@ -47,7 +50,7 @@ a{color:var(--accent)}
 <p class="sub">Approval-based group posting. Nothing is posted until you approve the photos, caption and scope.</p>
 <p class="sub" id="ts" style="margin:-8px 0 12px;font-size:12px"></p>
 <div class="sum" id="sum"></div>
-<div class="card" id="qcard" style="display:none;border-left:4px solid #d33"><h2 style="color:#d33">Questions for you (answer in chat)</h2><div id="qs"></div></div>
+<div class="card" id="qcard" style="display:none;border-left:4px solid #ff5a4f"><h2 id="qh">Questions for you</h2><div id="qs"></div></div>
 <div class="card"><h2>Posting profile</h2><div id="prof"></div></div>
 <div class="card"><h2>Photos in posting order</h2><div class="ph" id="ph"></div></div>
 <div class="card"><h2>Caption template</h2><div class="cap" id="cap"></div><p class="sub" style="margin:8px 0 0">Each group swaps its own code into the link. Example: <span class="mono" id="ex"></span></p></div>
@@ -66,7 +69,25 @@ window.addEventListener("message",function(e){var d=e.data||{};if(d.type!=="fbbo
 b.textContent=d.status==="in_progress"?"Fetching latest data…":"Queued…"})})();
 var every=D.groups.concat(D.more||[]);var live=every.filter(function(g){return g.result==="Y"}).length,pend=every.filter(function(g){return g.result&&g.result!=="Y"}).length;
 $("sum").innerHTML=[["Round","R"+D.round],["Date",D.date],["Groups planned",every.length],["Live",live],["Pending / blocked",pend],["Approval",D.approved?"Approved":"Waiting"]].map(function(k){return'<div class="k"><small>'+k[0]+'</small><b>'+esc(k[1])+'</b></div>'}).join("");
-(function(){var q=D.questions||[];if(q.length){$("qcard").style.display="";$("qs").innerHTML=q.map(function(x){return"<p style=\"margin:6px 0\"><b>"+esc(x)+"</b></p>"}).join("")}})();
+(function(){var rows=[],mic=null,drafts={};
+function post(o){window.parent.postMessage(Object.assign({type:"fbbot-q"},o),"*")}
+function note(id,t){var e=document.getElementById("qm"+id);if(e)e.textContent=t}
+function render(){var open=rows.filter(function(r){return r.status==="open"}),done=rows.filter(function(r){return r.status!=="open"});
+$("qcard").style.display=rows.length?"":"none";$("qh").textContent=open.length?"Questions for you ("+open.length+")":"No questions waiting";$("qh").style.color=open.length?"#ff5a4f":"";
+$("qs").innerHTML=open.map(function(r){return'<div class="qa"><div class="qq">'+(r.group_name?'<small>'+esc(r.group_name)+'</small>':'')+esc(r.question)+'</div><textarea id="qt'+r.id+'" data-id="'+r.id+'" rows="2" maxlength="2000" placeholder="Type or tap the mic">'+esc(drafts[r.id]||"")+'</textarea><div class="chips" style="margin:8px 0 0"><button type="button" class="chip" style="--c:#4fc3f7" data-mic="'+r.id+'">'+(mic===r.id?"⏹ Stop":"🎤 Speak")+'</button><button type="button" class="chip" style="--c:var(--g)" data-send="'+r.id+'">Send ➤</button><span class="why" id="qm'+r.id+'"></span></div></div>'}).join("")+(done.length?'<details><summary class="why">Saved answers ('+done.length+')</summary>'+done.map(function(r){return'<div class="qa"><div class="qq">'+esc(r.question)+'</div><div>'+esc(r.answer)+'</div><div class="why">'+(r.status==="used"?"Used by the bot":"Saved, bot acts on its next run")+'</div></div>'}).join("")+'</details>':"")}
+function stop(){if(mic!==null){var id=mic;mic=null;post({action:"mic_stop"});var b=document.querySelector('[data-mic="'+id+'"]');if(b)b.textContent="🎤 Speak"}}
+$("qs").addEventListener("input",function(e){var id=e.target.getAttribute("data-id");if(id)drafts[id]=e.target.value});
+$("qs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var m=+b.getAttribute("data-mic"),s=+b.getAttribute("data-send");
+if(m){if(mic===m){stop();return}stop();mic=m;b.textContent="⏹ Stop";note(m,"Listening…");post({action:"mic_start",id:m})}
+if(s){stop();var v=(document.getElementById("qt"+s).value||"").trim();if(!v){note(s,"Add an answer first");return}b.disabled=true;note(s,"Saving…");post({action:"save",id:s,answer:v})}});
+window.addEventListener("message",function(e){var d=e.data||{};if(d.type!=="fbbot-q-result")return;
+if(d.action==="load"){if(d.ok){rows=d.rows;render()}else{$("qcard").style.display="";$("qs").textContent="Couldn't load questions: "+d.error}}
+else if(d.action==="save"){if(d.ok){rows.forEach(function(r){if(r.id===d.id){r.status="answered";r.answer=d.answer}});delete drafts[d.id];render()}else{note(d.id,"Not saved: "+d.error);var b=document.querySelector('[data-send="'+d.id+'"]');if(b)b.disabled=false}}
+else if(d.action==="mic"){var t=document.getElementById("qt"+d.id);if(!t)return;
+if(d.text){t.value=(t.value?t.value.trim()+" ":"")+d.text.trim();drafts[d.id]=t.value}
+if(d.error){stop();note(d.id,d.error==="unsupported"?"Voice not supported here, please type":d.error==="not-allowed"?"Allow the microphone, then try again":"Mic error, try again")}
+else if(d.ended){if(mic===d.id)stop();note(d.id,t.value?"Check it, then Send":"")}}});
+post({action:"load"})})();
 $("prof").innerHTML='<a href="'+esc(D.profile.url)+'" target="_blank" rel="noopener">'+esc(D.profile.name)+'</a><span class="pill ok">Verified '+esc(D.profile.verified)+'</span>';
 $("ph").innerHTML=D.photos.map(function(p,i){return'<div><img src="'+esc(p.i)+'?width=240" alt="" loading="lazy"><a href="'+esc(p.u)+'" target="_blank" rel="noopener">'+(i+1)+'. '+esc(p.t)+'</a><div class="m">$'+p.p+' · '+esc(p.role)+'</div></div>'}).join("");
 $("cap").textContent=D.caption;$("ex").textContent=D.link_example;
@@ -74,14 +95,14 @@ $("trk").innerHTML=D.tracking.map(function(t){var c=/Working/.test(t[1])?"ok":/U
 function days(d){return d?Math.max(0,Math.floor((Date.now()-new Date(d+"T00:00:00+11:00"))/864e5)):0}
 var all=D.groups.concat(D.more||[]),seen={};all.forEach(function(g){seen[g.code]=1});
 all=all.concat((D.deferred||[]).filter(function(g){return!seen[g.code]}).map(function(g){return{code:g.code,name:g.name,result:"Deferred",day:g.day}}));
-var COL={KEEP:"var(--g)",TEST:"#4fc3f7",WAIT:"var(--y)",POST:"#b18cff",ASK:"#ff7ab6",REMOVE:"var(--r)"};
+var COL={KEEP:"var(--g)",TEST:"#4fc3f7",WAIT:"var(--y)",POST:"#b18cff",REMOVE:"var(--r)"};
 function posts(g){var d=((D.post_log||{})[g.code]||[]).slice();if(g.live&&d.indexOf(g.live)<0)d.push(g.live);d.sort();return{n:d.length||(g.result==="Y"||/^Pending/.test(g.result||"")?1:0),first:d[0]}}
 function plural(n,w){return n+" "+w+(n===1?"":"s")}
 function advise(g,p){var r=g.result||"",t=r+" "+(g.note||""),s=g.sessions||0,o=g.orders||0;
 if(/marketplace|canada|non-australian|UK group|not a group|post deleted|unavailable|in error|a month/i.test(t))return["REMOVE",/marketplace/i.test(t)?"Buy/sell group, we can't post":/unavailable/i.test(t)?"Group no longer available":/canada|UK group/i.test(t)?"Not an Australian group":/not a group/i.test(t)?"Link isn't a group":/a month/i.test(t)?"Only 1 post a month":"Not a relevant group"];
 if(o>0)return["KEEP",plural(o,"order")+" from this group"];
 if(s>=5)return["KEEP",plural(s,"visit")+", good response"];
-if(/entry questions/i.test(t))return["ASK","Entry questions need your OK"];
+if(/entry questions/i.test(t))return["WAIT","Bot answers entry questions next run"];
 if(r==="Y"){if(s>0)return p.n<3?["TEST",plural(s,"visit")+" so far, post "+plural(3-p.n,"more time")]:["KEEP",plural(s,"visit")+" from "+p.n+" posts"];
 if(p.n>=3&&days(p.first)>=3)return["REMOVE","Posted "+p.n+" times, no visits"];
 return["TEST","No visits yet ("+p.n+" of 3 posts)"]}
