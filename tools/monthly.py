@@ -330,6 +330,8 @@ if RS["cmp"] and RS["cmp"]["mode"]=="up": MRV=f'{RS["cmp"]["ratio"]:.2f}'; MRL="
 elif RS["cmp"] and RS["cmp"]["mode"]=="down": MRV="Spend fell"; MRL="marginal return: see why"
 else: MRV=f'${_headroom(c14):.2f}' if c14 and c14["s"] else "—"; MRL="return per $1 of ads now (spend too steady for the extra-spend test)"
 _li="".join(f"<li>{html.escape(x)}</li>" for x in RS["details"])
+import profit_chart as _pc
+PCHART=_pc.card("nt",spd,rvd,YDAY,"FB-sourced Shopify orders","Non-tracked messaging campaigns only. Sales are Shopify orders from FB/IG messages, WhatsApp and FB calls.")
 SIGP=f'''<section class="sig {SIGC[RS["code"]]}"><div class="sg"><span class="sgl">Budget signal</span><b>{PANEL_LABEL}</b><p>{html.escape(RS["reason"])}</p></div>
 <div class="sgm"><div><b>${c14["cpm"]:.2f}</b><span>cost per message</span></div><div><b>${c14["be"]:.2f}</b><span>break-even per message</span></div><div><b>{c14["conv"]*100:.1f}%</b><span>messages to orders</span></div><div><b>${(c14["aov"] or 0):,.2f}</b><span>average order</span></div><div><b>{MRV}</b><span>{MRL}</span></div></div>
 <p class="sgn">Last 14 full days, {G0.strftime("%-d %b")} to {G1.strftime("%-d %b")}: ${c14["s"]:,.0f} spend, {int(c14["m"]):,} messages, {c14["o"]} FB orders, ${c14["r"]:,.0f} revenue, ${c14["p"]:,.0f} net profit.</p>
@@ -405,6 +407,7 @@ tr.day .v{{font-weight:600}}
 </style></head><body><main>
 <header><div class="hd"><h1>Monthly profitability report</h1><p>Non-tracked Meta messaging campaigns against FB-attributed Shopify sales. Data to {NOW.strftime("%-d %b %Y")}.</p></div><button class="tg" id="tg" type="button">Dark mode</button></header>
 {SIGP}
+{PCHART}
 <div class="bar"><button type="button" id="all">Expand all</button><button type="button" id="none">Collapse all</button></div>
 <div class="wrap"><table><thead><tr><th>Month</th>{hdr}</tr></thead><tbody>{trs}</tbody></table></div>
 <section class="notes">
@@ -443,6 +446,7 @@ lab();b.addEventListener('click',function(){{var n=cur()==='dark'?'light':'dark'
 sys.path.insert(0,os.path.dirname(os.path.abspath(sys.argv[0])))
 import tile_periods as _tp
 page=page.replace("</body>",_tp.tag(_tp.periods(NOW.date(),spd,rvd))+"</body>",1)
+page=page.replace("</body>",_pc.ASSETS+"</body>",1)
 open(sys.argv[2],"w").write(page)
 if os.environ.get("SUMMARY_DIR"):
     _cm=rows[-1][1]

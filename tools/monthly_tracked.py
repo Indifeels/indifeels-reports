@@ -10,6 +10,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NOW = dt.datetime.now(TZ)
 if os.environ.get("REPORT_NOW"): NOW = dt.datetime.fromisoformat(os.environ["REPORT_NOW"]).astimezone(TZ)
 src = open(os.path.join(HERE, "monthly.py")).read()
+sys.path.insert(0, HERE)
+import profit_chart as _pc
 
 rows_in = json.load(open(os.path.join(sys.argv[1], "windsor_01.json")))["data"]
 def tracked(n):
@@ -65,7 +67,9 @@ def _view(v, vid, hide, label):
     h = v["hdr"].replace(f"<th>{label}</th>", f'<th class="usd">{label}</th>')
     sig = v["SIGP"]
     if vid == "vs": sig = sig.replace("tracked orders", "Shopify orders").replace("tracked sales", "Shopify sales")
-    return f'<div class="view" id="{vid}"{" hidden" if hide else ""}>{sig}<div class="wrap"><table><thead><tr><th>Month</th>{h}</tr></thead><tbody>{v["trs"]}</tbody></table></div></div>'
+    lbl = "Shopify FB web orders" if vid == "vs" else "Meta tracked sales"
+    chart = _pc.card(vid, v["spd"], v["rvd"], v["YDAY"], lbl, "Tracked campaigns only (campaigns with Tracked in the name).")
+    return f'<div class="view" id="{vid}"{" hidden" if hide else ""}>{sig}{chart}<div class="wrap"><table><thead><tr><th>Month</th>{h}</tr></thead><tbody>{v["trs"]}</tbody></table></div></div>'
 VIEWS = _view(views["meta"], "vm", False, "Meta tracked sales") + (_view(views["shop"], "vs", True, "Shopify FB web sales") if HAVE_SHOP else "")
 FBAR = ('<div class="fbar" role="group" aria-label="Revenue source and comparison period"><span class="fl">Revenue source</span>'
         '<div class="seg"><button type="button" id="sm" aria-pressed="true">Meta reported</button>' + ('<button type="button" id="ss" aria-pressed="false">Shopify attributed</button>' if HAVE_SHOP else '') + '</div>'
@@ -150,6 +154,7 @@ page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 sys.path.insert(0, HERE)
 import tile_periods as _tp
 page = page.replace("</body>", _tp.tag(_tp.periods(NOW.date(), spd, mrd)) + "</body>", 1)
+page = page.replace("</body>", _pc.ASSETS + "</body>", 1)
 open(sys.argv[2], "w").write(page)
 if os.environ.get("SUMMARY_DIR"):
     _cm = rows[-1][1]
