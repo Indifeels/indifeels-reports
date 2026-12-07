@@ -34,6 +34,8 @@ summary em{font-style:normal;background:var(--in);border-radius:99px;padding:0 1
 textarea{width:100%;margin-top:8px;background:var(--tile);color:var(--tx);border:0;border-radius:10px;padding:9px;font:13px system-ui,sans-serif;min-height:56px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .empty{color:var(--mu);padding:0 0 14px}
+.rank{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#0b1f1c;font-weight:800;align-items:center;justify-content:center}
+.counts{margin-top:10px;background:var(--tile);border-radius:14px;padding:12px;font-weight:700;text-align:center}
 @media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -42,6 +44,7 @@ textarea{width:100%;margin-top:8px;background:var(--tile);color:var(--tx);border
   <header><h1>Veronica · SEMrush Board</h1><button id="reload">Refresh</button><a href="../">Reports</a></header>
   <div class="sub" id="run">Loading…</div>
   <div class="stats" id="stats"></div>
+  <div class="counts" id="counts" hidden></div>
   <div id="lists"></div>
 </div>
 <script src="../vendor/supabase.js"></script>
@@ -54,12 +57,12 @@ textarea{width:100%;margin-top:8px;background:var(--tile);color:var(--tx);border
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const when = (d) => d ? new Date(d).toLocaleString("en-AU", { timeZone: "Australia/Melbourne", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "–";
-  const open = { reviews: true, ok: true, queue: false, done: false };
+  const open = { reviews: true, ok: false, queue: true, done: false };
   let who = "", rows = [];
 
   const isReview = (r) => r.area === "Google reviews";
   const question = (r) => {
-    if (r.awaiting !== "owner") return "";
+    if (r.awaiting !== "owner" && r.work_state !== "help") return "";
     const t = (Array.isArray(r.thread) ? r.thread : []).filter((e) => e.by === "agent" && e.action === "Question").pop();
     return t ? `<p class="q">${esc(t.text)}</p>` : "";
   };
@@ -70,10 +73,19 @@ textarea{width:100%;margin-top:8px;background:var(--tile);color:var(--tx);border
     let h = `<div class="card" data-id="${esc(r.id)}" data-rev="${isReview(r) ? 1 : ""}"><div class="chips"><span class="chip">${esc(r.id)}</span>` +
       (r.approver ? `<span class="chip who">${esc(r.approver)}</span>` : "") +
       (r.area ? `<span class="chip">${esc(r.area)}</span>` : "") + `</div>`;
+    if (kind === "queue") h = h.replace('<div class="chips">', `<div class="chips"><span class="rank">${esc(r.director_rank || "•")}</span>`);
     if (rev) {
       h += `<h3>${"★".repeat(Math.max(0, Math.min(5, Number(p.stars) || 0)))} ${esc(p.reviewer || r.title)}</h3><p>${esc(p.review)}</p><div class="draft">${esc(p.draft || r.change_detail)}</div>`;
     } else {
       h += `<h3>${esc(r.title)}</h3>` + (r.why ? `<p>${esc(r.why)}</p>` : "") + (r.change_detail ? `<p><b>Change:</b> ${esc(r.change_detail)}</p>` : "");
+    }
+    if (kind === "queue") {
+      if (r.director_note) h += `<p style="color:var(--teal)"><b>Director:</b> ${esc(r.director_note)}</p>`;
+      const links = (p.products || []).slice(0, 12).map((q) => {
+        const u = q.u && /^https:\/\/indifeels\.com\//.test(q.u) ? q.u : q.h ? "https://indifeels.com/products/" + encodeURIComponent(q.h) : "";
+        return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(q.t || q.h)}</a>` : "";
+      }).filter(Boolean);
+      if (links.length) h += `<p>${links.join("<br>")}</p>`;
     }
     h += question(r);
     if (r.awaiting === "agent") h += `<p style="color:var(--blue)">Your note is with the bot.</p>`;
@@ -84,7 +96,11 @@ textarea{width:100%;margin-top:8px;background:var(--tile);color:var(--tx);border
           `<button class="y" data-a="approved">${rev ? "Yes, post it" : "Approve · AI completes"}</button><button class="n" data-a="rejected">No</button>`) +
         `<button data-a="note">${rev ? "Tweak" : "Discuss"}</button></div>`;
     }
-    if (kind === "queue") h += `<div class="row"><button data-a="cancelled">Cancel</button></div>`;
+    if (kind === "queue") {
+      if (r.work_state === "working") h += `<p style="color:var(--blue)"><b>⚙️ Working on it</b></p>`;
+      else if (r.work_state === "start") h += `<p style="color:var(--blue)"><b>⏳ Queued. Next pick-up: 10:47 am, 2:47 pm or 7:47 pm</b></p><div class="row"><button data-a="stop">Stop</button></div>`;
+      else h += (r.work_state === "help" ? `<p class="q">Needs your help</p>` : "") + `<textarea placeholder="Note or answer (optional)"></textarea><div class="row"><button class="y" data-a="start">▶ Start</button><button data-a="cancelled">Cancel</button></div>`;
+    }
     return h + `</div>`;
   }
 
@@ -95,10 +111,15 @@ textarea{width:100%;margin-top:8px;background:var(--tile);color:var(--tx);border
 
   function render() {
     const waiting = (r) => r.status === "pending" || r.status === "acknowledged";
+    const ready = rows.filter((r) => r.status === "approved" && r.work_state !== "merged").sort((a, b) => (a.director_rank || 999) - (b.director_rank || 999));
+    const n = (f) => ready.filter(f).length;
+    $("#counts").hidden = false;
+    $("#counts").textContent = `${n((r) => !r.work_state)} waiting to start · ${n((r) => r.work_state === "start" || r.work_state === "working")} queued · ${n((r) => r.work_state === "help")} need help`;
     $("#lists").innerHTML =
+      section("queue", "▶️ Ready to start (Director's order)", ready, "queue", "Nothing approved.") +
       section("reviews", "⭐ Review replies", rows.filter((r) => isReview(r) && waiting(r)), "ok", "No new reviews to answer.") +
       section("ok", "🟠 Needs your OK", rows.filter((r) => !isReview(r) && waiting(r)), "ok", "Nothing waiting.") +
-      section("queue", "🤖 Approved, AI will do", rows.filter((r) => r.status === "approved"), "queue", "Queue is empty.") +
+      
       section("done", "✅ Done", rows.filter((r) => ["applied", "failed", "rejected", "reverted"].includes(r.status)).slice(0, 30), "done", "Nothing yet.");
     document.querySelectorAll("details").forEach((d) => d.addEventListener("toggle", () => { open[d.dataset.k] = d.open; }));
   }
@@ -108,7 +129,7 @@ textarea{width:100%;margin-top:8px;background:var(--tile);color:var(--tx);border
     if (!session) { $("#run").innerHTML = 'Sign in on the <a href="../">reports page</a> first, then open this board.'; return; }
     who = (session.user.email || "").split("@")[0];
     const [d, run, st] = await Promise.all([
-      sb.from("cc_decisions").select("id,area,title,why,change_detail,risk,status,result_note,approver,thread,awaiting,payload,created_at").in("bot", BOTS).order("created_at", { ascending: false }).limit(200),
+      sb.from("cc_decisions").select("id,area,title,why,change_detail,risk,status,result_note,approver,thread,awaiting,payload,created_at,work_state,director_rank,director_note").in("bot", BOTS).order("created_at", { ascending: false }).limit(200),
       sb.from("cc_bot_runs").select("ran_at,summary").in("bot", BOTS).order("ran_at", { ascending: false }).limit(1),
       sb.from("seo_agent_state").select("value").eq("key", "gbp_stats").maybeSingle()
     ]);
@@ -123,6 +144,19 @@ textarea{width:100%;margin-top:8px;background:var(--tile);color:var(--tx);border
   }
 
   async function act(id, action, note) {
+    if (action === "start" || action === "stop") {
+      const cur = await sb.from("cc_decisions").select("thread").eq("id", id).maybeSingle();
+      if (cur.error || !cur.data) throw new Error("Card not found.");
+      const th = Array.isArray(cur.data.thread) ? cur.data.thread.slice(-60) : [];
+      const now = new Date().toISOString();
+      th.push({ at: now, by: "owner", who, action: action === "start" ? "Start" : "Stop", text: note });
+      let q = sb.from("cc_decisions").update({ work_state: action === "start" ? "start" : null, awaiting: null, thread: th, updated_at: now }).eq("id", id).eq("status", "approved");
+      if (action === "stop") q = q.eq("work_state", "start");
+      const r = await q.select("id");
+      if (r.error) throw r.error;
+      if (!r.data.length) throw new Error("This card already changed. Press Refresh.");
+      return;
+    }
     const FROM = { approved: ["pending", "acknowledged"], rejected: ["pending", "acknowledged"], seen: ["pending"], cancelled: ["approved"], note: ["pending", "acknowledged"] };
     const LBL = { approved: "Approved", rejected: "Rejected", seen: "Seen", cancelled: "Cancelled", note: "Note" };
     const cur = await sb.from("cc_decisions").select("thread").eq("id", id).maybeSingle();
