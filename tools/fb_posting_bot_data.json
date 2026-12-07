@@ -5,7 +5,7 @@
   "verified": "2026-12-04"
  },
  "round": 1,
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
@@ -106,7 +106,7 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-04",
-   "sessions": 8,
+   "sessions": 9,
    "orders": 0
   },
   {
@@ -241,8 +241,8 @@
   {
    "code": "m430",
    "name": "Indians in Melbourne (Global Indian)",
-   "result": "Join requested 4 Dec (private)",
-   "note": ""
+   "result": "Pending admin approval",
+   "note": "posted 7 Dec (member)"
   },
   {
    "code": "m431",
@@ -298,27 +298,28 @@
   {
    "code": "m440",
    "name": "TRUGANINA INDIAN GROUP",
-   "result": "Join requested 4 Dec (private)",
-   "note": ""
+   "result": "Pending admin approval",
+   "note": "posted 7 Dec (member)"
   },
   {
    "code": "m442",
    "name": "Indians in Wyndham Vale, Werribee, Mambo",
-   "result": "Not joined yet (join limit today), join next run",
-   "note": ""
+   "result": "Join requested",
+   "note": "private; join requested 7 Dec"
   },
   {
    "code": "m444",
    "name": "Pakistanis in Melbourne",
-   "result": "Join requested 5 Dec (private)",
-   "note": ""
+   "result": "Y",
+   "note": "posted 7 Dec",
+   "live": "2026-12-07"
   },
   {
    "code": "m445",
    "name": "INDIANS IN CLAYTON, DANDENONG, CLYDE, BE",
    "result": "Y",
-   "note": "",
-   "live": "2026-12-05",
+   "note": "re-posted 7 Dec (also 5 Dec)",
+   "live": "2026-12-07",
    "sessions": 0,
    "orders": 0
   },
@@ -359,8 +360,9 @@
   {
    "code": "m455",
    "name": "Delhi wale in Melbourne",
-   "result": "",
-   "note": "Skipped: not relevant (property group)"
+   "result": "Y",
+   "note": "posted 7 Dec in error - property group, earlier skipped as not relevant; consider deleting",
+   "live": "2026-12-07"
   },
   {
    "code": "m456",
@@ -374,17 +376,19 @@
    "code": "m457",
    "name": "INDIANS IN PAKENHAM",
    "result": "Y",
-   "note": "",
+   "note": "re-posted 7 Dec",
    "sessions": 0,
-   "orders": 0
+   "orders": 0,
+   "live": "2026-12-07"
   },
   {
    "code": "m458",
    "name": "Indians in Clayton",
    "result": "Y",
-   "note": "",
+   "note": "re-posted 7 Dec",
    "sessions": 0,
-   "orders": 0
+   "orders": 0,
+   "live": "2026-12-07"
   },
   {
    "code": "m459",
@@ -531,6 +535,78 @@
    "note": "",
    "sessions": 0,
    "orders": 0
+  },
+  {
+   "code": "m487",
+   "name": "Gujarati in Australia",
+   "result": "Y",
+   "note": "posted 7 Dec",
+   "live": "2026-12-07"
+  },
+  {
+   "code": "m532",
+   "name": "Melbourne Desi Group",
+   "result": "Pending admin approval",
+   "note": "posted 7 Dec"
+  },
+  {
+   "code": "m533",
+   "name": "Indians In South East Melbourne",
+   "result": "Skipped: Marketplace restriction"
+  },
+  {
+   "code": "m488",
+   "name": "Gujrati Community in Melbourne",
+   "result": "Join requested",
+   "note": "private; join requested 7 Dec"
+  },
+  {
+   "code": "m536",
+   "name": "Indian Community In South East Melbourne",
+   "result": "Join requested",
+   "note": "private; join requested 7 Dec"
+  },
+  {
+   "code": "m541",
+   "name": "Melbourne Indian Community Group",
+   "result": "Join requested",
+   "note": "private; join requested 7 Dec"
+  },
+  {
+   "code": "m538",
+   "name": "Indian Community Australia",
+   "result": "Skipped: Marketplace restriction"
+  },
+  {
+   "code": "m531",
+   "name": "Melbourne Indian Community",
+   "result": "Skipped",
+   "note": "link is a website, not a group"
+  },
+  {
+   "code": "m534",
+   "name": "Melbourne Indians Official",
+   "result": "Not joined yet (join limit today), join next run"
+  },
+  {
+   "code": "m535",
+   "name": "Indian Small Businesses in Melbourne",
+   "result": "Not joined yet (join limit today), join next run"
+  },
+  {
+   "code": "m537",
+   "name": "fiji born indians in Melbourne",
+   "result": "Not joined yet (join limit today), join next run"
+  },
+  {
+   "code": "m539",
+   "name": "Melbourne West Indian community",
+   "result": "Not joined yet (join limit today), join next run"
+  },
+  {
+   "code": "m540",
+   "name": "Indian Community in Australia",
+   "result": "Not joined yet (join limit today), join next run"
   }
  ],
  "deferred": [
@@ -540,7 +616,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m531",
+ "next_group": "m542",
  "history": [
   {
    "date": "2026-12-04",
@@ -562,6 +638,13 @@
    "groups": 25,
    "sessions": 8,
    "orders": 0
+  },
+  {
+   "date": "2026-12-07",
+   "posts": 13,
+   "groups": 13,
+   "sessions": 34,
+   "orders": 0
   }
  ],
  "refreshed_at": "07 Dec 2026, 09:20",
@@ -582,15 +665,16 @@
   {
    "code": "m486",
    "name": "United Gujarati Community of Melbourne",
-   "result": "Pending admin approval",
-   "note": "entry questions not submitted"
+   "result": "Y",
+   "note": "posted 7 Dec",
+   "live": "2026-12-07"
   },
   {
    "code": "m489",
    "name": "Gujaratizz in Melbourne",
    "result": "Y",
-   "note": "",
-   "live": "2026-12-06",
+   "note": "re-posted 7 Dec (also 6 Dec)",
+   "live": "2026-12-07",
    "sessions": 0,
    "orders": 0
   },
@@ -598,8 +682,8 @@
    "code": "m490",
    "name": "Northern Melbourne Gujarati Community",
    "result": "Y",
-   "note": "",
-   "live": "2026-12-06",
+   "note": "re-posted 7 Dec (also 6 Dec)",
+   "live": "2026-12-07",
    "sessions": 0,
    "orders": 0
   },
@@ -658,8 +742,8 @@
    "code": "m499",
    "name": "Indians in Adelaide",
    "result": "Y",
-   "note": "",
-   "live": "2026-12-06",
+   "note": "re-posted 7 Dec (also 6 Dec)",
+   "live": "2026-12-07",
    "sessions": 1,
    "orders": 0
   },
@@ -745,7 +829,9 @@
    "code": "m510",
    "name": "NEPALESE IN VICTORIA",
    "result": "Pending admin approval",
-   "note": ""
+   "note": "",
+   "sessions": 1,
+   "orders": 0
   },
   {
    "code": "m512",
