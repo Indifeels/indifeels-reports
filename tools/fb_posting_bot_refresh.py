@@ -79,6 +79,15 @@ for g in D["groups"] + D.get("more", []):
 for h in D.get("history", []):
     h["sessions"] = sess_day.get(h["date"], h.get("sessions", 0))
     h["orders"] = order_day.get(h["date"], h.get("orders", 0))
+# Running record for the "Posts" and "Action" columns.
+log, since = D.setdefault("post_log", {}), D.setdefault("pending_since", {})
+for g in D["groups"] + D.get("more", []):
+    if g.get("live"):
+        log[g["code"]] = sorted(set(log.get(g["code"], [])) | {g["live"]})
+    if str(g.get("result") or "").startswith(("Pending", "Join requested")):
+        since.setdefault(g["code"], now.date().isoformat())
+    else:
+        since.pop(g["code"], None)
 D["refreshed_at"] = now.strftime("%d %b %Y, %H:%M")
 json.dump(D, open(PATH, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print("refreshed", D["refreshed_at"], "sessions", sum(sess.values()), "orders", sum(orders.values()))

@@ -547,6 +547,7 @@
       "title": "Indifeels Facebook Posting Bot",
       "workflow": "fb-posting-bot.yml",
       "refresh_times": [
+        "schedule panel",
         "refresh button"
       ],
       "required_env": [
@@ -566,7 +567,7 @@
         "r/fb-posting-bot.meta.bin"
       ],
       "supabase_sync": false,
-      "schedule_control": "none"
+      "schedule_control": "report_schedules"
     },
     {
       "id": "past-sales",
