@@ -19,9 +19,9 @@ def card(uid, spd, rvd, end, sales_label, note=""):
             '<div class="pcseg" role="group" aria-label="Days shown"><button type="button" data-n="7">7 days</button><button type="button" data-n="10">10 days</button><button type="button" data-n="30">30 days</button></div></div>'
             '<div class="pcs"></div>'
             '<div class="pcc">Cumulative profit, every day labelled</div><div class="pcx pcx1"></div>'
-            '<div class="pcc">Profit per day</div><div class="pcx pcx2"></div>'
+            '<div class="pcc">Profit per day vs ad spend (red line)</div><div class="pcx pcx2"></div>'
             '<div class="pcl"><span><i style="background:var(--pcg)"></i>Profit day</span><span><i style="background:var(--pcy)"></i>Thin day</span>'
-            '<span><i style="background:var(--pcr)"></i>Loss day</span><span><i style="background:var(--pcb)"></i>Cumulative</span></div>'
+            '<span><i style="background:var(--pcr)"></i>Loss day</span><span><i style="background:var(--pcb)"></i>Cumulative</span><span><i style="background:var(--pcr);height:3px;vertical-align:3px"></i>Ad spend</span></div>'
             '<p class="pcn"></p></section>')
 
 
@@ -66,12 +66,15 @@ function init(el){
   s1+='<polyline fill="none" stroke="var(--pcb)" stroke-width="2.4" points="'+c.map(function(v,i){return(pl+i*w+w/2)+','+y1(v)}).join(' ')+'"/>';
   c.forEach(function(v,i){var x=pl+i*w+w/2;s1+='<circle cx="'+x+'" cy="'+y1(v)+'" r="3" fill="var(--pcb)"/><text x="'+x+'" y="'+(y1(v)-8)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+(v<0?'var(--pcr)':'var(--ink)')+'">'+f(v)+'</text><text x="'+x+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="var(--muted)">'+lab(d[i].d)+'</text>'});
   s1+='</svg>';
-  var dm=Math.max.apply(0,d.map(function(x){return x.p}).concat(1)),dn=Math.min.apply(0,d.map(function(x){return x.p}).concat(0)),y2=function(v){return pt+ih-((v-dn)/((dm-dn)||1))*ih};
+  var dm=Math.max.apply(0,d.map(function(x){return Math.max(x.p,x.s)}).concat(1)),dn=Math.min.apply(0,d.map(function(x){return x.p}).concat(0)),y2=function(v){return pt+ih-((v-dn)/((dm-dn)||1))*ih};
   var s2='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Profit per day">';
   for(i=0;i<=3;i++){v=dn+(dm-dn)*i/3;yy=y2(v);s2+='<line x1="'+pl+'" x2="'+(W-8)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)" stroke-width=".6"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="10" fill="var(--muted)">'+f(v)+'</text>'}
   d.forEach(function(x,i){var bx=pl+i*w+w*.18,h=Math.abs(y2(x.p)-y2(0)),top=Math.min(y2(x.p),y2(0)),cl=x.p<0?'var(--pcr)':x.p<10?'var(--pcy)':'var(--pcg)';
    s2+='<rect x="'+bx+'" y="'+top+'" width="'+(w*.64)+'" height="'+Math.max(h,1)+'" rx="3" fill="'+cl+'"/><text x="'+(bx+w*.32)+'" y="'+(x.p<0?top+h+11:top-4)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink)">'+f(x.p)+'</text><text x="'+(bx+w*.32)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="var(--muted)">'+lab(x.d)+'</text>'});
-  s2+='<line x1="'+pl+'" x2="'+(W-8)+'" y1="'+y2(0)+'" y2="'+y2(0)+'" stroke="var(--muted)"/></svg>';
+  s2+='<line x1="'+pl+'" x2="'+(W-8)+'" y1="'+y2(0)+'" y2="'+y2(0)+'" stroke="var(--muted)"/>';
+  s2+='<polyline fill="none" stroke="var(--pcr)" stroke-width="2.2" points="'+d.map(function(x,i){return(pl+i*w+w/2)+','+y2(x.s)}).join(' ')+'"/>';
+  d.forEach(function(x,i){var cx=pl+i*w+w/2;s2+='<circle cx="'+cx+'" cy="'+y2(x.s)+'" r="2.8" fill="var(--pcr)"/><text x="'+cx+'" y="'+(y2(x.s)-7)+'" text-anchor="middle" font-size="9" font-weight="700" fill="var(--pcr)">'+f(x.s)+'</text>'});
+  s2+='</svg>';
   var tot=c[c.length-1],sp=d.reduce(function(a,x){return a+x.s},0),rv=d.reduce(function(a,x){return a+x.r},0),neg=d.filter(function(x){return x.p<0}).length;
   el.querySelector('.pcs').innerHTML='<div><div class="pcl2">Cumulative profit</div><div class="pcv" style="color:'+(tot<0?'var(--pcr)':'inherit')+'">'+f(tot)+'</div><div class="pcp">last '+d.length+' days</div></div>'
    +'<div><div class="pcl2">Ad spend</div><div class="pcv">'+f(sp)+'</div><div class="pcp">'+f(sp/d.length)+'/day</div></div>'

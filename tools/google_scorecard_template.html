@@ -681,12 +681,13 @@ function renderProfit(){
  c.forEach((v,i)=>{const x=pl+i*bw+bw/2;s1+=`<circle cx="${x}" cy="${y1(v)}" r="3" fill="var(--a2)"/><text x="${x}" y="${y1(v)-8}" text-anchor="middle" font-size="9.5" fill="${v<0?"var(--bad)":"var(--tile-fg)"}" font-weight="600">${f(v)}</text><text x="${x}" y="${H1-8}" text-anchor="middle" font-size="9" fill="var(--tile-muted)">${lab(d[i].d)}</text>`});
  s1+="</svg>";
  /* daily */
- const H2=210,dm=Math.max(...d.map(x=>x.profit),1),dn=Math.min(...d.map(x=>x.profit),0),y2=v=>pt+ih-((v-dn)/((dm-dn)||1))*ih;
+ const H2=210,dm=Math.max(...d.map(x=>Math.max(x.profit,x.spend)),1),dn=Math.min(...d.map(x=>x.profit),0),y2=v=>pt+ih-((v-dn)/((dm-dn)||1))*ih;
  let s2=`<svg width="${W}" height="${H2}" viewBox="0 0 ${W} ${H2}" role="img" aria-label="Daily profit">`;
  for(let i=0;i<=3;i++){const v=dn+(dm-dn)*i/3,yy=y2(v);s2+=`<line x1="${pl}" x2="${W-8}" y1="${yy}" y2="${yy}" stroke="var(--tile-track)" stroke-width=".6"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="var(--tile-muted)">${f(v)}</text>`}
  d.forEach((x,i)=>{const bx=pl+i*bw+bw*.18,h=Math.abs(y2(x.profit)-y2(0));const top=Math.min(y2(x.profit),y2(0));const cl=x.profit<0?"var(--bad)":x.profit<10?"var(--warn)":"var(--good)";
   s2+=`<rect x="${bx}" y="${top}" width="${bw*.64}" height="${Math.max(h,1)}" rx="3" fill="${cl}"/><text x="${bx+bw*.32}" y="${x.profit<0?top+h+11:top-4}" text-anchor="middle" font-size="9.5" fill="var(--tile-fg)" font-weight="600">${f(x.profit)}</text><text x="${bx+bw*.32}" y="${H2-8}" text-anchor="middle" font-size="9" fill="var(--tile-muted)">${lab(x.d)}</text>`});
- s2+=`<line x1="${pl}" x2="${W-8}" y1="${y2(0)}" y2="${y2(0)}" stroke="var(--tile-muted)" stroke-width="1"/></svg>`;
+ s2+=`<line x1="${pl}" x2="${W-8}" y1="${y2(0)}" y2="${y2(0)}" stroke="var(--tile-muted)" stroke-width="1"/><polyline fill="none" stroke="var(--bad)" stroke-width="2.2" points="${d.map((x,i)=>`${pl+i*bw+bw/2},${y2(x.spend)}`).join(" ")}"/>`;
+ d.forEach((x,i)=>{const cx=pl+i*bw+bw/2;s2+=`<circle cx="${cx}" cy="${y2(x.spend)}" r="2.8" fill="var(--bad)"/><text x="${cx}" y="${y2(x.spend)-7}" text-anchor="middle" font-size="9" fill="var(--bad)" font-weight="700">${f(x.spend)}</text>`});s2+="</svg>";
  const tot=c[c.length-1],sp=d.reduce((a,x)=>a+x.spend,0),rv=d.reduce((a,x)=>a+x.rev,0),neg=d.filter(x=>x.profit<0).length;
  const tbl=`<div class="tbl"><table><thead><tr><th>Date</th><th>Ad spend</th><th>Revenue (${BASIS==="shopify"?"Shopify":"Ads"})</th><th>After GST &amp; cost</th><th>Expert</th><th>Profit</th><th>Cumulative</th></tr></thead><tbody>${d.map((x,i)=>`<tr><td>${lab(x.d)}</td><td>${fmt$(x.spend,2)}</td><td>${fmt$(x.rev)}</td><td>${fmt$(x.net,2)}</td><td>${fmt$(x.fixed,2)}</td><td style="color:${x.profit<0?"var(--bad-ink)":"var(--good-ink)"}">${fmt$(x.profit,2)}</td><td>${fmt$(c[i],2)}</td></tr>`).join("")}</tbody></table></div>`;
  $("#profit").innerHTML=`<div class="ph"><h3>Profit after ads, GST, product cost and expert fee</h3><div class="seg">${[7,10,30].map(p=>`<button data-p="${p}" class="${p===openProfitPer?"on":""}">${p} days</button>`).join("")}</div></div>
@@ -696,8 +697,8 @@ function renderProfit(){
  <div class="sx"><div class="l">Revenue</div><div class="v num">${fmt$(rv)}</div><div class="p">${BASIS==="shopify"?"online orders from Google":"Google Ads conv. value"}</div></div>
  <div class="sx"><div class="l">Loss days</div><div class="v num">${neg}</div><div class="p">of ${d.length}</div></div></div>
  <div class="cap">Cumulative profit — every day labelled</div><div class="chartx">${s1}</div>
- <div class="cap">Profit per day</div><div class="chartx">${s2}</div>
- <div class="legend"><span><i style="background:var(--good)"></i>Profit day</span><span><i style="background:var(--warn)"></i>Thin day</span><span><i style="background:var(--bad)"></i>Loss day</span><span><i style="background:var(--a2)"></i>Cumulative</span></div>
+ <div class="cap">Profit per day vs ad spend (red line)</div><div class="chartx">${s2}</div>
+ <div class="legend"><span><i style="background:var(--good)"></i>Profit day</span><span><i style="background:var(--warn)"></i>Thin day</span><span><i style="background:var(--bad)"></i>Loss day</span><span><i style="background:var(--a2)"></i>Cumulative</span><span><i style="background:var(--bad);height:3px;vertical-align:3px"></i>Ad spend</span></div>
  <div class="note" style="background:rgba(255,255,255,.07);color:var(--tile-muted)">Tracked campaigns only. Calls and store visits from Google (about 70% of revenue) are not included yet, so real profit is higher than this. Non-tracked PMax spend is excluded. Profit days run to 15 Oct (last full Google Ads day); orders from 16 Oct show in the attribution grid only.</div>
  <details class="dd"><summary>Daily table</summary><div style="margin-top:8px">${tbl}</div></details>`;
  document.querySelectorAll("#profit .chartx").forEach(c=>{c.scrollLeft=c.scrollWidth});
