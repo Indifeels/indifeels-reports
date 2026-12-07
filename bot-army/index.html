@@ -321,8 +321,7 @@ function vArmy(){
  return `<h2>The Army</h2><p class="sub">${isAdmin()?'All bots. Click a face for the profile.':'Your bot.'}</p>
  ${isAdmin()?sumStrip():''}
  ${isAdmin()?`<div class="chips"><span class="note">Tags</span>${tagsAll().map(t=>`<button class="chip ${S.tag===t?'on':''}" data-tag="${t}">${t}</button>`).join('')}${S.tag?'<button class="chip" data-tag="">clear</button>':''}</div>`:''}
- <div class="grid">${list.map(botCard).join('')}
- ${showDir?directorCard():''}</div>${!list.length&&!showDir?'<div class="empty" style="margin-top:14px">No bots match.</div>':''}`;
+ <div class="grid">${showDir?directorCard():''}${list.map(botCard).join('')}</div>${!list.length&&!showDir?'<div class="empty" style="margin-top:14px">No bots match.</div>':''}`;
 }
 function trend(b){return b.tr<=0?`<span class="tr">▼ ${Math.abs(b.tr)}d faster</span>`:`<span class="tr" style="color:var(--red)">▲ ${b.tr}d slower</span>`}
 function botCard(b){
