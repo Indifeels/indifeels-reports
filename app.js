@@ -238,7 +238,6 @@
     "color-game": { c: "orange", icon: "tag", stat: ["box", "tag"], line: [] },
     "project-board": { c: "purple", icon: "bars", stat: ["tag", "alert", "clock", "alert"], line: [] },
     "bot-army": { c: "teal", icon: "bars", stat: [], line: [] },
-    "semrush-board": { c: "teal", icon: "bars", stat: [], line: [] },
   };
   const SPARE = ["purple", "teal", "rose"];
   function look(id) {
@@ -1435,7 +1434,7 @@
   // ---------- report viewer ----------
   async function openReport(id, full) {
     const r = reports.find((x) => x.id === id); if (!r) return go("home");
-    if (id === "bot-army" || id === "semrush-board") { location.assign(id + "/"); return; } // standalone page, not an encrypted report; same tab so browsers cannot block it
+    if (id === "bot-army") { location.assign(id + "/"); return; } // standalone page, not an encrypted report; same tab so browsers cannot block it
     if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
     try { localStorage.setItem("ir-last-route", id); } catch (_) {}
     if (id === "report-access") { if(me?.is_admin) return go("admin"); return go("home"); }
@@ -2549,11 +2548,11 @@
     if (!me || !reports.length) return;
     let id = location.hash.slice(1);
     if (!id) { try { id = new URLSearchParams(location.search).get("open") || ""; } catch (_) {} }
-    if (id && id !== "bot-army" && id !== "semrush-board" && reports.some((r) => r.id === id) && localStorage.getItem("ir-last-route") !== id) openReport(id);
+    if (id && id !== "bot-army" && reports.some((r) => r.id === id) && localStorage.getItem("ir-last-route") !== id) openReport(id);
   };
   window.addEventListener("hashchange", followLink);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") followLink(); });
-  window.addEventListener("popstate", () => { const id = location.hash.slice(1); if (id && id !== "bot-army" && id !== "semrush-board" && reports.some((r) => r.id === id)) openReport(id); else { page("home"); renderHome(); } });
+  window.addEventListener("popstate", () => { const id = location.hash.slice(1); if (id && id !== "bot-army" && reports.some((r) => r.id === id)) openReport(id); else { page("home"); renderHome(); } });
 
   // Startup is retried automatically: a slow or dropped connection (common when the installed app wakes from the background)
   // used to leave a blank screen until the user pressed refresh.
@@ -2576,7 +2575,7 @@
     let id = location.hash.slice(1);
     if (!id) { try { id = new URLSearchParams(location.search).get("open") || ""; } catch (_) {} }   // home-screen shortcuts: ?open=<report id>
     if (!id) { try { id = localStorage.getItem("ir-last-route") || ""; } catch (_) {} }   // reload / reopened app: back to the screen that was open
-    if (id === "bot-army" || id === "semrush-board") { try { localStorage.removeItem("ir-last-route"); } catch (_) {} if (location.hash) history.replaceState(null, "", location.pathname + location.search); id = ""; } // external page: never auto-restore it, or the hub would bounce straight back to it
+    if (id === "bot-army") { try { localStorage.removeItem("ir-last-route"); } catch (_) {} if (location.hash) history.replaceState(null, "", location.pathname + location.search); id = ""; } // external page: never auto-restore it, or the hub would bounce straight back to it
     if (id && reports.some((r) => r.id === id)) openReport(id); else { page("home"); renderHome(); }
   }
   function showStartFailure() {

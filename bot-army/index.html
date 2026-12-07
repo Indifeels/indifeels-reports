@@ -127,13 +127,27 @@ h2{font-size:24px;margin:4px 0 4px;font-weight:800}
 .lg div{flex:1;text-align:center;font-size:10px;color:var(--mu)}
 .lg i{display:block;border-radius:6px 6px 3px 3px;margin-bottom:3px;background:linear-gradient(var(--bc),color-mix(in srgb,var(--bc) 40%,transparent))}
 .big{font-size:38px;font-weight:800;line-height:1}
+.ln{border:1px solid var(--ln);border-radius:14px;background:rgba(255,255,255,.05);margin-top:8px}
+.lh{display:flex;align-items:center;gap:10px;padding:8px 12px;flex-wrap:wrap}
+.lh i{width:26px;height:26px;border-radius:50%;background:var(--gold);color:#111;font-style:normal;font-weight:800;display:grid;place-items:center;flex:none;font-size:12px}
+.lt{flex:1;min-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;background:none;border:0;text-align:left;padding:4px 0;font-weight:600}
+.bt{font-size:10px;border-radius:99px;padding:2px 8px;border:1px solid var(--bc);color:var(--bc);flex:none}
+.lh .btn{padding:4px 11px;font-size:12.5px}
+.lb{padding:2px 14px 14px;border-top:1px solid var(--ln);font-size:13px;color:#d8d8e2;overflow-wrap:anywhere}
+.lb p{margin:8px 0}.lb a{color:#93c5fd}
+.lb input,.lb textarea{width:100%;background:#0e0e11;border:1px solid var(--ln);border-radius:8px;color:#fff;padding:8px;font:inherit}
+.dq{margin:8px 0;padding:8px 10px;background:rgba(0,0,0,.28);border-radius:10px}
+.dq .r{display:flex;gap:8px;margin-top:6px;align-items:center;flex-wrap:wrap}.dq .r input{flex:1;min-width:160px;width:auto}
+.sec{display:block;margin-top:18px;font-size:15px}
+#msg{color:var(--gold)}
+@media(max-width:700px){.dir .prof{flex-wrap:nowrap;gap:12px;align-items:flex-start}.dir .prof>svg,.dir .prof>img{width:56px;height:56px}.dir .prof h2{font-size:22px}.dir .prof .acts{display:none}.brief{gap:4px;padding:8px}.brief div{min-width:0;flex:1 1 0}.brief b{font-size:20px}.brief span{font-size:9.5px}.top{position:static}}
 </style>
 
 <div class="top">
   <a href="../" class="pill" style="text-decoration:none;color:#fff;border-color:#ffffff33;background:#ffffff14">‹ Reports hub</a>
   <h1>Master Dashboard · Bot Army</h1>
-  <span class="pill">DRAFT · SAMPLE DATA</span>
-  <input id="q" type="search" placeholder="Search bots, roles, tags or task ID (SEO-02)…" autocomplete="off">
+  <span class="pill">LIVE: SEO + Google Ads</span>
+  <input id="q" type="search" placeholder="Search bots or tasks…" autocomplete="off">
   <span class="sp"></span>
   <div class="viewas">View as
     <select id="who"></select>
@@ -141,6 +155,8 @@ h2{font-size:24px;margin:4px 0 4px;font-weight:800}
 </div>
 <div class="wrap" id="app"></div>
 
+<script src="../vendor/supabase.js"></script>
+<script src="../config.js"></script>
 <script>
 /* ---------- SAMPLE DATA (names for unassigned bots are placeholders) ---------- */
 const PEOPLE={
@@ -164,44 +180,16 @@ const BOTS=[
  {id:'fbpost',owner:'fiza',role:'Facebook Posting',c:'#e879f9',tags:['Social','Organic'],live:false,active:null,base:[7,6,5,84],spark:[3,3,4,2,4,5,4],src:'Facebook groups sheet + GA4'},
  {id:'igtips',owner:'ira',role:'Instagram Tips',c:'#14b8a6',tags:['SEO','Organic'],live:false,active:null,base:[4,2,1,62],spark:[0,0,1,1,2,1,2],src:'Instagram posts and reels'}
 ];
-const STAFF_TASK_OWNER={gads:'stvinder',seo:'veronica'}; /* people who really work on it */
-let TASKS=[
- {id:1,bot:'seo',t:'Fix 12 broken backlinks pointing to old URLs',s:['Open Semrush backlink report','Redirect 12 old URLs','Re-check in 7 days'],risk:'med',ai:false,clr:90},
- {id:2,bot:'seo',t:'Add meta titles to 9 collection pages',s:['Review draft titles','Approve wording','Bot pushes to Shopify'],risk:'low',ai:true,clr:95},
- {id:3,bot:'seo',t:'Toxic backlink cluster from 3 domains',s:['Check domains list','Decide: disavow or ignore'],risk:'high',ai:false,clr:60},
- {id:4,bot:'seo',t:'Collection "Sarees" ranks #8, push to top 5',s:['Add 150 words of copy','Add 3 internal links','Re-check rank'],risk:'low',ai:true,clr:88},
- {id:5,bot:'gads',t:'Pause 4 search terms wasting $120/week',s:['Review the 4 terms','Add as negatives'],risk:'low',ai:true,clr:92},
- {id:6,bot:'gads',t:'Raise budget on "Lehenga" campaign by 15%',s:['Check ROAS last 14 days','Approve new daily budget'],risk:'med',ai:false,clr:80},
- {id:7,bot:'gads',t:'Ad copy A/B test is ready to judge',s:['Compare CTR','Keep winner'],risk:'low',ai:true,clr:70},
- {id:8,bot:'gsc',t:'Query "kurta sets melbourne" jumped to page 1',s:['Send to SEO bot','Send to Google Ads bot'],risk:'low',ai:true,clr:90,flow:true},
- {id:9,bot:'local',t:'3 new reviews need replies',s:['Read drafts','Approve replies'],risk:'low',ai:true,clr:84},
- {id:10,bot:'stock',t:'Restock 6 best-selling SKUs',s:['Check list','Send PO to supplier'],risk:'med',ai:false,clr:76},
- {id:11,bot:'price',t:'Margin below 20% on 5 products',s:['Review the 5','Raise price or drop'],risk:'med',ai:false,clr:58},
- {id:12,bot:'meta',t:'Ad set CPM up 30% this week',s:['Check audience overlap','Refresh creative'],risk:'med',ai:false,clr:66}
-  ,{id:13,bot:'semrush',t:'Review 6 pending Semrush tasks and 3 Google Business Profile updates',s:['Open the list','Approve safe ones alone','Flag the rest for Veronica'],risk:'low',ai:false,clr:80},
- {id:14,bot:'leads',t:'5 new public posts asking for sarees in Melbourne',s:['Read the 5 posts','Approve reply drafts'],risk:'low',ai:true,clr:75},
- {id:15,bot:'aisha',t:'Start gap analysis on last 30 days of chats',s:['Bot reads Chatwoot history','You supply right answers','Answers go into her knowledge'],risk:'low',ai:true,clr:90},
- {id:16,bot:'fbpost',t:'Approve today\'s 25-group post: photos and caption',s:['Check 5 photos','Check caption','Approve to publish'],risk:'med',ai:false,clr:92},
- {id:17,bot:'igtips',t:'Rate 12 SEO tips from the Instagram scan',s:['Review easy + high impact','Approve the ones to implement'],risk:'low',ai:true,clr:68}
-].map(x=>({...x,st:'new',note:'',sched:false}));
-const PFX={gads:'ADS',seo:'SEO',meta:'MET',stock:'STK',price:'PRC',local:'LOC',track:'TRK',social:'SOC',gsc:'GSC',semrush:'SMR',leads:'LDR',aisha:'AIS',fbpost:'FBP',igtips:'IGT'};
-{const n={};TASKS.forEach(t=>{n[t.bot]=(n[t.bot]||0)+1;t.code=PFX[t.bot]+'-'+String(n[t.bot]).padStart(2,'0')})}
-const idChip=t=>`<button class="idchip" data-copyid="${t.code}" title="Click to copy: Work on task ${t.code}">${t.code}</button>`;
-const LOG_TPL={
- gads:['Scanned 14 campaigns','Found 4 wasteful search terms','Wrote task: pause terms','Checked conversion tracking'],
- seo:['Read Semrush export','Found 12 broken backlinks','Queued 9 meta title fixes','Scored weekly report'],
- gsc:['Pulled last 7 days queries','Spotted rising query','Sent signal to SEO bot','Sent signal to Google Ads bot'],
- local:['Fetched new reviews','Drafted 3 replies','Checked profile hours'],
- meta:['Pulled ad set stats','Spotted CPM jump'],stock:['Checked inventory','Listed fast sellers'],
- price:['Calculated margins','Flagged 5 low-margin items'],track:['Matched orders to ads','All tracking healthy'],social:['Scanned group posts','Drafted 2 posts']
-};
-const EX={gads:{avg:1.8,tr:-.3,lg:[1,2,0,3,2,0,1],last:'Yesterday 4:12 pm'},seo:{avg:2.4,tr:-.5,lg:[3,2,3,4,3,1,2],last:'Today 9:05 am'},meta:{avg:3.1,tr:.4,lg:[0,1,1,0,2,0,0],last:'Fri 11:40 am'},stock:{avg:1.2,tr:-.2,lg:[1,1,0,1,2,0,0],last:'Thu 2:30 pm'},price:{avg:2.6,tr:.1,lg:[0,1,0,1,0,0,0],last:'Wed 10:15 am'},local:{avg:.9,tr:-.1,lg:[2,2,1,2,3,1,1],last:'Today 8:50 am'},track:{avg:.6,tr:-.1,lg:[1,1,1,1,1,0,0],last:'Fri 5:20 pm'},social:{avg:4.2,tr:.8,lg:[0,1,0,0,1,0,0],last:'Tue 1:05 pm'},gsc:{avg:.8,tr:-.2,lg:[2,3,2,3,3,1,2],last:'Today 9:40 am'}};
-EX.semrush={avg:2.9,tr:-.2,lg:[1,1,0,2,1,0,1],last:'Fri 3:10 pm'};EX.leads={avg:3.4,tr:.3,lg:[0,1,1,0,1,0,0],last:'Thu 9:30 am'};EX.aisha={avg:.5,tr:-.1,lg:[2,3,2,3,4,1,1],last:'Today 10:20 am'};EX.fbpost={avg:1.1,tr:-.2,lg:[2,2,2,3,2,1,1],last:'Yesterday 6:45 pm'};EX.igtips={avg:3.8,tr:.5,lg:[0,0,1,0,1,0,0],last:'Wed 12:00 pm'};
+/* ---------- LIVE DATA: boards that report to the Director ---------- */
+const LIVE={seo:['Veronica · SEO','veronica','seo'],gads:['Google Ads bot']};
+let ROWS=[],RUNS=[],WHO='',LOADMSG='Loading tasks…';
+const sb=window.supabase.createClient(window.APP_CONFIG.url,window.APP_CONFIG.key,{auth:{persistSession:true,autoRefreshToken:true}});
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const boardOf=r=>Object.keys(LIVE).find(k=>LIVE[k].includes(r.bot));
 const DESC={gads:'Watches Google Ads daily, finds wasted spend and tasks to fix it.',seo:'Audits indifeels.com, fixes low-risk SEO issues, queues risky ones for approval.',meta:'Tracks Meta ad sets and flags rising costs and tired creative.',stock:'Spots fast sellers and low stock, drafts restock lists for suppliers.',price:'Checks margin per product after ads and costs, flags low-profit items.',local:'Reads new reviews, drafts replies, keeps the Google profile fresh.',track:'Matches orders to ad sources and checks tracking is healthy.',social:'Plans posts and tests products free on social before paid ads.',gsc:'Reads Search Console and passes rising queries to SEO and Google Ads.',semrush:'Reads your open Semrush, lists pending tasks, asks approval in one line. Also covers Google Business Profile.',leads:'Finds public posts asking for Indian wear in Australia and builds lookalike audiences from group traffic.',aisha:'Answers customers on Facebook, Instagram and the website. Next: comment replies and fixing answer gaps.',fbpost:'Posts approved photos to Facebook groups every day and tracks results by group code.',igtips:'Reads an Instagram account\'s posts and reels, rates the SEO tips, does the easy ones.',dir:'Sees every board and ranks what matters today.'};
-BOTS.forEach(b=>{Object.assign(b,EX[b.id]);b.desc=DESC[b.id]});
-Object.assign(LOG_TPL,{semrush:['Read open Semrush tab','Listed 6 pending tasks','Checked Google Business Profile'],leads:['Scanned public group posts','Found 5 asking for sarees','Queued reply drafts'],aisha:['Answered 14 DMs','Flagged 3 unknown questions'],fbpost:['Planned today\'s 25 groups','Waiting for photo approval'],igtips:['Read 40 posts and reels','Rated 12 SEO tips']});
+BOTS.forEach(b=>{b.desc=DESC[b.id]});
 const NOTIF={};BOTS.forEach(b=>NOTIF[b.id]={on:b.live,inapp:true,email:false});
-const S={q:'',who:'simar',tab:'army',tag:null,bot:null,open:{}};
+const S={q:'',who:'simar',tab:'director',tag:null,bot:null,open:{},draft:{}};
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -282,19 +270,6 @@ function avatar(b,size=72){
  ${hairFront}${gear}
  </g></svg>`;
 }
-function stats(b){
- const mine=TASKS.filter(t=>t.bot===b.id);
- const given=b.base[0]+mine.length;
- const acc=b.base[1]+mine.filter(t=>['accepted','ai','done'].includes(t.st)).length;
- const worked=b.base[2]+mine.filter(t=>['done','ai'].includes(t.st)).length;
- const rej=mine.filter(t=>t.st==='rejected').length;
- const clr=Math.round((b.base[3]*b.base[0]+mine.reduce((a,t)=>a+t.clr,0))/(b.base[0]+mine.length));
- const aiDone=mine.filter(t=>t.st==='ai').length;
- const accRate=acc/given,workRate=worked/Math.max(acc,1);
- let eff=Math.round(accRate*40+workRate*30+clr*.3+aiDone*2-rej*3);
- eff=Math.max(0,Math.min(100,eff));
- const open=mine.filter(t=>t.st==='new').length;return {given,acc,worked,clr,aiDone,eff,accPct:Math.round(accRate*100),open,pending:Math.max(0,acc-worked)+open};
-}
 const effCol=e=>e>=80?'var(--grn)':e>=65?'var(--gold)':'var(--red)';
 function ring(v,size=78){const r=size/2-9,C=2*Math.PI*r,col=effCol(v);return `<svg width="${size}" height="${size}" style="filter:drop-shadow(0 0 10px ${col}88)"><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="rgba(255,255,255,.12)" stroke-width="9" fill="none"/><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${col}" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${C*v/100} ${C}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="${size/3.4}" font-weight="500">${v}</text></svg>`}
 function spark(a,c){const m=Math.max(...a);return `<svg width="100%" height="46" viewBox="0 0 140 46" preserveAspectRatio="none">${a.map((v,i)=>`<rect x="${i*20+2}" y="${44-v/m*40}" width="14" height="${v/m*40}" rx="3" fill="${c}" opacity="${.4+i*.09}"/>`).join('')}</svg>`}
@@ -304,114 +279,109 @@ function visibleBots(){
  if(isAdmin())return BOTS;
  return BOTS.filter(b=>b.owner===S.who);
 }
-function visibleTasks(){
- if(isAdmin())return TASKS;
- return TASKS.filter(t=>bot(t.bot).owner===S.who && NOTIF[t.bot].on);
-}
 function tagsAll(){return [...new Set(BOTS.flatMap(b=>b.tags))]}
 
 /* ---------- views ---------- */
-function sumStrip(){const A=BOTS.map(stats);const avg=A.reduce((a,x)=>a+x.eff,0)/A.length,pend=A.reduce((a,x)=>a+x.pending,0),t=BOTS.reduce((a,b)=>a+b.avg,0)/BOTS.length,lg=BOTS.reduce((a,b)=>a+b.lg.reduce((x,y)=>x+y,0),0);
- return `<div class="sum"><div><span>Army efficiency</span><b style="color:${effCol(avg)}">${Math.round(avg)}%</b></div><div><span>Pending tasks</span><b>${pend}</b></div><div><span>Avg time to clear</span><b>${t.toFixed(1)}d</b></div><div><span>Logins this week</span><b>${lg}</b></div></div>`}
+const isOk=r=>['pending','acknowledged'].includes(r.status)&&r.work_state!=='merged';
+const isRun=r=>r.status==='approved'&&r.work_state!=='merged';
+const isDone=r=>['applied','failed'].includes(r.status);
+const byRank=(a,b)=>(a.director_rank||999)-(b.director_rank||999);
+const of=id=>ROWS.filter(r=>boardOf(r)===id);
+function counts(list){return {ok:list.filter(isOk).length,start:list.filter(r=>isRun(r)&&!r.work_state&&boardOf(r)==='seo').length,queued:list.filter(r=>isRun(r)&&(['start','working'].includes(r.work_state)||boardOf(r)==='gads')).length,help:list.filter(r=>isRun(r)&&r.work_state==='help').length,done:list.filter(r=>r.status==='applied').length}}
+const tiles=c=>`<div class="brief"><div><b>${c.ok}</b><span>Need approval</span></div><div><b>${c.start}</b><span>Waiting to start</span></div><div><b>${c.queued}</b><span>Queued</span></div><div><b>${c.help}</b><span>Need help</span></div><div><b>${c.done}</b><span>Done</span></div></div>`;
+
+function lineRow(r,showBoard){
+ const k=boardOf(r),b=bot(k),open=S.open['t'+r.id],d=Array.isArray(r.director_doubts)?r.director_doubts:[],openQ=d.filter(x=>!x.a).length;
+ const btn=(a,l,c)=>`<button class="btn ${c||''}" data-do="${a}" data-id="${esc(r.id)}">${l}</button>`;
+ let acts='';
+ if(isOk(r))acts=r.risk==='info'?(r.status==='pending'?btn('seen','Got it'):''):btn('approve','Approve','grn')+btn('reject','Not approve','red');
+ else if(isRun(r)){
+  if(k==='gads')acts='<span class="note">Ads bot: next run</span>'+btn('cancel','Cancel');
+  else if(r.work_state==='working')acts='<span class="note">⚙️ Working</span>';
+  else if(r.work_state==='start')acts='<span class="note">✓ Starts 12 am</span>'+btn('stop','Stop');
+  else acts=(r.work_state==='help'?'<span class="note" style="color:var(--red)">Needs help</span>':'')+btn('start','Start · 12 am','gold')+btn('done','Completed','grn')+(r.work_state==='help'?'':btn('help','Needs help'));
+ }else acts=`<span class="note">${r.status==='failed'?'Failed':'Done'}</span>`+(k==='seo'?btn('incomplete','Incomplete'):'');
+ let h=`<div class="ln" style="--bc:${b.c}"><div class="lh"><i>${esc(r.director_rank||'•')}</i>${showBoard?`<span class="bt">${esc(PEOPLE[b.owner].n)} · ${b.role}</span>`:''}<button class="lt" data-open="${esc(r.id)}">${open?'▾':'▸'} ${esc(r.director_line||r.title)}</button>${d.length&&!isDone(r)?`<button class="btn blu" data-open="${esc(r.id)}">${openQ?openQ+' doubt'+(openQ>1?'s':''):'Doubts answered'}</button>`:''}${acts}</div>`;
+ if(!open)return h+'</div>';
+ const p=r.payload||{},th=Array.isArray(r.thread)?r.thread:[],ag=[...th].reverse().find(x=>x.by==='agent');
+ h+=`<div class="lb"><p><b>${esc(r.title)}</b> <span class="note">${esc(r.id)}</span></p>`;
+ if(p.review)h+=`<p>${esc(p.reviewer)} (${esc(p.stars)}★): ${esc(p.review)}</p><p><b>Reply draft:</b> ${esc(p.draft)}</p>`;
+ else h+=(r.why?`<p>${esc(r.why)}</p>`:'')+(r.change_detail?`<p><b>Change:</b> ${esc(r.change_detail)}</p>`:'');
+ const links=(Array.isArray(p.products)?p.products:[]).slice(0,12).map(q=>{const u=/^https:\/\/indifeels\.com\//.test(q.u||'')?q.u:q.h?'https://indifeels.com/products/'+encodeURIComponent(q.h):'';return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(q.t||q.h)}</a>`:''}).filter(Boolean);
+ if(links.length)h+=`<p>${links.join('<br>')}</p>`;
+ if(r.result_note&&isDone(r))h+=`<p><b>Result:</b> ${esc(r.result_note)}</p>`;
+ if(ag&&ag.text)h+=`<p><b>Bot says:</b> ${esc(ag.text)}</p>`;
+ if(d.length)h+=`<b>Director's doubts</b>`+d.map((x,i)=>{const key=r.id+'|'+i;return `<div class="dq">${i+1}. ${esc(x.q)}${x.a?`<div class="r"><span>↳ ${esc(x.a)}</span><span class="tag">${x.ai?(x.v?'Drafted by AI, vouched by '+esc(x.v):'Drafted by AI'):'Answered by '+esc(x.by)}</span>${x.ai&&!x.v?`<button class="btn grn" data-vouch="${esc(key)}">Vouch</button>`:''}</div>`:''}<div class="r"><input data-draft="${esc(key)}" value="${esc(S.draft[key]||'')}" placeholder="${x.a?'Change the answer':'Your answer'}"><button class="btn blu" data-answer="${esc(key)}">Send</button></div></div>`}).join('');
+ h+=`<div class="dq"><div class="r" style="margin-top:0"><input data-draft="${esc(r.id)}" value="${esc(S.draft[r.id]||'')}" placeholder="Doubt or note for the bot"><button class="btn" data-note-send="${esc(r.id)}">Send note</button></div></div>`;
+ return h+'</div></div>';
+}
+function lists(list,showBoard){
+ const q=S.q.trim().toLowerCase();
+ const f=list.filter(r=>!q||(r.id+' '+r.title+' '+(r.director_line||'')).toLowerCase().includes(q));
+ const sec=(t,a)=>`<b class="sec">${t} (${a.length})</b>${a.map(r=>lineRow(r,showBoard)).join('')||'<div class="note" style="margin-top:6px">Nothing here.</div>'}`;
+ const done=f.filter(isDone).sort((a,b)=>String(b.updated_at).localeCompare(String(a.updated_at)));
+ return sec('🟠 Needs your approval',f.filter(isOk).sort(byRank))+sec('▶️ Approved: start in this order',f.filter(isRun).sort(byRank))+
+  `<button class="btn sec" data-toggle="done">${S.open.done?'▾':'▸'} ✅ Done (${done.length})</button>${S.open.done?done.slice(0,20).map(r=>lineRow(r,showBoard)).join(''):''}`;
+}
+const status=()=>LOADMSG?`<div class="note" style="margin-top:12px">${LOADMSG}</div>`:'<div id="msg"></div>';
+
+function sumStrip(){const c=counts(ROWS);return `<div class="sum"><div><span>Boards active</span><b>${Object.keys(LIVE).length}</b></div><div><span>Boards to set up</span><b>${BOTS.length-Object.keys(LIVE).length}</b></div><div><span>Need your approval</span><b>${c.ok}</b></div><div><span>Waiting to start</span><b>${c.start}</b></div></div>`}
 function vArmy(){
  const words=S.q.toLowerCase().split(/\s+/).filter(Boolean);
  const hit=txt=>words.every(w=>txt.toLowerCase().includes(w));
- const list=visibleBots().filter(b=>!S.tag||b.tags.includes(S.tag)).filter(b=>hit(PEOPLE[b.owner].n+' '+b.role+' '+b.tags.join(' ')+' '+b.src+' '+b.desc+' '+(b.active||'')+' bot'));
+ const list=visibleBots().filter(b=>!S.tag||b.tags.includes(S.tag)).filter(b=>hit(PEOPLE[b.owner].n+' '+b.role+' '+b.tags.join(' ')+' '+b.src+' '+b.desc)).sort((a,b)=>(b.id in LIVE)-(a.id in LIVE));
  const showDir=isAdmin()&&!S.tag&&hit('director e-commerce ecommerce');
- return `<h2>The Army</h2><p class="sub">${isAdmin()?'All bots. Click a face for the profile.':'Your bot.'}</p>
+ return `<h2>The Army</h2><p class="sub">${isAdmin()?'All bots. Click a face for its list.':'Your bot.'}</p>
  ${isAdmin()?sumStrip():''}
  ${isAdmin()?`<div class="chips"><span class="note">Tags</span>${tagsAll().map(t=>`<button class="chip ${S.tag===t?'on':''}" data-tag="${t}">${t}</button>`).join('')}${S.tag?'<button class="chip" data-tag="">clear</button>':''}</div>`:''}
  <div class="grid">${showDir?directorCard():''}${list.map(botCard).join('')}</div>${!list.length&&!showDir?'<div class="empty" style="margin-top:14px">No bots match.</div>':''}`;
 }
-function trend(b){return b.tr<=0?`<span class="tr">▼ ${Math.abs(b.tr)}d faster</span>`:`<span class="tr" style="color:var(--red)">▲ ${b.tr}d slower</span>`}
 function botCard(b){
- const s=stats(b);
+ const live=b.id in LIVE,c=counts(of(b.id));
  return `<div class="card bot" data-bot="${b.id}" style="--bc:${b.c}">
-  <div class="head">${avatar(b,76)}<div class="who"><h3>${PEOPLE[b.owner].n}</h3><div class="rb">${b.role}</div><span class="live ${b.active?'':'idle'}"><i></i>${b.active?'Active now':'Idle'}</span></div><div class="rg">${ring(s.eff,74)}<small>EFFICIENCY</small></div></div>
+  <div class="head">${avatar(b,76)}<div class="who"><h3>${PEOPLE[b.owner].n}</h3><div class="rb">${b.role}</div><span class="live ${live?'':'idle'}"><i></i>${live?'Reports to Director':'Not set up'}</span></div></div>
   <div class="dsc">${b.desc}</div>
-  <div class="stats"><div><b>${s.given}</b><span>Given</span></div><div><b>${s.acc}</b><span>Accepted</span></div><div><b>${s.worked}</b><span>Done</span></div><div><b>${s.pending}</b><span>Pending</span></div></div>
-  <div class="avg">⏱ <span>Avg time to clear</span> <b>${b.avg}d</b>${trend(b)}</div>
-  <div class="tags">${b.tags.map(t=>`<span class="tag">${t}</span>`).join('')}${b.hub?'<span class="tag" style="color:var(--gold)">hub</span>':''}<span class="tag" style="margin-left:auto"><span class="dot" style="background:${NOTIF[b.id].on?'var(--grn)':'#888'}"></span> board ${NOTIF[b.id].on?'live':'test'}</span></div>
+  ${live?`<div class="stats"><div><b>${c.ok}</b><span>Approval</span></div><div><b>${c.start}</b><span>To start</span></div><div><b>${c.queued}</b><span>Queued</span></div><div><b>${c.done}</b><span>Done</span></div></div>`:''}
+  <div class="tags">${b.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
  </div>`;
 }
 function directorCard(){
+ const c=counts(ROWS);
  return `<div class="card bot dir" data-bot="director" style="--bc:#e8b341">
   <div class="head">${avatar(DIRB,76)}
   <div><h3>Director</h3><div class="role">E-commerce Director bot</div></div></div>
-  <div class="stats"><div><b>3</b><span>Priorities</span></div><div><b>${BOTS.length}</b><span>Bots</span></div><div><b>${TASKS.filter(t=>t.st==='new').length}</b><span>Open</span></div></div>
+  <div class="stats"><div><b>${c.ok}</b><span>Approval</span></div><div><b>${c.start}</b><span>To start</span></div><div><b>${c.queued}</b><span>Queued</span></div><div><b>${Object.keys(LIVE).length}</b><span>Boards</span></div></div>
   <div class="eff" style="margin-top:14px"><span>Sees every board, ranks what matters</span></div></div>`;
 }
 
 function vProfile(id){
  if(id==='director')return vDirector(true);
- const b=bot(id),s=stats(b),p=PEOPLE[b.owner];
- const logs=(LOG_TPL[b.id]||['Idle']).map((x,i)=>`<li><time>${['09:12','08:40','Yest 17:05','Yest 09:00','Sun 10:15'][i]||'Sat'}</time><span>${x}</span></li>`).join('');
- const my=TASKS.filter(t=>t.bot===b.id);
- const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],mx=Math.max(...b.lg,1),tot=b.lg.reduce((a,x)=>a+x,0);
+ const b=bot(id),p=PEOPLE[b.owner],live=id in LIVE,run=RUNS.find(x=>(LIVE[id]||[]).includes(x.bot));
  return `<button class="btn back" data-go="army">‹ Back</button>
- <div class="card" style="--bc:${b.c}"><div class="prof">${avatar(b,130)}
+ <div class="card" style="--bc:${b.c}"><div class="prof">${avatar(b,110)}
   <div><h2>${p.n}</h2><div class="rb big">${b.role}</div><div class="dsc2">${b.desc}</div><div class="role">Source: ${b.src}</div>
-   <div class="tags"><span class="live ${b.active?'':'idle'}"><i></i>${b.active?'Active now: '+b.active:'Idle'}</span></div>
-   <div class="acts" style="margin-top:12px"><label class="btn blu">📷 Upload face<input type="file" accept="image/*" data-face="${b.id}" hidden></label><button class="btn" data-copy="${b.id}">Copy face prompt</button>${FACE[b.id]?`<button class="btn" data-clearface="${b.id}">Use drawn face</button>`:''}</div></div>
-  <div class="ring">${ring(s.eff,128)}<small>EFFICIENCY</small></div></div>
-  <div class="brief"><div><b>${s.given}</b><span>Given</span></div><div><b>${s.acc}</b><span>Accepted (${s.accPct}%)</span></div><div><b>${s.worked}</b><span>Done</span></div><div><b>${s.pending}</b><span>Pending</span></div><div><b>${b.avg}d</b><span>Avg time to clear</span></div><div><b>${s.clr}</b><span>Clarity</span></div></div>
-  <div class="note" style="margin-top:10px">Efficiency = accepted + worked on + clear instructions. AI-completed tasks add points. Rejected and vague tasks reduce it.</div>
+   <div class="acts" style="margin-top:12px"><label class="btn blu">📷 Upload face<input type="file" accept="image/*" data-face="${b.id}" hidden></label><button class="btn" data-copy="${b.id}">Copy face prompt</button>${FACE[b.id]?`<button class="btn" data-clearface="${b.id}">Use drawn face</button>`:''}</div></div></div>
+  ${live?tiles(counts(of(id))):''}
+  ${run?`<div class="note" style="margin-top:10px">Last run ${esc(new Date(run.ran_at).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))}: ${esc(run.summary)}</div>`:''}
  </div>
- <div class="two" style="margin-top:16px">
-  <div class="col">
-   <div class="card" style="--bc:${b.c}"><b>Tasks completed, last 7 days</b>${spark(b.spark,b.c)}<div class="note">Mon → Sun</div></div>
-   <div class="card" style="--bc:${b.c}"><div style="display:flex;align-items:baseline;gap:10px"><b>Logins this week</b><span class="big" style="margin-left:auto">${tot}</span></div>
-    <div class="lg">${b.lg.map((v,i)=>`<div><i style="height:${Math.max(4,v/mx*52)}px"></i>${days[i]}</div>`).join('')}</div>
-    <div class="note" style="margin-top:10px">Last login: ${b.last} · ${p.n}</div>
-    <div class="note" style="color:var(--gold)">SAMPLE. Live source will be the dashboard sign-in log (Supabase Auth). Not connected yet.</div></div>
-   <div class="card"><b>Run timeline</b><ul class="log">${logs}</ul></div>
-  </div>
-  <div class="card"><b>Tasks (${my.length})</b><div style="margin-top:10px">${my.map(t=>taskCard(t,false)).join('')||'<div class="note">No tasks right now.</div>'}</div></div>
- </div>`;
+ <div class="card" style="margin-top:16px">${live?status()+lists(of(id),false):'<div class="empty">This board is not set up yet, so it sends nothing to the Director.</div>'}</div>`;
 }
 
-function taskCard(t,showBot=true){
- const b=bot(t.bot),done=t.st!=='new';
- const lbl={accepted:'Accepted',rejected:'Rejected',discuss:'To discuss',ai:'AI is doing it',done:'Done'}[t.st];
- return `<div class="task ${t.risk}" data-t="${t.id}">
-  <div class="tt">${showBot?`<span class="dot" style="background:${b.c}"></span><span class="note">${PEOPLE[b.owner].n} · ${b.role}</span>`:''}<span class="risk ${t.risk}">${t.risk} risk</span>${t.flow?'<span class="tag" style="color:var(--gold)">from Search Console</span>':''}${done?`<span class="st">${lbl}</span>`:''}</div>
-  <b>${idChip(t)}${t.t}</b>
-  <ol>${t.s.map(x=>`<li>${x}</li>`).join('')}</ol>
-  ${done?(t.st==='accepted'?`<div class="acts"><button class="btn grn" data-act="done" data-id="${t.id}">Mark done</button></div>`:t.st==='discuss'?`<div class="note">Topic: ${t.note||'(no note)'}</div>`:''):
-  `<div class="acts">
-   <button class="btn grn" data-act="accepted" data-id="${t.id}">Accept</button>
-   <button class="btn red" data-act="rejected" data-id="${t.id}">Reject</button>
-   <button class="btn blu" data-act="discuss" data-id="${t.id}">Discuss</button>
-   ${t.ai?`<label class="ai"><input type="checkbox" id="ai${t.id}"> I approve AI to complete this</label><button class="btn vio" data-act="ai" data-id="${t.id}">Let AI do it</button>`:''}
-  </div>`}
- </div>`;
-}
-
-function vInbox(){
- const qq=S.q.trim().toLowerCase();const tasks=visibleTasks().filter(t=>!qq||(t.code+' '+t.t+' '+bot(t.bot).role+' '+PEOPLE[bot(t.bot).owner].n).toLowerCase().includes(qq));
- const open=tasks.filter(t=>t.st==='new'),rest=tasks.filter(t=>t.st!=='new');
- let msg='';
- if(!isAdmin()){
-  const b=BOTS.find(b=>b.owner===S.who);
-  if(b&&!NOTIF[b.id].on)msg=`<div class="empty">Your board is not live yet.<br>Admin will switch it on after a session with you.</div>`;
- }
- return `<h2>${isAdmin()?'All tasks':'My tasks'}</h2><p class="sub">${isAdmin()?'Oversight view. Staff get only their own.':'Choose one action per task.'}</p>
- ${msg||`${open.map(t=>taskCard(t)).join('')||'<div class="empty">Nothing waiting.</div>'}
- ${rest.length?`<h2 style="margin-top:22px;font-size:17px">Handled</h2>${rest.map(t=>taskCard(t)).join('')}`:''}`}`;
-}
-
-function vDiscuss(){
- const list=visibleTasks().filter(t=>t.st==='discuss');
- return `<h2>Discuss list</h2><p class="sub">Topics staff want to talk about.</p>
- ${list.map(t=>{const b=bot(t.bot);return `<div class="card" style="margin-bottom:10px"><div class="tt" style="display:flex;gap:10px;align-items:center">${avatar(b,36)}<div><b>${idChip(t)}${t.t}</b><div class="note">${PEOPLE[b.owner].n} · ${b.role}</div></div></div>
- <div style="margin:10px 0"><input data-note="${t.id}" value="${t.note||''}" placeholder="What do you want to discuss?" style="width:100%;background:#0e0e11;border:1px solid var(--ln);border-radius:8px;color:#fff;padding:8px"></div>
- ${isAdmin()?`<div class="acts"><button class="btn blu" data-act="voice" data-id="${t.id}">🎙 Send voice note</button><button class="btn ${t.sched?'grn':''}" data-act="meet" data-id="${t.id}">${t.sched?'✓ Meeting planned':'Plan a meeting'}</button></div>`:`<div class="note">${t.sched?'Meeting planned':'Admin will reply by voice or meeting.'}</div>`}</div>`}).join('')||'<div class="empty">No topics yet.</div>'}`;
+function vDirector(inProfile){
+ const live=Object.keys(LIVE);
+ return `${inProfile?'<button class="btn back" data-go="army">‹ Back</button>':''}
+ <div class="card dir" style="border-color:var(--gold)"><div class="prof">${avatar(DIRB,96)}
+ <div><h2>Director</h2><div class="role">E-commerce Director · 50 years running big brands</div>
+ <div class="tags"><span class="tag">${live.length} boards active: ${live.map(k=>bot(k).role).join(', ')}</span><span class="tag">${BOTS.length-live.length} to set up</span><span class="tag">0 boards handled by a real person yet</span></div>
+ <div class="acts" style="margin-top:10px"><label class="btn blu">📷 Upload face<input type="file" accept="image/*" data-face="dir" hidden></label><button class="btn" data-copy="dir">Copy face prompt</button>${FACE.dir?`<button class="btn" data-clearface="dir">Use drawn face</button>`:''}</div></div></div>
+ ${tiles(counts(ROWS))}</div>
+ <div class="card" style="margin-top:16px">${status()}${lists(ROWS.filter(r=>boardOf(r)),true)}</div>`;
 }
 
 function vFlow(){
  const n=(id,m)=>{const b=bot(id);return `<div class="node">${avatar(b,48)}<div><b>${PEOPLE[b.owner].n}</b></div><div class="role">${b.role}</div><div class="m">${m}</div></div>`};
- return `<h2>Information flow</h2><p class="sub">Bots pass signals to each other. No extra board for Search Console: it feeds the others.</p>
- <div class="card"><b>Live example</b><div class="flow" style="margin-top:10px">
+ return `<h2>Information flow</h2><p class="sub">Example only. Bots pass signals to each other. No extra board for Search Console: it feeds the others.</p>
+ <div class="card"><b>Example</b><div class="flow" style="margin-top:10px">
   ${n('gsc','Query jumped to page 1')}<div class="arr">➜</div>${n('seo','Add copy to ranking page')}<div class="arr">➜</div>${n('gads','Bid on same query')}<div class="arr">➜</div><div class="node dir"><b>Director</b><div class="m">Ranks it #1 priority</div></div>
  </div></div>
  <div class="card" style="margin-top:14px"><b>Who feeds whom</b>
@@ -420,17 +390,6 @@ function vFlow(){
   <div class="step"><i>3</i><span>Stock and Restock → Google Ads (pause out-of-stock), Pricing</span></div>
   <div class="step"><i>4</i><span>Local and Reviews → Social, SEO</span></div>
   <div class="step"><i>5</i><span>All bots → Director</span></div></div>`;
-}
-
-function vDirector(inProfile){
- const top=TASKS.filter(t=>t.st==='new').sort((a,b)=>({high:0,med:1,low:2}[a.risk]-{high:0,med:1,low:2}[b.risk])||b.clr-a.clr);
- const pri=[top.find(t=>t.flow)||top[0],top.find(t=>t.bot==='gads'),top.find(t=>t.bot==='seo'&&t.risk==='high')].filter(Boolean);
- return `${inProfile?'<button class="btn back" data-go="army">‹ Back</button>':''}
- <div class="card dir" style="border-color:var(--gold)"><div class="prof">${avatar(DIRB,120)}
- <div><h2>Director</h2><div class="role">E-commerce Director · knows every board</div><div class="acts" style="margin-top:12px"><label class="btn blu">📷 Upload face<input type="file" accept="image/*" data-face="dir" hidden></label><button class="btn" data-copy="dir">Copy face prompt</button>${FACE.dir?`<button class="btn" data-clearface="dir">Use drawn face</button>`:''}</div></div></div>
- <b style="display:block;margin-top:16px">Today's 3 steps for you</b>
- ${pri.map((t,i)=>`<div class="step"><i>${i+1}</i><span>${idChip(t)}${t.t} <span class="note">(${bot(t.bot).role})</span></span></div>`).join('')}
- <div class="note" style="margin-top:12px">Ask the Director for details. Short by default.</div></div>`;
 }
 
 function vNotif(){
@@ -447,20 +406,72 @@ function vNotif(){
 
 function render(){
  const adm=isAdmin();
- const newCount=visibleTasks().filter(t=>t.st==='new').length;
- const dc=visibleTasks().filter(t=>t.st==='discuss').length;
- const tabs=adm?[['army','Army'],['inbox','Tasks',newCount],['discuss','Discuss',dc],['flow','Flow'],['director','Director'],['notif','Switches']]:[['inbox','My tasks',newCount],['discuss','Discuss'],['army','My bot']];
+ const n=counts(ROWS).ok;
+ const tabs=adm?[['director','Director',n],['army','Army'],['flow','Flow'],['notif','Switches']]:[['army','My bot']];
  if(!tabs.find(t=>t[0]===S.tab))S.tab=tabs[0][0];
  let v;
  if(S.bot)v=vProfile(S.bot);
- else v={army:vArmy,inbox:vInbox,discuss:vDiscuss,flow:vFlow,director:()=>vDirector(false),notif:vNotif}[S.tab]();
+ else v={army:vArmy,flow:vFlow,director:()=>vDirector(false),notif:vNotif}[S.tab]();
  $('#app').innerHTML=`<div class="tabs">${tabs.map(t=>`<button class="tab ${!S.bot&&S.tab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}${t[2]?`<b>${t[2]}</b>`:''}</button>`).join('')}</div>${v}`;
+}
+
+/* ---------- database ---------- */
+async function load(){
+ try{
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){LOADMSG='Sign in on the <a href="../">Reports hub</a> first, then open Bot Army.';return render()}
+  WHO=(session.user.email||'').split('@')[0];
+  const names=Object.values(LIVE).flat();
+  const [d,run]=await Promise.all([
+   sb.from('cc_decisions').select('id,bot,title,why,change_detail,risk,status,result_note,thread,awaiting,payload,updated_at,work_state,director_rank,director_line,director_doubts').in('bot',names).order('created_at',{ascending:false}).limit(300),
+   sb.from('cc_bot_runs').select('bot,ran_at,summary').in('bot',names).order('ran_at',{ascending:false}).limit(20)]);
+  if(d.error)throw d.error;
+  ROWS=d.data||[];RUNS=run.data||[];
+  LOADMSG=ROWS.length?'':'No tasks visible for this sign-in. Only admins see the lists.';
+ }catch(e){LOADMSG='Could not load: '+esc(e.message)}
+ render();
+}
+async function change(id,kind,text,i){
+ const cur=await sb.from('cc_decisions').select('bot,status,work_state,thread,director_doubts').eq('id',id).maybeSingle();
+ if(cur.error||!cur.data)throw new Error('Task not found. Reload the page.');
+ const c=cur.data,now=new Date().toISOString(),ok=['pending','acknowledged'];
+ const th=Array.isArray(c.thread)?c.thread.slice(-60):[];
+ const d=Array.isArray(c.director_doubts)?c.director_doubts:[];
+ const u={updated_at:now};let from,label;
+ if(kind==='approve'){from=ok;label='Approved';Object.assign(u,{status:'approved',decided_at:now,awaiting:text?'agent':null,work_state:boardOf(c)==='seo'?'start':null})}
+ else if(kind==='reject'){from=ok;label='Rejected';Object.assign(u,{status:'rejected',decided_at:now,awaiting:text?'agent':null})}
+ else if(kind==='seen'){from=['pending'];label='Seen';Object.assign(u,{status:'seen',decided_at:now,awaiting:null})}
+ else if(kind==='start'){from=['approved'];label='Start at 12 am';Object.assign(u,{work_state:'start',awaiting:null})}
+ else if(kind==='stop'){from=['approved'];label='Stop';u.work_state=null;if(c.work_state!=='start')throw new Error('Already picked up. Reload the page.')}
+ else if(kind==='help'){from=['approved'];label='Needs help';Object.assign(u,{work_state:'help',awaiting:'agent'})}
+ else if(kind==='cancel'){from=['approved'];label='Cancelled';Object.assign(u,{status:'cancelled',work_state:null})}
+ else if(kind==='done'){from=['approved'];label='Completed';Object.assign(u,{status:'applied',work_state:null,applied_at:now,awaiting:null,result_note:'Marked completed by '+WHO})}
+ else if(kind==='incomplete'){from=['applied','failed'];label='Incomplete';Object.assign(u,{status:'approved',work_state:null,applied_at:null,awaiting:'agent'})}
+ else if(kind==='note'){label='Note';u.awaiting='agent'}
+ else if(kind==='answer'){if(!d[i])throw new Error('Doubt not found.');d[i]={q:d[i].q,a:text,by:WHO,ai:false};label='Answered doubt '+(i+1);u.director_doubts=d;u.awaiting='agent'}
+ else if(kind==='vouch'){if(!d[i])throw new Error('Doubt not found.');d[i].v=WHO;label='Vouched doubt '+(i+1);u.director_doubts=d}
+ th.push({at:now,by:'owner',who:WHO,action:label,text:text||''});u.thread=th;
+ let q=sb.from('cc_decisions').update(u).eq('id',id);
+ if(from)q=q.in('status',from);
+ const r=await q.select('id');
+ if(r.error)throw r.error;
+ if(!r.data.length)throw new Error('This task already changed. Reload the page.');
+}
+async function run(el,id,kind,text,i,key){
+ el.disabled=true;
+ try{await change(id,kind,text,i);if(key)delete S.draft[key];await load()}
+ catch(e){el.disabled=false;alert(e.message)}
 }
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
  const q=s=>e.target.closest(s);let el;
- if(el=q('[data-copyid]')){const c=el.dataset.copyid;try{navigator.clipboard.writeText('Work on task '+c)}catch(x){}el.textContent='✓ copied';el.classList.add('ok');setTimeout(()=>{el.textContent=c;el.classList.remove('ok')},1400);return}
+ if(el=q('[data-do]')){const id=el.dataset.id;run(el,id,el.dataset.do,(S.draft[id]||'').trim(),null,id);return}
+ if(el=q('[data-answer]')){const k=el.dataset.answer,[id,i]=k.split('|'),t=(S.draft[k]||'').trim();if(t)run(el,id,'answer',t,+i,k);return}
+ if(el=q('[data-vouch]')){const [id,i]=el.dataset.vouch.split('|');run(el,id,'vouch','',+i);return}
+ if(el=q('[data-note-send]')){const id=el.dataset.noteSend,t=(S.draft[id]||'').trim();if(t)run(el,id,'note',t,null,id);return}
+ if(el=q('[data-open]')){const k='t'+el.dataset.open;S.open[k]=!S.open[k]}
+ else if(el=q('[data-toggle]')){S.open[el.dataset.toggle]=!S.open[el.dataset.toggle]}
  else if(el=q('[data-copy]')){const b=bot(el.dataset.copy)||DIRB;try{navigator.clipboard.writeText(prompt(b));el.textContent='✓ Copied'}catch(x){el.textContent='Copy blocked'}return}
  else if(el=q('[data-clearface]')){delete FACE[el.dataset.clearface];try{localStorage.setItem('faces',JSON.stringify(FACE))}catch(x){}}
  else if(q('label.btn')){return}
@@ -468,13 +479,6 @@ document.addEventListener('click',e=>{
  else if(el=q('[data-go]')){S.bot=null}
  else if(el=q('[data-tag]')){S.tag=el.dataset.tag||null}
  else if(el=q('[data-sw]')){const n=NOTIF[el.dataset.sw];n.on=!n.on;S.open[el.dataset.sw]=true}
- else if(el=q('[data-act]')){
-  const t=TASKS.find(x=>x.id==el.dataset.id),a=el.dataset.act;
-  if(a==='ai'){const cb=$('#ai'+t.id);if(!cb.checked){cb.parentElement.style.outline='1px solid var(--red)';return}t.st='ai'}
-  else if(a==='voice'){el.textContent='✓ Voice note sent';return}
-  else if(a==='meet'){t.sched=!t.sched}
-  else t.st=a;
- }
  else if(el=q('[data-row]')){if(!q('.body')){S.open[el.dataset.row]=!S.open[el.dataset.row]}else return}
  else if(el=q('[data-bot]')){S.bot=el.dataset.bot}
  else return;
@@ -484,11 +488,12 @@ document.addEventListener('change',e=>{
  if(e.target.dataset.face){const f=e.target.files[0],id=e.target.dataset.face;if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=320;const m=Math.min(im.width,im.height),x=c.getContext('2d');x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,320,320);FACE[id]=c.toDataURL('image/jpeg',.88);try{localStorage.setItem('faces',JSON.stringify(FACE))}catch(x){}render()};im.src=URL.createObjectURL(f);return}
  const d=e.target.dataset;if(d.ch){NOTIF[d.id][d.ch]=e.target.checked}
 });
-document.addEventListener('input',e=>{const d=e.target.dataset;if(d.note){TASKS.find(x=>x.id==d.note).note=e.target.value}});
+document.addEventListener('input',e=>{const k=e.target.dataset.draft;if(k)S.draft[k]=e.target.value});
 $('#who').innerHTML=Object.entries(PEOPLE).map(([k,p])=>`<option value="${k}">${p.n}${p.admin?' (admin)':''}</option>`).join('');
-$('#q').addEventListener('input',e=>{S.q=e.target.value;S.bot=null;S.tab=/\d/.test(S.q)?'inbox':'army';render()});
-$('#who').onchange=e=>{S.who=e.target.value;S.bot=null;S.tab='army';render()};
+$('#q').addEventListener('input',e=>{S.q=e.target.value;if(S.tab!=='army'&&S.tab!=='director')S.tab='director';S.bot=null;render()});
+$('#who').onchange=e=>{S.who=e.target.value;S.bot=null;S.tab='director';render()};
 render();
+load();
 </script>
 </body>
 </html>

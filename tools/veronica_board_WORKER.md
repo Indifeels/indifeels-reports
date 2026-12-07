@@ -1,6 +1,6 @@
 # Veronica board worker
 
-Board: `semrush-board/` (hub tile `semrush-board`, admin-only). Data: Supabase `cc_decisions`, `cc_bot_runs`, `seo_agent_state`.
+Lists: `bot-army/` (Director tab and the SEO board; admins only). Data: Supabase `cc_decisions`, `cc_bot_runs`, `seo_agent_state`.
 Skills: `veronica-seo-agent`, `veronica-semrush`. Never the Semrush API or connector.
 
 ## Each run, in order
