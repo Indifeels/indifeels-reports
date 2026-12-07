@@ -607,6 +607,58 @@
    "code": "m540",
    "name": "Indian Community in Australia",
    "result": "Not joined yet (join limit today), join next run"
+  },
+  {
+   "code": "m545",
+   "name": "Indians in Craigieburn, Thomastown, Epping, St Albans",
+   "result": "Y",
+   "note": "posted 7 Dec",
+   "live": "2026-12-07"
+  },
+  {
+   "code": "m552",
+   "name": "Clyde North Indians Victoria",
+   "result": "Pending admin approval",
+   "note": "posted 7 Dec (a pending post may also exist from earlier)"
+  },
+  {
+   "code": "m542",
+   "name": "Indian Community Of Australia",
+   "result": "Y",
+   "note": "earlier post exists, not re-posted"
+  },
+  {
+   "code": "m543",
+   "name": "Indians in Melbourne IIM",
+   "result": "Skipped: Marketplace restriction"
+  },
+  {
+   "code": "m544",
+   "name": "Indians in Melbourne - Official",
+   "result": "Skipped: group paused"
+  },
+  {
+   "code": "m546",
+   "name": "Indian Community in Warrnambool",
+   "result": "Y",
+   "note": "earlier post exists, not re-posted"
+  },
+  {
+   "code": "m550",
+   "name": "Indian women in Australia",
+   "result": "Y",
+   "note": "earlier post exists, not re-posted"
+  },
+  {
+   "code": "m553",
+   "name": "Melton Indians Club",
+   "result": "Y",
+   "note": "earlier post exists, not re-posted"
+  },
+  {
+   "code": "m547",
+   "name": "Indians In Adelaide (IIAG)",
+   "result": "Not joined yet (join limit today), join next run"
   }
  ],
  "deferred": [
@@ -616,7 +668,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m542",
+ "next_group": "m548",
  "history": [
   {
    "date": "2026-12-04",
@@ -641,8 +693,8 @@
   },
   {
    "date": "2026-12-07",
-   "posts": 13,
-   "groups": 13,
+   "posts": 15,
+   "groups": 15,
    "sessions": 34,
    "orders": 0
   }
