@@ -428,7 +428,7 @@ function vDirector(inProfile){
  const pri=[top.find(t=>t.flow)||top[0],top.find(t=>t.bot==='gads'),top.find(t=>t.bot==='seo'&&t.risk==='high')].filter(Boolean);
  return `${inProfile?'<button class="btn back" data-go="army">‹ Back</button>':''}
  <div class="card dir" style="border-color:var(--gold)"><div class="prof">${avatar(DIRB,120)}
- <div><h2>Director</h2><div class="role">E-commerce Director · knows every board</div></div></div>
+ <div><h2>Director</h2><div class="role">E-commerce Director · knows every board</div><div class="acts" style="margin-top:12px"><label class="btn blu">📷 Upload face<input type="file" accept="image/*" data-face="dir" hidden></label><button class="btn" data-copy="dir">Copy face prompt</button>${FACE.dir?`<button class="btn" data-clearface="dir">Use drawn face</button>`:''}</div></div></div>
  <b style="display:block;margin-top:16px">Today's 3 steps for you</b>
  ${pri.map((t,i)=>`<div class="step"><i>${i+1}</i><span>${idChip(t)}${t.t} <span class="note">(${bot(t.bot).role})</span></span></div>`).join('')}
  <div class="note" style="margin-top:12px">Ask the Director for details. Short by default.</div></div>`;
@@ -462,7 +462,7 @@ function render(){
 document.addEventListener('click',e=>{
  const q=s=>e.target.closest(s);let el;
  if(el=q('[data-copyid]')){const c=el.dataset.copyid;try{navigator.clipboard.writeText('Work on task '+c)}catch(x){}el.textContent='✓ copied';el.classList.add('ok');setTimeout(()=>{el.textContent=c;el.classList.remove('ok')},1400);return}
- else if(el=q('[data-copy]')){const b=bot(el.dataset.copy);try{navigator.clipboard.writeText(prompt(b));el.textContent='✓ Copied'}catch(x){el.textContent='Copy blocked'}return}
+ else if(el=q('[data-copy]')){const b=bot(el.dataset.copy)||DIRB;try{navigator.clipboard.writeText(prompt(b));el.textContent='✓ Copied'}catch(x){el.textContent='Copy blocked'}return}
  else if(el=q('[data-clearface]')){delete FACE[el.dataset.clearface];try{localStorage.setItem('faces',JSON.stringify(FACE))}catch(x){}}
  else if(q('label.btn')){return}
  else if(el=q('[data-tab]')){S.tab=el.dataset.tab;S.bot=null}
