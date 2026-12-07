@@ -48,6 +48,8 @@ h2{font-size:24px;margin:4px 0 4px;font-weight:800}
 .rb{display:block;margin-top:2px;font-size:15px;font-weight:700;letter-spacing:.01em;color:color-mix(in srgb,var(--bc) 55%,#fff)}
 .rb.big{font-size:19px;margin:4px 0 2px}
 .who{flex:1;min-width:0}
+.idchip{font:600 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#111;background:var(--gold);border:0;border-radius:7px;padding:2px 8px;margin-right:6px;cursor:copy;vertical-align:1px}
+.idchip.ok{background:var(--grn)}
 .dsc{font-size:12.5px;color:#cfcfda;margin-top:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
 .dsc2{font-size:14px;color:#d8d8e2;margin:6px 0 4px;max-width:520px}
 .live{font-size:11px;display:inline-flex;align-items:center;gap:5px;color:var(--grn);margin-top:4px}
@@ -131,7 +133,7 @@ h2{font-size:24px;margin:4px 0 4px;font-weight:800}
   <a href="../" class="pill" style="text-decoration:none;color:#fff;border-color:#ffffff33;background:#ffffff14">‹ Reports hub</a>
   <h1>Master Dashboard · Bot Army</h1>
   <span class="pill">DRAFT · SAMPLE DATA</span>
-  <input id="q" type="search" placeholder="Search bots, roles, tags…" autocomplete="off">
+  <input id="q" type="search" placeholder="Search bots, roles, tags or task ID (SEO-02)…" autocomplete="off">
   <span class="sp"></span>
   <div class="viewas">View as
     <select id="who"></select>
@@ -144,7 +146,7 @@ h2{font-size:24px;margin:4px 0 4px;font-weight:800}
 const PEOPLE={
  simar:{n:'Simar',admin:true},jess:{n:'Jess',admin:true},
  stvinder:{n:'Stvinder'},veronica:{n:'Veronica'},
- arjun:{n:'Arjun'},priya:{n:'Priya'},rohan:{n:'Rohan'},neha:{n:'Neha'},karan:{n:'Karan'},mia:{n:'Mia'},sam:{n:'Sam'},riya:{n:'Riya'},laila:{n:'Laila'},aisha:{n:'AIsha'},fiza:{n:'Fiza'},ira:{n:'Ira'}
+ arjun:{n:'Marco'},priya:{n:'Priya'},rohan:{n:'Daniel'},neha:{n:'Chloe'},karan:{n:'Kai'},mia:{n:'Mia'},sam:{n:'Sam'},riya:{n:'Nina'},laila:{n:'Zara'},aisha:{n:'AIsha'},fiza:{n:'Fiona'},ira:{n:'Isla'}
 };
 const BOTS=[
  {id:'gads',owner:'stvinder',role:'Google Ads',c:'#4da3ff',tags:['Ads','Paid'],live:false,active:'Checking search terms',base:[10,8,6,82],spark:[3,5,4,6,5,8,7],src:'Pulls Google Ads data'},
@@ -182,6 +184,9 @@ let TASKS=[
  {id:16,bot:'fbpost',t:'Approve today\'s 25-group post: photos and caption',s:['Check 5 photos','Check caption','Approve to publish'],risk:'med',ai:false,clr:92},
  {id:17,bot:'igtips',t:'Rate 12 SEO tips from the Instagram scan',s:['Review easy + high impact','Approve the ones to implement'],risk:'low',ai:true,clr:68}
 ].map(x=>({...x,st:'new',note:'',sched:false}));
+const PFX={gads:'ADS',seo:'SEO',meta:'MET',stock:'STK',price:'PRC',local:'LOC',track:'TRK',social:'SOC',gsc:'GSC',semrush:'SMR',leads:'LDR',aisha:'AIS',fbpost:'FBP',igtips:'IGT'};
+{const n={};TASKS.forEach(t=>{n[t.bot]=(n[t.bot]||0)+1;t.code=PFX[t.bot]+'-'+String(n[t.bot]).padStart(2,'0')})}
+const idChip=t=>`<button class="idchip" data-copyid="${t.code}" title="Click to copy: Work on task ${t.code}">${t.code}</button>`;
 const LOG_TPL={
  gads:['Scanned 14 campaigns','Found 4 wasteful search terms','Wrote task: pause terms','Checked conversion tracking'],
  seo:['Read Semrush export','Found 12 broken backlinks','Queued 9 meta title fixes','Scored weekly report'],
@@ -371,7 +376,7 @@ function taskCard(t,showBot=true){
  const lbl={accepted:'Accepted',rejected:'Rejected',discuss:'To discuss',ai:'AI is doing it',done:'Done'}[t.st];
  return `<div class="task ${t.risk}" data-t="${t.id}">
   <div class="tt">${showBot?`<span class="dot" style="background:${b.c}"></span><span class="note">${PEOPLE[b.owner].n} · ${b.role}</span>`:''}<span class="risk ${t.risk}">${t.risk} risk</span>${t.flow?'<span class="tag" style="color:var(--gold)">from Search Console</span>':''}${done?`<span class="st">${lbl}</span>`:''}</div>
-  <b>${t.t}</b>
+  <b>${idChip(t)}${t.t}</b>
   <ol>${t.s.map(x=>`<li>${x}</li>`).join('')}</ol>
   ${done?(t.st==='accepted'?`<div class="acts"><button class="btn grn" data-act="done" data-id="${t.id}">Mark done</button></div>`:t.st==='discuss'?`<div class="note">Topic: ${t.note||'(no note)'}</div>`:''):
   `<div class="acts">
@@ -384,7 +389,7 @@ function taskCard(t,showBot=true){
 }
 
 function vInbox(){
- const tasks=visibleTasks();
+ const qq=S.q.trim().toLowerCase();const tasks=visibleTasks().filter(t=>!qq||(t.code+' '+t.t+' '+bot(t.bot).role+' '+PEOPLE[bot(t.bot).owner].n).toLowerCase().includes(qq));
  const open=tasks.filter(t=>t.st==='new'),rest=tasks.filter(t=>t.st!=='new');
  let msg='';
  if(!isAdmin()){
@@ -399,7 +404,7 @@ function vInbox(){
 function vDiscuss(){
  const list=visibleTasks().filter(t=>t.st==='discuss');
  return `<h2>Discuss list</h2><p class="sub">Topics staff want to talk about.</p>
- ${list.map(t=>{const b=bot(t.bot);return `<div class="card" style="margin-bottom:10px"><div class="tt" style="display:flex;gap:10px;align-items:center">${avatar(b,36)}<div><b>${t.t}</b><div class="note">${PEOPLE[b.owner].n} · ${b.role}</div></div></div>
+ ${list.map(t=>{const b=bot(t.bot);return `<div class="card" style="margin-bottom:10px"><div class="tt" style="display:flex;gap:10px;align-items:center">${avatar(b,36)}<div><b>${idChip(t)}${t.t}</b><div class="note">${PEOPLE[b.owner].n} · ${b.role}</div></div></div>
  <div style="margin:10px 0"><input data-note="${t.id}" value="${t.note||''}" placeholder="What do you want to discuss?" style="width:100%;background:#0e0e11;border:1px solid var(--ln);border-radius:8px;color:#fff;padding:8px"></div>
  ${isAdmin()?`<div class="acts"><button class="btn blu" data-act="voice" data-id="${t.id}">🎙 Send voice note</button><button class="btn ${t.sched?'grn':''}" data-act="meet" data-id="${t.id}">${t.sched?'✓ Meeting planned':'Plan a meeting'}</button></div>`:`<div class="note">${t.sched?'Meeting planned':'Admin will reply by voice or meeting.'}</div>`}</div>`}).join('')||'<div class="empty">No topics yet.</div>'}`;
 }
@@ -425,7 +430,7 @@ function vDirector(inProfile){
  <div class="card dir" style="border-color:var(--gold)"><div class="prof">${avatar(DIRB,120)}
  <div><h2>Director</h2><div class="role">E-commerce Director · knows every board</div></div></div>
  <b style="display:block;margin-top:16px">Today's 3 steps for you</b>
- ${pri.map((t,i)=>`<div class="step"><i>${i+1}</i><span>${t.t} <span class="note">(${bot(t.bot).role})</span></span></div>`).join('')}
+ ${pri.map((t,i)=>`<div class="step"><i>${i+1}</i><span>${idChip(t)}${t.t} <span class="note">(${bot(t.bot).role})</span></span></div>`).join('')}
  <div class="note" style="margin-top:12px">Ask the Director for details. Short by default.</div></div>`;
 }
 
@@ -456,7 +461,8 @@ function render(){
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
  const q=s=>e.target.closest(s);let el;
- if(el=q('[data-copy]')){const b=bot(el.dataset.copy);try{navigator.clipboard.writeText(prompt(b));el.textContent='✓ Copied'}catch(x){el.textContent='Copy blocked'}return}
+ if(el=q('[data-copyid]')){const c=el.dataset.copyid;try{navigator.clipboard.writeText('Work on task '+c)}catch(x){}el.textContent='✓ copied';el.classList.add('ok');setTimeout(()=>{el.textContent=c;el.classList.remove('ok')},1400);return}
+ else if(el=q('[data-copy]')){const b=bot(el.dataset.copy);try{navigator.clipboard.writeText(prompt(b));el.textContent='✓ Copied'}catch(x){el.textContent='Copy blocked'}return}
  else if(el=q('[data-clearface]')){delete FACE[el.dataset.clearface];try{localStorage.setItem('faces',JSON.stringify(FACE))}catch(x){}}
  else if(q('label.btn')){return}
  else if(el=q('[data-tab]')){S.tab=el.dataset.tab;S.bot=null}
@@ -481,7 +487,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('input',e=>{const d=e.target.dataset;if(d.note){TASKS.find(x=>x.id==d.note).note=e.target.value}});
 $('#who').innerHTML=Object.entries(PEOPLE).map(([k,p])=>`<option value="${k}">${p.n}${p.admin?' (admin)':''}</option>`).join('');
-$('#q').addEventListener('input',e=>{S.q=e.target.value;S.bot=null;S.tab='army';render()});
+$('#q').addEventListener('input',e=>{S.q=e.target.value;S.bot=null;S.tab=/\d/.test(S.q)?'inbox':'army';render()});
 $('#who').onchange=e=>{S.who=e.target.value;S.bot=null;S.tab='army';render()};
 render();
 </script>
