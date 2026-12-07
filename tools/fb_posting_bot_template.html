@@ -28,7 +28,7 @@ a{color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .chip{--c:var(--accent);border:0;border-radius:12px;padding:8px 14px;font:600 13px Inter,system-ui,sans-serif;color:var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 24%,var(--panel)),color-mix(in srgb,var(--c) 10%,var(--panel)));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 0 rgba(0,0,0,.45),0 8px 14px rgba(0,0,0,.3);cursor:pointer}
 .chip[aria-pressed="true"]{transform:translateY(3px);box-shadow:inset 0 2px 6px rgba(0,0,0,.5),0 1px 0 rgba(0,0,0,.45);outline:2px solid var(--c)}
-.gr{display:grid;grid-template-columns:minmax(0,2.2fr) 52px minmax(0,1.3fr) 52px 68px 56px minmax(0,2fr);gap:10px;align-items:center}
+.gr{display:grid;grid-template-columns:minmax(0,2.2fr) 46px minmax(0,1.2fr) 64px 44px 66px 52px minmax(0,1.9fr);gap:10px;align-items:center}
 .gh{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.07em;padding:0 14px 6px}
 .row{--c:var(--mute);padding:10px 14px;margin-bottom:9px;border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 17%,var(--panel)) 0%,var(--panel) 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -3px 0 rgba(0,0,0,.35),0 6px 12px rgba(0,0,0,.35);border-left:5px solid var(--c)}
 .nm{font-weight:600;overflow-wrap:anywhere}
@@ -39,11 +39,12 @@ a{color:var(--accent)}
 .row .pill,.act .tag{margin:0;font-weight:600}
 .tag{display:inline-block;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.06em;padding:4px 10px;border-radius:8px;color:var(--c);background:color-mix(in srgb,var(--c) 20%,transparent);box-shadow:0 3px 0 rgba(0,0,0,.35);margin-right:8px}
 .why{color:var(--mute);font-size:12px}
+.n.mem{color:#b18cff;font-size:14px}label.chip{display:inline-flex;gap:7px;align-items:center}label.chip input{accent-color:var(--c);width:15px;height:15px;margin:0}
 .qa{padding:10px 0;border-bottom:1px solid var(--line)}.qq{font-weight:600;margin-bottom:6px}.qq small{display:block;color:var(--mute);font-weight:500}
 .qa textarea{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:16px/1.4 Inter,system-ui,sans-serif;resize:vertical;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
 details summary{cursor:pointer;padding-top:10px}
 @media(max-width:760px){.gh{display:none}.gr{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.row .rkw{grid-column:1;grid-row:1}.row .nm{grid-column:2/-1;grid-row:1;padding-left:4px}.row .stw{grid-column:1/-1}.row .n{grid-column:span 2}.row .n small{display:block;color:var(--mute);font:500 10px Inter,system-ui,sans-serif;text-transform:uppercase}.row .act{grid-column:1/-1}}
+.row .rkw{grid-column:1;grid-row:1}.row .nm{grid-column:2/-1;grid-row:1;padding-left:4px}.row .stw{grid-column:1/-1}.row .n{grid-column:span 2}.row .n.mem{grid-column:span 6;text-align:left}.row .n.mem small{display:inline;margin-right:6px}.row .n small{display:block;color:var(--mute);font:500 10px Inter,system-ui,sans-serif;text-transform:uppercase}.row .act{grid-column:1/-1}}
 </style>
 <div class="wrap">
 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px"><h1>Indifeels Facebook Posting Bot</h1><button id="rf" type="button" style="margin-top:22px;white-space:nowrap">↻ Refresh</button></div>
@@ -55,7 +56,7 @@ details summary{cursor:pointer;padding-top:10px}
 <div class="card"><h2>Photos in posting order</h2><div class="ph" id="ph"></div></div>
 <div class="card"><h2>Caption template</h2><div class="cap" id="cap"></div><p class="sub" style="margin:8px 0 0">Each group swaps its own code into the link. Example: <span class="mono" id="ex"></span></p></div>
 <div class="card"><h2>Tracking</h2><table id="trk"></table></div>
-<div class="card"><h2>Totals by day and month</h2><div class="sum" id="tot"></div><canvas id="ch" style="width:100%;height:260px"></canvas><table id="hist" style="margin-top:10px"></table></div>
+<div class="card"><h2>Trend</h2><div class="chips" id="rng"></div><div class="chips" id="grain"></div><div class="chips" id="ser"></div><div class="sum" id="tot"></div><canvas id="ch" style="width:100%;height:280px;display:block"></canvas><p class="why" id="chn"></p><table id="hist" style="margin-top:10px"></table></div>
 <div class="card"><h2 id="bh"></h2><p class="sub" id="rule" style="margin:0 0 12px"></p><div class="chips" id="chips"></div><div id="grp"></div></div>
 </div>
 <script id="data" type="application/json">__DATA__</script>
@@ -92,6 +93,8 @@ $("prof").innerHTML='<a href="'+esc(D.profile.url)+'" target="_blank" rel="noope
 $("ph").innerHTML=D.photos.map(function(p,i){return'<div><img src="'+esc(p.i)+'?width=240" alt="" loading="lazy"><a href="'+esc(p.u)+'" target="_blank" rel="noopener">'+(i+1)+'. '+esc(p.t)+'</a><div class="m">$'+p.p+' · '+esc(p.role)+'</div></div>'}).join("");
 $("cap").textContent=D.caption;$("ex").textContent=D.link_example;
 $("trk").innerHTML=D.tracking.map(function(t){var c=/Working/.test(t[1])?"ok":/Unavailable/.test(t[1])?"bad":"wait";return'<tr><td>'+esc(t[0])+'</td><td><span class="pill '+c+'">'+esc(t[1])+'</span></td></tr>'}).join("");
+var MB=D.members||{};
+function kfmt(n){return n>=1e6?+(n/1e6).toFixed(1)+"M":n>=1000?+(n/1000).toFixed(1)+"k":String(n)}
 function days(d){return d?Math.max(0,Math.floor((Date.now()-new Date(d+"T00:00:00+11:00"))/864e5)):0}
 var all=D.groups.concat(D.more||[]),seen={};all.forEach(function(g){seen[g.code]=1});
 all=all.concat((D.deferred||[]).filter(function(g){return!seen[g.code]}).map(function(g){return{code:g.code,name:g.name,result:"Deferred",day:g.day}}));
@@ -123,24 +126,50 @@ $("rule").textContent="Ranked by orders, then website visits. Posts = times post
 function status(g){var r=g.result;if(!r)return'<span class="why">Not posted</span>';if(r==="Y")return'<span class="pill ok">Live</span>';return'<span class="pill '+(/Pending|Join|Deferred|Not joined/.test(r)?"wait":"bad")+'">'+esc(r)+'</span>'}
 var medal=["#f5c542","#cfd8e3","#e09a62"];
 function num(v,cls,label){return'<div class="n '+(v?cls:"z")+'"><small>'+label+'</small>'+v+'</div>'}
-function draw(f){$("grp").innerHTML='<div class="gr gh"><div>Group</div><div>Rank</div><div>Status</div><div>Posts</div><div>Sessions</div><div>Orders</div><div>Action</div></div>'+rows.filter(function(x){return!f||x.a[0]===f}).map(function(x){var m=medal[x.rank-1];return'<div class="gr row" style="--c:'+COL[x.a[0]]+'"><div class="nm">'+esc(x.g.name)+'</div><div class="rkw"><div class="rk'+(m?" top":"")+'"'+(m?' style="--rc:'+m+'"':"")+'>'+(x.rank||"–")+'</div></div><div class="stw">'+status(x.g)+'</div>'+num(x.p,"p","Posts").replace('class="n ','class="n ')+num(x.s,"s","Sessions")+num(x.o,"o","Orders")+'<div class="act"><span class="tag">'+x.a[0]+'</span><span class="why">'+esc(x.a[1])+'</span></div></div>'}).join("")}
+function draw(f){$("grp").innerHTML='<div class="gr gh"><div>Group</div><div>Rank</div><div>Status</div><div>Members</div><div>Posts</div><div>Sessions</div><div>Orders</div><div>Action</div></div>'+rows.filter(function(x){return!f||x.a[0]===f}).map(function(x){var m=medal[x.rank-1];return'<div class="gr row" style="--c:'+COL[x.a[0]]+'"><div class="nm">'+esc(x.g.name)+'</div><div class="rkw"><div class="rk'+(m?" top":"")+'"'+(m?' style="--rc:'+m+'"':"")+'>'+(x.rank||"–")+'</div></div><div class="stw">'+status(x.g)+'</div>'+num(MB[x.g.code]?kfmt(MB[x.g.code]):"–","mem","Members")+num(x.p,"p","Posts")+num(x.s,"s","Sessions")+num(x.o,"o","Orders")+'<div class="act"><span class="tag">'+x.a[0]+'</span><span class="why">'+esc(x.a[1])+'</span></div></div>'}).join("")}
 var cur="";
 $("chips").innerHTML=[["","All",rows.length,"var(--accent)"]].concat(Object.keys(COL).filter(function(k){return cnt[k]}).map(function(k){return[k,k.charAt(0)+k.slice(1).toLowerCase(),cnt[k],COL[k]]})).map(function(c){return'<button type="button" class="chip" style="--c:'+c[3]+'" data-f="'+c[0]+'" aria-pressed="'+(c[0]===cur)+'">'+c[1]+' · '+c[2]+'</button>'}).join("");
 $("chips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cur=b.getAttribute("data-f");[].forEach.call(this.children,function(c){c.setAttribute("aria-pressed",c===b)});draw(cur)});
 draw(cur);
 $("sum").innerHTML+=[["Keep",cnt.KEEP||0],["Remove",cnt.REMOVE||0]].map(function(k){return'<div class="k"><small>'+k[0]+'</small><b>'+k[1]+'</b></div>'}).join("");
 
-var H=(D.history||[]).slice().sort(function(a,b){return a.date<b.date?-1:1}),M={};
-H.forEach(function(h){var m=h.date.slice(0,7);M[m]=M[m]||{posts:0,sessions:0,orders:0,groups:0,days:0};M[m].posts+=h.posts;M[m].sessions+=h.sessions;M[m].orders+=h.orders;M[m].groups+=h.groups;M[m].days++});
-function sm(k){return H.reduce(function(a,h){return a+(h[k]||0)},0)}
-$("tot").innerHTML=[["Total sessions",sm("sessions")],["Total orders",sm("orders")],["Total posts",sm("posts")],["Groups posted (sum of days)",sm("groups")]].map(function(k){return'<div class="k"><small>'+k[0]+'</small><b>'+k[1]+'</b></div>'}).join("");
-$("hist").innerHTML='<tr><th>Date / month</th><th>Posts</th><th>Groups</th><th>Sessions</th><th>Orders</th></tr>'+H.slice().reverse().map(function(h){return'<tr><td>'+h.date+'</td><td>'+h.posts+'</td><td>'+h.groups+'</td><td>'+h.sessions+'</td><td>'+h.orders+'</td></tr>'}).join("")+Object.keys(M).sort().map(function(m){var x=M[m];return'<tr style="font-weight:600"><td>'+m+' (month)</td><td>'+x.posts+'</td><td>'+x.groups+'</td><td>'+x.sessions+'</td><td>'+x.orders+'</td></tr>'}).join("");
-(function(){var c=$("ch"),w=c.clientWidth||800,h=260,r=window.devicePixelRatio||1;c.width=w*r;c.height=h*r;var x=c.getContext("2d");x.scale(r,r);var cs=getComputedStyle(document.body),ink=cs.color,mute="#9ba4ae";
-var S=[["posts","Posts","#2bb5a5"],["groups","Groups","#d9a23b"],["sessions","Sessions","#e0624f"],["orders","Orders","#6aa0ff"]];
-var n=H.length;if(!n)return;var mx=Math.max.apply(null,H.map(function(q){return Math.max(q.posts,q.groups,q.sessions,q.orders)}))||1,L=36,R=16,T=28,B=30;
-function X(i){return n==1?w/2:L+i*(w-L-R)/(n-1)}function Y(v){return T+(h-T-B)*(1-v/mx)}
-x.font="11px sans-serif";x.strokeStyle="#3a4047";x.beginPath();x.moveTo(L,Y(0));x.lineTo(w-R,Y(0));x.stroke();
-x.fillStyle=mute;x.textAlign="center";H.forEach(function(q,i){x.fillText(q.date.slice(5),X(i),h-10)});
-S.forEach(function(s,k){x.strokeStyle=s[2];x.fillStyle=s[2];x.lineWidth=2;x.beginPath();H.forEach(function(q,i){i?x.lineTo(X(i),Y(q[s[0]])):x.moveTo(X(i),Y(q[s[0]]))});x.stroke();H.forEach(function(q,i){x.beginPath();x.arc(X(i),Y(q[s[0]]),3.5,0,7);x.fill();x.textAlign="center";x.fillText(q[s[0]],X(i),Y(q[s[0]])-8-(k%2)*0)});x.fillText(s[1],L+k*80,12)});})();
+var H=(D.history||[]).slice().sort(function(a,b){return a.date<b.date?-1:1});
+var PL={};all.forEach(function(g){var d=((D.post_log||{})[g.code]||[]).slice();if(g.live&&d.indexOf(g.live)<0)d.push(g.live);d.forEach(function(x){(PL[x]=PL[x]||[]).push(g.code)})});
+var hasM=Object.keys(MB).length>0;
+H=H.map(function(h){var reach=(PL[h.date]||[]).reduce(function(a,c){return a+(+MB[c]||0)},0);return{date:h.date,posts:h.posts||0,groups:h.groups||0,sessions:h.sessions||0,orders:h.orders||0,reach:reach}});
+var S=[["posts","Posts","#2bb5a5"],["sessions","Sessions","#ff6b57"],["groups","Groups","#f0a030"],["orders","Orders","#6aa0ff"],["reach","Members reached","#b18cff"]];
+var on={posts:1,sessions:1},range="all",grain="day";
+var today=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Melbourne"}).format(new Date());
+function weekStart(){var d=new Date(today+"T00:00:00Z");d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10)}
+var MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function lab(k){return k.length===7?MN[+k.slice(5)-1]+" "+k.slice(2,4):+k.slice(8)+" "+MN[+k.slice(5,7)-1]}
+function points(){var from=range==="week"?weekStart():range==="month"?today.slice(0,7)+"-01":"";var F=H.filter(function(h){return h.date>=from});
+if(grain==="day")return F.map(function(h){return Object.assign({k:h.date},h)});
+var M={};F.forEach(function(h){var m=h.date.slice(0,7);M[m]=M[m]||{k:m,posts:0,groups:0,sessions:0,orders:0,reach:0};S.forEach(function(s){M[m][s[0]]+=h[s[0]]})});return Object.keys(M).sort().map(function(m){return M[m]})}
+function show(k,v){return k==="reach"?(hasM?kfmt(v):"–"):v}
+function chart(P,A){var c=$("ch"),w=c.clientWidth||800,h=280,r=window.devicePixelRatio||1;c.width=w*r;c.height=h*r;var x=c.getContext("2d");x.scale(r,r);x.font="600 11px sans-serif";x.textAlign="center";
+var n=P.length;if(!n||!A.length){x.fillStyle="#9ba4ae";x.fillText(n?"Tick a line to show it":"No posts in this period",w/2,h/2);return}
+var left=A.filter(function(s){return s[0]!=="reach"}),right=A.some(function(s){return s[0]==="reach"})&&hasM;
+var mx=Math.max.apply(null,[1].concat(P.map(function(q){return Math.max.apply(null,[0].concat(left.map(function(s){return q[s[0]]})))}))),mr=Math.max.apply(null,[1].concat(P.map(function(q){return q.reach})));
+var L=34,R=right?46:18,T=22,B=28;
+function X(i){return n===1?(L+w-R)/2:L+14+i*(w-L-R-28)/(n-1)}function Y(v,m){return T+(h-T-B)*(1-v/m)}
+[0,.5,1].forEach(function(f){var y=Y(f,1);x.strokeStyle="rgba(155,164,174,.2)";x.lineWidth=1;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.fillStyle="#9ba4ae";x.textAlign="right";if(left.length)x.fillText(Math.round(mx*f),L-6,y+4);if(right){x.textAlign="left";x.fillStyle="#b18cff";x.fillText(kfmt(Math.round(mr*f)),w-R+6,y+4)}});
+var step=Math.max(1,Math.ceil(n/Math.max(1,Math.floor((w-L-R)/52))));x.textAlign="center";x.fillStyle="#9ba4ae";P.forEach(function(q,i){if(i%step===0)x.fillText(lab(q.k),X(i),h-8)});
+var used=[];
+A.forEach(function(s){if(s[0]==="reach"&&!hasM)return;var m=s[0]==="reach"?mr:mx;x.strokeStyle=s[2];x.fillStyle=s[2];x.lineWidth=3;x.lineJoin="round";x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=6;x.shadowOffsetY=5;x.beginPath();P.forEach(function(q,i){i?x.lineTo(X(i),Y(q[s[0]],m)):x.moveTo(X(i),Y(q[s[0]],m))});x.stroke();x.shadowColor="transparent";
+P.forEach(function(q,i){var px=X(i),py=Y(q[s[0]],m);x.beginPath();x.arc(px,py,4,0,7);x.fill();if(i%step)return;var ty=py-9,t=0;while(t++<5&&used.some(function(u){return u[0]===i&&Math.abs(u[1]-ty)<12}))ty+=(ty<py?-12:12);if(ty<10)ty=py+16;used.push([i,ty]);x.fillText(show(s[0],q[s[0]]),px,ty)})})}
+function btn(c,attr,v,text,sel){return'<button type="button" class="chip" style="--c:'+c+'" data-'+attr+'="'+v+'" aria-pressed="'+sel+'">'+text+'</button>'}
+function trend(){var P=points(),A=S.filter(function(s){return on[s[0]]});
+$("rng").innerHTML=[["week","This week"],["month","This month"],["all","All time"]].map(function(o){return btn("var(--accent)","r",o[0],o[1],o[0]===range)}).join("");
+$("grain").innerHTML=[["day","By date"],["month","By month"]].map(function(o){return btn("#4fc3f7","g",o[0],o[1],o[0]===grain)}).join("");
+$("tot").innerHTML=A.map(function(s){var t=P.reduce(function(a,q){return a+q[s[0]]},0);return'<div class="k"><small>'+s[1]+'</small><b style="color:'+s[2]+'">'+show(s[0],t)+'</b></div>'}).join("");
+chart(P,A);
+$("chn").textContent=on.reach?(hasM?"Members reached = members of every group posted to (recorded posts only). Right-hand scale.":"Member numbers aren't loaded yet."):"";
+$("hist").innerHTML='<tr><th>'+(grain==="day"?"Date":"Month")+'</th>'+A.map(function(s){return'<th>'+s[1]+'</th>'}).join("")+'</tr>'+P.slice().reverse().map(function(q){return'<tr><td>'+lab(q.k)+'</td>'+A.map(function(s){return'<td>'+show(s[0],q[s[0]])+'</td>'}).join("")+'</tr>'}).join("")}
+$("ser").innerHTML=S.map(function(s){return'<label class="chip" style="--c:'+s[2]+'"><input type="checkbox" value="'+s[0]+'"'+(on[s[0]]?" checked":"")+'>'+s[1]+'</label>'}).join("");
+$("ser").addEventListener("change",function(e){on[e.target.value]=e.target.checked?1:0;trend()});
+$("rng").addEventListener("click",function(e){var b=e.target.closest("button");if(b){range=b.getAttribute("data-r");trend()}});
+$("grain").addEventListener("click",function(e){var b=e.target.closest("button");if(b){grain=b.getAttribute("data-g");trend()}});
+trend();window.addEventListener("resize",trend);
 })();
 </script>
