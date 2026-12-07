@@ -98,7 +98,7 @@ textarea{width:100%;margin-top:8px;background:var(--tile);color:var(--tx);border
     }
     if (kind === "queue") {
       if (r.work_state === "working") h += `<p style="color:var(--blue)"><b>⚙️ Working on it</b></p>`;
-      else if (r.work_state === "start") h += `<p style="color:var(--blue)"><b>⏳ Queued. Next pick-up: 10:47 am, 2:47 pm or 7:47 pm</b></p><div class="row"><button data-a="stop">Stop</button></div>`;
+      else if (r.work_state === "start") h += `<p style="color:var(--blue)"><b>⏳ Queued. Next pick-up: 2:37 pm daily (computer on)</b></p><div class="row"><button data-a="stop">Stop</button></div>`;
       else h += (r.work_state === "help" ? `<p class="q">Needs your help</p>` : "") + `<textarea placeholder="Note or answer (optional)"></textarea><div class="row"><button class="y" data-a="start">▶ Start</button><button data-a="cancelled">Cancel</button></div>`;
     }
     return h + `</div>`;
@@ -166,6 +166,8 @@ textarea{width:100%;margin-top:8px;background:var(--tile);color:var(--tx);border
     th.push({ at: now, by: "owner", who, action: LBL[action], text: note });
     const upd = { thread: th, updated_at: now, awaiting: note || action === "note" ? "agent" : null };
     if (action !== "note") { upd.status = action; upd.decided_at = now; }
+    // "Yes, post it" on a review is the Start for that reply
+    if (action === "approved" && document.querySelector(`.card[data-id="${id}"][data-rev="1"]`)) upd.work_state = "start";
     const r = await sb.from("cc_decisions").update(upd).eq("id", id).in("status", FROM[action]).select("id");
     if (r.error) throw r.error;
     if (!r.data.length) throw new Error("This card already changed. Press Refresh.");
