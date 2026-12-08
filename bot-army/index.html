@@ -139,6 +139,15 @@ h2{font-size:24px;margin:4px 0 4px;font-weight:800}
 .dq{margin:8px 0;padding:8px 10px;background:rgba(0,0,0,.28);border-radius:10px}
 .dq .r{display:flex;gap:8px;margin-top:6px;align-items:center;flex-wrap:wrap}.dq .r input{flex:1;min-width:160px;width:auto}
 .sec{display:block;margin-top:18px;font-size:15px}
+.lb textarea{display:block;min-height:76px;max-height:360px;resize:vertical;line-height:1.45}
+.dq .r.acts{justify-content:flex-end}
+.btn.rec{background:var(--red);border-color:var(--red);color:#fff}
+.pre{white-space:pre-wrap}
+.trail{margin:6px 0 10px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:88%;border-radius:12px;padding:8px 11px;background:rgba(0,0,0,.3);border:1px solid var(--ln);align-self:flex-start}
+.msg.mine{align-self:flex-end;background:#4da3ff1f;border-color:#4da3ff44}
+.msg small{display:block;color:var(--mu);font-size:11px;margin-bottom:2px}
+.msg div{white-space:pre-wrap}
 #msg{color:var(--gold)}
 .go{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .pick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 12px 10px}
@@ -297,6 +306,41 @@ const whenTxt=t=>new Date(t).toLocaleString('en-AU',{weekday:'short',hour:'numer
 function counts(list){return {ok:list.filter(isOk).length,start:list.filter(r=>isRun(r)&&!r.work_state).length,queued:list.filter(r=>isRun(r)&&['start','working','scheduled'].includes(r.work_state)).length,help:list.filter(r=>isRun(r)&&r.work_state==='help').length,done:list.filter(r=>r.status==='applied').length}}
 const tiles=c=>`<div class="brief"><div><b>${c.ok}</b><span>Need approval</span></div><div><b>${c.start}</b><span>Waiting to start</span></div><div><b>${c.queued}</b><span>Running / scheduled</span></div><div><b>${c.help}</b><span>Need help</span></div><div><b>${c.done}</b><span>Done</span></div></div>`;
 
+const box=(k,ph)=>`<textarea data-draft="${esc(k)}" rows="3" placeholder="${esc(ph)}">${esc(S.draft[k]||'')}</textarea>`;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let REC=null;
+const mic=k=>SR?`<button class="btn ${REC&&REC.key===k?'rec':'vio'}" data-mic="${esc(k)}">${REC&&REC.key===k?'⏹ Stop recording':'🎤 Speak'}</button>`:'';
+const canStart=r=>READY&&isRun(r)&&!['start','working'].includes(r.work_state)&&!blocker(r)&&!running();
+function trail(r,d){
+ const th=Array.isArray(r.thread)?r.thread:[];
+ const at=t=>t?new Date(t).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+ const bubble=m=>{
+  const mine=m.by==='owner',name=mine?(PEOPLE[m.who]?PEOPLE[m.who].n:m.who||'Owner'):'Bot';
+  const n=/^Answered doubt (\d+)$/.exec(m.action||''),cur=n&&d[n[1]-1];
+  const q=m.q||(cur&&cur.a===m.text?cur.q:'');
+  return `<div class="msg ${mine?'mine':''}"><small>${esc([name,m.action,at(m.at)].filter(Boolean).join(' · '))}</small>${q?`<small>Q: ${esc(q)}</small>`:''}${m.text?`<div>${esc(m.text)}</div>`:''}</div>`;
+ };
+ const key='c'+r.id,open=S.open[key],last=[...th].reverse().find(m=>m.by==='agent'&&m.text);
+ const now=['start','working'].includes(r.work_state)?'⚙️ The bot is working on this. This page updates by itself.':r.awaiting==='agent'?'⏳ Saved. Waiting for the bot to read it.':r.awaiting==='owner'?'🔴 Your turn: reply below.':'';
+ const head=th.length?`<button class="btn" data-toggle="${esc(key)}" aria-expanded="${!!open}">${open?'▾':'▸'} Conversation (${th.length})</button>`:'';
+ const shown=open?th:last?[last]:[];
+ return head+(shown.length?`<div class="trail">${shown.map(bubble).join('')}</div>`:'')+(now?`<p class="note">${now}</p>`:'');
+}
+function micStop(){const c=REC;if(!c)return;REC=null;c.api.onresult=c.api.onend=c.api.onerror=null;try{c.api.stop()}catch(e){}}
+function micToggle(key){
+ const same=REC&&REC.key===key;micStop();
+ if(!same){
+  const api=new SR(),base=(S.draft[key]||'').trim();
+  api.lang='en-AU';api.continuous=true;api.interimResults=true;
+  api.onresult=e=>{const said=Array.from(e.results,x=>x[0].transcript.trim()).join(' ');S.draft[key]=(base?base+' ':'')+said;const t=[...document.querySelectorAll('textarea[data-draft]')].find(x=>x.dataset.draft===key);if(t){t.value=S.draft[key];grow(t)}};
+  api.onerror=e=>{if(e.error==='not-allowed')alert('Allow the microphone for this site, then press Speak again.')};
+  api.onend=()=>{REC=null;render()};
+  try{api.start();REC={key,api}}catch(e){alert('Could not start the microphone.')}
+ }
+ render();
+}
+const grow=t=>{t.style.height='auto';t.style.height=Math.min(t.scrollHeight+2,360)+'px'};
+
 function lineRow(r,showBoard){
  const k=boardOf(r),b=bot(k),open=S.open['t'+r.id],d=Array.isArray(r.director_doubts)?r.director_doubts:[],openQ=d.filter(x=>!x.a).length;
  const btn=(a,l,c)=>`<button class="btn ${c||''}" data-do="${a}" data-id="${esc(r.id)}">${l}</button>`;
@@ -317,16 +361,16 @@ function lineRow(r,showBoard){
  let h=`<div class="ln" style="--bc:${b.c}"><div class="lh"><i>${esc(r.director_rank||'•')}</i>${showBoard?`<span class="bt">${esc(PEOPLE[b.owner].n)} · ${b.role}</span>`:''}<button class="lt" data-open="${esc(r.id)}">${open?'▾':'▸'} ${esc(r.director_line||r.title)}</button>${d.length&&!isDone(r)?`<button class="btn blu" data-open="${esc(r.id)}">${openQ?openQ+' doubt'+(openQ>1?'s':''):'Doubts answered'}</button>`:''}${acts}</div>`;
  if(S.pick===r.id)h+=`<div class="pick"><span class="note">Start at</span><input type="datetime-local" data-time value="${esc(S.when)}"><button class="btn gold" data-sched="${esc(r.id)}">Schedule</button><button class="btn" data-pick="">Close</button></div>`;
  if(!open)return h+'</div>';
- const p=r.payload||{},th=Array.isArray(r.thread)?r.thread:[],ag=[...th].reverse().find(x=>x.by==='agent');
+ const p=r.payload||{};
  h+=`<div class="lb"><p><b>${esc(r.title)}</b> <span class="note">${esc(r.id)}</span></p>`;
  if(p.review)h+=`<p>${esc(p.reviewer)} (${esc(p.stars)}★): ${esc(p.review)}</p><p><b>Reply draft:</b> ${esc(p.draft)}</p>`;
- else h+=(r.why?`<p>${esc(r.why)}</p>`:'')+(r.change_detail?`<p><b>Change:</b> ${esc(r.change_detail)}</p>`:'');
+ else h+=(r.why?`<p>${esc(r.why)}</p>`:'')+(r.change_detail?`<p class="pre"><b>Change:</b> ${esc(r.change_detail)}</p>`:'');
  const links=(Array.isArray(p.products)?p.products:[]).slice(0,12).map(q=>{const u=/^https:\/\/indifeels\.com\//.test(q.u||'')?q.u:q.h?'https://indifeels.com/products/'+encodeURIComponent(q.h):'';return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(q.t||q.h)}</a>`:''}).filter(Boolean);
  if(links.length)h+=`<p>${links.join('<br>')}</p>`;
  if(r.result_note&&(isDone(r)||r.work_state==='help'))h+=`<p><b>Result:</b> ${esc(r.result_note)}</p>`;
- if(ag&&ag.text)h+=`<p><b>Bot says:</b> ${esc(ag.text)}</p>`;
- if(d.length)h+=`<b>Director's doubts</b>`+d.map((x,i)=>{const key=r.id+'|'+i;return `<div class="dq">${i+1}. ${esc(x.q)}${x.a?`<div class="r"><span>↳ ${esc(x.a)}</span><span class="tag">${x.ai?(x.v?'Drafted by AI, vouched by '+esc(x.v):'Drafted by AI'):'Answered by '+esc(x.by)}</span>${x.ai&&!x.v?`<button class="btn grn" data-vouch="${esc(key)}">Vouch</button>`:''}</div>`:''}<div class="r"><input data-draft="${esc(key)}" value="${esc(S.draft[key]||'')}" placeholder="${x.a?'Change the answer':'Your answer'}"><button class="btn blu" data-answer="${esc(key)}">Send</button></div></div>`}).join('');
- h+=`<div class="dq"><div class="r" style="margin-top:0"><input data-draft="${esc(r.id)}" value="${esc(S.draft[r.id]||'')}" placeholder="Doubt or note for the bot"><button class="btn" data-note-send="${esc(r.id)}">Send note</button></div></div>`;
+ if(d.length)h+=`<b>Director's doubts</b>`+d.map((x,i)=>{const key=r.id+'|'+i;return `<div class="dq">${i+1}. ${esc(x.q)}${x.a?`<div class="r"><span>↳ ${esc(x.a)}</span><span class="tag">${x.ai?(x.v?'Drafted by AI, vouched by '+esc(x.v):'Drafted by AI'):'Answered by '+esc(x.by)}</span>${x.ai&&!x.v?`<button class="btn grn" data-vouch="${esc(key)}">Vouch</button>`:''}</div>`:''}<div class="r">${box(key,x.a?'Change the answer':'Your answer')}</div><div class="r acts">${mic(key)}<button class="btn blu" data-answer="${esc(key)}">Save</button></div></div>`}).join('');
+ h+=trail(r,d);
+ h+=`<div class="dq">${box(r.id,'Your reply, doubt or note for the bot')}<div class="r acts">${mic(r.id)}<button class="btn" data-note-send="${esc(r.id)}">Save</button>${canStart(r)?`<button class="btn gold" data-note-start="${esc(r.id)}">Save &amp; start</button>`:''}</div></div>`;
  if(isRun(r)&&!['start','working'].includes(r.work_state))h+=`<div class="acts">${btn('done','Completed by me','grn')}${r.work_state==='help'?'':btn('help','Needs help')}${btn('cancel','Cancel task')}</div>`;
  return h+'</div></div>';
 }
@@ -428,6 +472,7 @@ function render(){
  if(S.bot)v=vProfile(S.bot);
  else v={army:vArmy,flow:vFlow,director:()=>vDirector(false),notif:vNotif}[S.tab]();
  $('#app').innerHTML=`<div class="tabs">${tabs.map(t=>`<button class="tab ${!S.bot&&S.tab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}${t[2]?`<b>${t[2]}</b>`:''}</button>`).join('')}</div>${v}`;
+ document.querySelectorAll('textarea[data-draft]').forEach(t=>{if(t.value)grow(t)});
 }
 
 /* ---------- database ---------- */
@@ -451,9 +496,9 @@ async function change(id,kind,text,i){
  const cur=await sb.from('cc_decisions').select('bot,status,work_state,thread,director_doubts').eq('id',id).maybeSingle();
  if(cur.error||!cur.data)throw new Error('Task not found. Reload the page.');
  const c=cur.data,now=new Date().toISOString(),ok=['pending','acknowledged'];
- const th=Array.isArray(c.thread)?c.thread.slice(-60):[];
+ const th=Array.isArray(c.thread)?c.thread.slice():[];
  const d=Array.isArray(c.director_doubts)?c.director_doubts:[];
- const u={updated_at:now};let from,label;
+ const u={updated_at:now};let from,label,asked;
  if(kind==='approve'){from=ok;label='Approved';Object.assign(u,{status:'approved',decided_at:now,awaiting:text?'agent':null,work_state:null})}
  else if(kind==='reject'){from=ok;label='Rejected';Object.assign(u,{status:'rejected',decided_at:now,awaiting:text?'agent':null})}
  else if(kind==='seen'){from=['pending'];label='Seen';Object.assign(u,{status:'seen',decided_at:now,awaiting:null})}
@@ -465,9 +510,9 @@ async function change(id,kind,text,i){
  else if(kind==='done'){from=['approved'];label='Completed';Object.assign(u,{status:'applied',work_state:null,applied_at:now,awaiting:null,result_note:'Marked completed by '+WHO})}
  else if(kind==='incomplete'){from=['applied','failed'];label='Incomplete';Object.assign(u,{status:'approved',work_state:null,applied_at:null,awaiting:'agent'})}
  else if(kind==='note'){label='Note';u.awaiting='agent'}
- else if(kind==='answer'){if(!d[i])throw new Error('Doubt not found.');d[i]={q:d[i].q,a:text,by:WHO,ai:false};label='Answered doubt '+(i+1);u.director_doubts=d;u.awaiting='agent'}
+ else if(kind==='answer'){if(!d[i])throw new Error('Doubt not found.');asked=d[i].q;d[i]={q:d[i].q,a:text,by:WHO,ai:false};label='Answered doubt '+(i+1);u.director_doubts=d;u.awaiting='agent'}
  else if(kind==='vouch'){if(!d[i])throw new Error('Doubt not found.');d[i].v=WHO;label='Vouched doubt '+(i+1);u.director_doubts=d}
- th.push({at:now,by:'owner',who:WHO,action:label,text:text||''});u.thread=th;
+ th.push({at:now,by:'owner',who:WHO,action:label,text:text||'',...(asked?{q:asked}:{})});u.thread=th;
  let q=sb.from('cc_decisions').update(u).eq('id',id);
  if(from)q=q.in('status',from);
  const r=await q.select('id');
@@ -485,17 +530,29 @@ let HOLD=null,HELD=false;
 document.addEventListener('pointerdown',e=>{HELD=false;const el=e.target.closest('[data-go-start]');if(!el)return;HOLD=setTimeout(()=>{HELD=true;openPick(el.dataset.goStart)},600)});
 ['pointerup','pointercancel','scroll'].forEach(n=>document.addEventListener(n,()=>clearTimeout(HOLD),true));
 document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-go-start]'))e.preventDefault()});
-setInterval(()=>{if(ROWS.some(r=>r.status==='approved'&&['start','working','scheduled'].includes(r.work_state))&&!S.pick&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!document.hidden)load()},30000);
+setInterval(()=>{if(ROWS.some(r=>r.status==='approved'&&['start','working','scheduled'].includes(r.work_state))&&!S.pick&&!REC&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!document.hidden)load()},30000);
 async function run(el,id,kind,text,i,key){
  el.disabled=true;
  try{await change(id,kind,text,i);if(key)delete S.draft[key];await load()}
  catch(e){el.disabled=false;alert(e.message)}
 }
 
+async function noteStart(el,id){
+ const t=(S.draft[id]||'').trim();el.disabled=true;
+ try{
+  if(t){await change(id,'note',t);delete S.draft[id]}
+  const r=await sb.rpc('bot_start',{p_id:id});if(r.error)throw r.error;
+ }catch(e){alert(e.message)}
+ await load();
+}
+
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
  const q=s=>e.target.closest(s);let el;
  if(HELD){HELD=false;return}
+ if(el=q('[data-mic]')){micToggle(el.dataset.mic);return}
+ if(q('[data-do],[data-answer],[data-note-send],[data-note-start]'))micStop();
+ if(el=q('[data-note-start]')){noteStart(el,el.dataset.noteStart);return}
  if(el=q('[data-go-start]')){startNow(el,el.dataset.goStart);return}
  if(el=q('[data-pick]')){openPick(el.dataset.pick||null);return}
  if(el=q('[data-sched]')){const t=new Date(S.when);if(!READY){alert('Start is not connected yet.');return}if(!(t>new Date())){alert('Pick a time in the future.');return}const id=el.dataset.sched;S.pick=null;run(el,id,'schedule','',t.toISOString());return}
@@ -521,7 +578,7 @@ document.addEventListener('change',e=>{
  if(e.target.dataset.face){const f=e.target.files[0],id=e.target.dataset.face;if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=320;const m=Math.min(im.width,im.height),x=c.getContext('2d');x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,320,320);FACE[id]=c.toDataURL('image/jpeg',.88);try{localStorage.setItem('faces',JSON.stringify(FACE))}catch(x){}render()};im.src=URL.createObjectURL(f);return}
  const d=e.target.dataset;if(d.ch){NOTIF[d.id][d.ch]=e.target.checked}
 });
-document.addEventListener('input',e=>{if(e.target.hasAttribute('data-time'))S.when=e.target.value;const k=e.target.dataset.draft;if(k)S.draft[k]=e.target.value});
+document.addEventListener('input',e=>{if(e.target.hasAttribute('data-time'))S.when=e.target.value;const k=e.target.dataset.draft;if(k)S.draft[k]=e.target.value;if(e.target.tagName==='TEXTAREA')grow(e.target)});
 $('#who').innerHTML=Object.entries(PEOPLE).map(([k,p])=>`<option value="${k}">${p.n}${p.admin?' (admin)':''}</option>`).join('');
 $('#q').addEventListener('input',e=>{S.q=e.target.value;if(S.tab!=='army'&&S.tab!=='director')S.tab='director';S.bot=null;render()});
 $('#who').onchange=e=>{S.who=e.target.value;S.bot=null;S.tab='director';render()};
