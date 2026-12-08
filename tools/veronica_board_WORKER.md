@@ -23,3 +23,6 @@ Ten area tiles come from `seo_agent_state.semrush_areas` (kept in the database, 
 
 ## Card format
 Every new task sets `payload.brief` = {w: what, d: my advice, c: what changes, i: impact, r: None|Low|Medium|High, rt: risk in a few words, who: who can approve}. One short line each. Long detail stays in `why` / `change_detail` (shown only under More info).
+
+## Computer tasks
+Set `payload.browser=true` on any task that needs Chrome. Bot Army Start then queues it for the nightly computer worker (the cloud start runner cannot launch it). `payload.brief.p` = the plan in one line.

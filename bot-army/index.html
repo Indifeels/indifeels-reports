@@ -153,6 +153,7 @@ h2{font-size:24px;margin:4px 0 4px;font-weight:800}
 .kv>b{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--k)}
 .kv em{font-style:normal;font-weight:800;color:var(--k);border:1px solid var(--k);border-radius:99px;padding:0 9px;margin-right:8px;font-size:12.5px}
 .btn.more{margin:12px 0 4px}
+.decide{margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.3)}
 @media(max-width:700px){.kv{grid-template-columns:86px 1fr;gap:8px;font-size:14px}}
 .dq{margin:8px 0;padding:8px 10px;background:rgba(0,0,0,.28);border-radius:10px}
 .dq .r{display:flex;gap:8px;margin-top:6px;align-items:center;flex-wrap:wrap}.dq .r input{flex:1;min-width:160px;width:auto}
@@ -337,7 +338,7 @@ function trail(r,d){
   const mine=m.by==='owner',name=mine?(PEOPLE[m.who]?PEOPLE[m.who].n:m.who||'Owner'):'Bot';
   const n=/^Answered doubt (\d+)$/.exec(m.action||''),cur=n&&d[n[1]-1];
   const q=m.q||(cur&&cur.a===m.text?cur.q:'');
-  return `<div class="msg ${mine?'mine':''}"><small>${esc([name,m.action,at(m.at)].filter(Boolean).join(' · '))}</small>${q?`<small>Q: ${esc(q)}</small>`:''}${m.text?`<div>${esc(m.text)}</div>`:''}</div>`;
+  return `<div class="msg ${mine?'mine':''}"><small>${esc([name,m.action,at(m.at)].filter(Boolean).join(' · '))}</small>${q?`<small>Q: ${esc(q)}</small>`:''}${m.text?`<div>${esc(/Open the Veronica worker/.test(m.text)?'Could not start: the button could not reach your computer. This is fixed now.':m.text)}</div>`:''}</div>`;
  };
  const key='c'+r.id,open=S.open[key],last=[...th].reverse().find(m=>m.by==='agent'&&m.text);
  const now=['start','working'].includes(r.work_state)?'⚙️ The bot is working on this. This page updates by itself.':r.awaiting==='agent'?'⏳ Saved. Waiting for the bot to read it.':r.awaiting==='owner'?'🔴 Your turn: reply below.':'';
@@ -366,7 +367,8 @@ function briefLines(r){
  const b=p.brief||{w:r.director_line||r.title,c:first(r.change_detail),i:first(r.why),r:r.risk==='info'?'None':'',rt:r.risk==='info'?'Information only':undo[r.reversible]||''};
  const rc={None:'#4da3ff',Low:'#2ee6a8',Medium:'#ff9f43',High:'#ff5a5f'}[b.r]||'#ff9f43';
  const kv=(l,c,v,x)=>v||x?`<div class="kv"><b style="--k:${c}">${l}</b><span>${x||''}${esc(v)}</span></div>`:'';
- return kv('What','#4da3ff',b.w)+kv('My advice','#2ee6a8',b.d)+kv('Changes','#b79cff',b.c)+kv('Impact','#22d3ee',b.i)+
+ const where=r.risk==='info'?'':p.browser?'Your computer, tonight about 12 am (keep it on with Chrome open)':'Starts straight away when you press Start';
+ return kv('What','#4da3ff',b.w)+kv('I will','#ffb020',b.p)+kv('When','#7cc0ff',where)+kv('My advice','#2ee6a8',b.d)+kv('Changes','#b79cff',b.c)+kv('Impact','#22d3ee',b.i)+
   kv('Risk',rc,b.rt,b.r?`<em style="--k:${rc}">${esc(b.r)}</em>`:'')+kv('Who','#ff8ac2',b.who);
 }
 function lineRow(r,showBoard){
@@ -382,15 +384,15 @@ function lineRow(r,showBoard){
    if(r.work_state==='help')acts='<span class="note" style="color:var(--red)">❗ Needs help</span>';
    if(wait)acts+=`<span class="note">🔒 Start after #${esc(wait.director_rank)}</span>`;
    else if(other)acts+=`<span class="note">Waits for #${esc(other.director_rank)}</span>`;
-   else acts+=`<button class="btn gold go" data-go-start="${esc(r.id)}" title="Hold to pick a time">▶ Start</button>`;
+   else acts+=`<button class="btn gold go" data-go-start="${esc(r.id)}" title="Hold to pick a time">${r.payload&&r.payload.browser?'▶ Start tonight':'▶ Start'}</button>`;
    acts+=`<button class="btn" data-pick="${esc(r.id)}" aria-label="Schedule start" title="Schedule start">⏰</button>`;
   }
  }else acts=`<span class="note">${r.status==='failed'?'Failed':'Done'}</span>`+(k==='seo'||k==='semrush'?btn('incomplete','Incomplete'):'');
  let h=`<div class="ln" style="--bc:${b.c}"><div class="lh"><i>${esc(r.director_rank||'•')}</i>${showBoard?`<span class="bt">${esc(PEOPLE[b.owner].n)} · ${b.role}</span>`:''}<button class="lt" data-open="${esc(r.id)}">${open?'▾':'▸'} ${esc(r.director_line||r.title)}</button>${d.length&&!isDone(r)?`<button class="btn blu" data-open="${esc(r.id)}">${openQ?openQ+' doubt'+(openQ>1?'s':''):'Doubts answered'}</button>`:''}${acts}</div>`;
  if(S.pick===r.id)h+=`<div class="pick"><span class="note">Start at</span><input type="datetime-local" data-time value="${esc(S.when)}"><button class="btn gold" data-sched="${esc(r.id)}">Schedule</button><button class="btn" data-pick="">Close</button></div>`;
- if(!open)return h+'</div>';
+ if(!open)return h.replace(/ data-(do="approve"|go-start="[^"]*")/g,m=>` data-open="${esc(r.id)}"`)+'</div>';
  const p=r.payload||{};
- h+=`<div class="lb">${briefLines(r)}`;
+ h+=`<div class="lb">${briefLines(r)}${acts?`<div class="acts decide">${acts}</div>`:''}`;
  if(p.review)h+=`<p>${esc(p.reviewer)} (${esc(p.stars)}★): ${esc(p.review)}</p><p><b>Reply draft:</b> ${esc(p.draft)}</p>`;
  const links=(Array.isArray(p.products)?p.products:[]).slice(0,12).map(q=>{const u=/^https:\/\/indifeels\.com\//.test(q.u||'')?q.u:q.h?'https://indifeels.com/products/'+encodeURIComponent(q.h):'';return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(q.t||q.h)}</a>`:''}).filter(Boolean);
  if(links.length)h+=`<p>${links.join('<br>')}</p>`;
