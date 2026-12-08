@@ -314,14 +314,17 @@ const canStart=r=>READY&&isRun(r)&&!['start','working'].includes(r.work_state)&&
 function trail(r,d){
  const th=Array.isArray(r.thread)?r.thread:[];
  const at=t=>t?new Date(t).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
- const msgs=th.map(m=>{
+ const bubble=m=>{
   const mine=m.by==='owner',name=mine?(PEOPLE[m.who]?PEOPLE[m.who].n:m.who||'Owner'):'Bot';
   const n=/^Answered doubt (\d+)$/.exec(m.action||''),cur=n&&d[n[1]-1];
   const q=m.q||(cur&&cur.a===m.text?cur.q:'');
   return `<div class="msg ${mine?'mine':''}"><small>${esc([name,m.action,at(m.at)].filter(Boolean).join(' · '))}</small>${q?`<small>Q: ${esc(q)}</small>`:''}${m.text?`<div>${esc(m.text)}</div>`:''}</div>`;
- }).join('');
+ };
+ const key='c'+r.id,open=S.open[key],last=[...th].reverse().find(m=>m.by==='agent'&&m.text);
  const now=['start','working'].includes(r.work_state)?'⚙️ The bot is working on this. This page updates by itself.':r.awaiting==='agent'?'⏳ Saved. Waiting for the bot to read it.':r.awaiting==='owner'?'🔴 Your turn: reply below.':'';
- return (msgs?`<b>Conversation</b><div class="trail">${msgs}</div>`:'')+(now?`<p class="note">${now}</p>`:'');
+ const head=th.length?`<button class="btn" data-toggle="${esc(key)}" aria-expanded="${!!open}">${open?'▾':'▸'} Conversation (${th.length})</button>`:'';
+ const shown=open?th:last?[last]:[];
+ return head+(shown.length?`<div class="trail">${shown.map(bubble).join('')}</div>`:'')+(now?`<p class="note">${now}</p>`:'');
 }
 function micStop(){const c=REC;if(!c)return;REC=null;c.api.onresult=c.api.onend=c.api.onerror=null;try{c.api.stop()}catch(e){}}
 function micToggle(key){
