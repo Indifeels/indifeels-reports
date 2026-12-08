@@ -320,7 +320,7 @@ const isRun=r=>r.status==='approved'&&r.work_state!=='merged';
 const isDone=r=>['applied','failed'].includes(r.status);
 const byRank=(a,b)=>(a.director_rank||999)-(b.director_rank||999);
 const of=id=>id==='semrush'?ROWS.filter(r=>r.payload&&r.payload.sem_area):ROWS.filter(r=>boardOf(r)===id);
-const running=()=>ROWS.find(r=>r.status==='approved'&&['start','working'].includes(r.work_state));
+const running=()=>ROWS.find(r=>r.status==='approved'&&(r.work_state==='working'||(r.work_state==='start'&&!(r.payload&&r.payload.browser))));
 const blocker=r=>{const d=r.depends_on&&ROWS.find(x=>x.id===r.depends_on);return d&&!['applied','seen','rejected','cancelled'].includes(d.status)?d:null};
 const whenTxt=t=>new Date(t).toLocaleString('en-AU',{weekday:'short',hour:'numeric',minute:'2-digit'});
 function counts(list){return {ok:list.filter(isOk).length,start:list.filter(r=>isRun(r)&&!r.work_state).length,queued:list.filter(r=>isRun(r)&&['start','working','scheduled'].includes(r.work_state)).length,help:list.filter(r=>isRun(r)&&r.work_state==='help').length,done:list.filter(r=>r.status==='applied').length}}
@@ -330,7 +330,7 @@ const box=(k,ph)=>`<textarea data-draft="${esc(k)}" rows="3" placeholder="${esc(
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let REC=null;
 const mic=k=>SR?`<button class="btn ${REC&&REC.key===k?'rec':'vio'}" data-mic="${esc(k)}">${REC&&REC.key===k?'⏹ Stop recording':'🎤 Speak'}</button>`:'';
-const canStart=r=>READY&&isRun(r)&&!['start','working'].includes(r.work_state)&&!blocker(r)&&!running();
+const canStart=r=>READY&&isRun(r)&&!['start','working'].includes(r.work_state)&&!blocker(r)&&(!!(r.payload&&r.payload.browser)||!running());
 function trail(r,d){
  const th=Array.isArray(r.thread)?r.thread:[];
  const at=t=>t?new Date(t).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
@@ -377,7 +377,7 @@ function lineRow(r,showBoard){
  let acts='';
  if(isOk(r))acts=r.risk==='info'?(r.status==='pending'?btn('seen','Got it'):''):btn('approve','Approve','grn')+btn('reject','Not approve','red');
  else if(isRun(r)){
-  const wait=blocker(r),other=running();
+  const wait=blocker(r),other=r.payload&&r.payload.browser?null:running();
   if(r.work_state==='working'||r.work_state==='start')acts='<span class="note">⚙️ Working</span>'+(r.work_state==='start'?btn('stop','Stop'):'');
   else if(r.work_state==='scheduled')acts=`<span class="note">⏰ ${whenTxt(r.start_at)}${wait?' (after #'+esc(wait.director_rank)+')':''}</span>`+btn('unschedule','Cancel time');
   else{
