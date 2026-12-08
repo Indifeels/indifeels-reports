@@ -20,3 +20,6 @@ Bot Army Start calls `bot_start()`; scheduled times are handled by `bot_dispatch
 
 ## Semrush board (Bot Army > Semrush Strategy)
 Ten area tiles come from `seo_agent_state.semrush_areas` (kept in the database, not this public repo). Tasks are `Veronica · SEO` rows: `payload.sem_area` = tile id, `payload.board='semrush'` for Semrush-only tasks. Refresh scores and `at` on the Monday full run; never invent a score (use null).
+
+## Card format
+Every new task sets `payload.brief` = {w: what, d: my advice, c: what changes, i: impact, r: None|Low|Medium|High, rt: risk in a few words, who: who can approve}. One short line each. Long detail stays in `why` / `change_detail` (shown only under More info).

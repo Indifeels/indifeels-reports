@@ -149,6 +149,11 @@ h2{font-size:24px;margin:4px 0 4px;font-weight:800}
 .lb{padding:2px 14px 14px;border-top:1px solid var(--ln);font-size:13px;color:#d8d8e2;overflow-wrap:anywhere}
 .lb p{margin:8px 0}.lb a{color:#93c5fd}
 .lb input,.lb textarea{width:100%;background:#0e0e11;border:1px solid var(--ln);border-radius:8px;color:#fff;padding:8px;font:inherit}
+.kv{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:baseline;margin-top:9px;font-size:15px;color:#fff}
+.kv>b{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--k)}
+.kv em{font-style:normal;font-weight:800;color:var(--k);border:1px solid var(--k);border-radius:99px;padding:0 9px;margin-right:8px;font-size:12.5px}
+.btn.more{margin:12px 0 4px}
+@media(max-width:700px){.kv{grid-template-columns:86px 1fr;gap:8px;font-size:14px}}
 .dq{margin:8px 0;padding:8px 10px;background:rgba(0,0,0,.28);border-radius:10px}
 .dq .r{display:flex;gap:8px;margin-top:6px;align-items:center;flex-wrap:wrap}.dq .r input{flex:1;min-width:160px;width:auto}
 .sec{display:block;margin-top:18px;font-size:15px}
@@ -355,6 +360,15 @@ function micToggle(key){
 }
 const grow=t=>{t.style.height='auto';t.style.height=Math.min(t.scrollHeight+2,360)+'px'};
 
+function briefLines(r){
+ const p=r.payload||{},first=t=>{const x=String(t||'').split(/(?<=[.!?])\s|\n/)[0];return x.length>110?x.slice(0,107)+'…':x};
+ const undo={yes:'Can be undone',partly:'Only partly undoable',no:'Cannot be undone'};
+ const b=p.brief||{w:r.director_line||r.title,c:first(r.change_detail),i:first(r.why),r:r.risk==='info'?'None':'',rt:r.risk==='info'?'Information only':undo[r.reversible]||''};
+ const rc={None:'#4da3ff',Low:'#2ee6a8',Medium:'#ff9f43',High:'#ff5a5f'}[b.r]||'#ff9f43';
+ const kv=(l,c,v,x)=>v||x?`<div class="kv"><b style="--k:${c}">${l}</b><span>${x||''}${esc(v)}</span></div>`:'';
+ return kv('What','#4da3ff',b.w)+kv('My advice','#2ee6a8',b.d)+kv('Changes','#b79cff',b.c)+kv('Impact','#22d3ee',b.i)+
+  kv('Risk',rc,b.rt,b.r?`<em style="--k:${rc}">${esc(b.r)}</em>`:'')+kv('Who','#ff8ac2',b.who);
+}
 function lineRow(r,showBoard){
  const k=boardOf(r),b=bot(k),open=S.open['t'+r.id],d=Array.isArray(r.director_doubts)?r.director_doubts:[],openQ=d.filter(x=>!x.a).length;
  const btn=(a,l,c)=>`<button class="btn ${c||''}" data-do="${a}" data-id="${esc(r.id)}">${l}</button>`;
@@ -376,12 +390,14 @@ function lineRow(r,showBoard){
  if(S.pick===r.id)h+=`<div class="pick"><span class="note">Start at</span><input type="datetime-local" data-time value="${esc(S.when)}"><button class="btn gold" data-sched="${esc(r.id)}">Schedule</button><button class="btn" data-pick="">Close</button></div>`;
  if(!open)return h+'</div>';
  const p=r.payload||{};
- h+=`<div class="lb"><p><b>${esc(r.title)}</b> <span class="note">${esc(r.id)}</span></p>`;
+ h+=`<div class="lb">${briefLines(r)}`;
  if(p.review)h+=`<p>${esc(p.reviewer)} (${esc(p.stars)}★): ${esc(p.review)}</p><p><b>Reply draft:</b> ${esc(p.draft)}</p>`;
- else h+=(r.why?`<p>${esc(r.why)}</p>`:'')+(r.change_detail?`<p class="pre"><b>Change:</b> ${esc(r.change_detail)}</p>`:'');
  const links=(Array.isArray(p.products)?p.products:[]).slice(0,12).map(q=>{const u=/^https:\/\/indifeels\.com\//.test(q.u||'')?q.u:q.h?'https://indifeels.com/products/'+encodeURIComponent(q.h):'';return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(q.t||q.h)}</a>`:''}).filter(Boolean);
  if(links.length)h+=`<p>${links.join('<br>')}</p>`;
- if(r.result_note&&(isDone(r)||r.work_state==='help'))h+=`<p><b>Result:</b> ${esc(r.result_note)}</p>`;
+ if(r.result_note&&isDone(r))h+=`<div class="kv"><b style="--k:#2ee6a8">Result</b><span class="pre">${esc(r.result_note)}</span></div>`;
+ const mk='m'+r.id;
+ h+=`<button class="btn blu more" data-toggle="${esc(mk)}" aria-expanded="${!!S.open[mk]}">${S.open[mk]?'▾ Less':'ℹ️ More info'}</button>`;
+ if(S.open[mk])h+=`<div class="dq"><p><b>${esc(r.title)}</b> <span class="note">${esc(r.id)}</span></p>${r.why?`<p>${esc(r.why)}</p>`:''}${r.change_detail?`<p class="pre"><b>Change:</b> ${esc(r.change_detail)}</p>`:''}${r.result_note&&!isDone(r)?`<p><b>Last result:</b> ${esc(r.result_note)}</p>`:''}</div>`;
  if(d.length)h+=`<b>Director's doubts</b>`+d.map((x,i)=>{const key=r.id+'|'+i;return `<div class="dq">${i+1}. ${esc(x.q)}${x.a?`<div class="r"><span>↳ ${esc(x.a)}</span><span class="tag">${x.ai?(x.v?'Drafted by AI, vouched by '+esc(x.v):'Drafted by AI'):'Answered by '+esc(x.by)}</span>${x.ai&&!x.v?`<button class="btn grn" data-vouch="${esc(key)}">Vouch</button>`:''}</div>`:''}<div class="r">${box(key,x.a?'Change the answer':'Your answer')}</div><div class="r acts">${mic(key)}<button class="btn blu" data-answer="${esc(key)}">Save</button></div></div>`}).join('');
  h+=trail(r,d);
  h+=`<div class="dq">${box(r.id,'Your reply, doubt or note for the bot')}<div class="r acts">${mic(r.id)}<button class="btn" data-note-send="${esc(r.id)}">Save</button>${canStart(r)?`<button class="btn gold" data-note-start="${esc(r.id)}">Save &amp; start</button>`:''}</div></div>`;
