@@ -106,7 +106,7 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-04",
-   "sessions": 12,
+   "sessions": 14,
    "orders": 0
   },
   {
@@ -299,7 +299,9 @@
    "code": "m440",
    "name": "TRUGANINA INDIAN GROUP",
    "result": "Pending admin approval",
-   "note": "posted 7 Dec (member)"
+   "note": "posted 7 Dec (member)",
+   "sessions": 2,
+   "orders": 0
   },
   {
    "code": "m442",
@@ -713,6 +715,14 @@
    "groups": 15,
    "sessions": 9,
    "orders": 0
+  },
+  {
+   "date": "2026-12-08",
+   "posts": 0,
+   "groups": 0,
+   "sessions": 2,
+   "orders": 0,
+   "note": "Run had no access to the PC / Chrome, nothing posted"
   }
  ],
  "refreshed_at": "08 Dec 2026, 14:00",
