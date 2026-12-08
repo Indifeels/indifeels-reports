@@ -771,7 +771,7 @@
    "result": "Y",
    "note": "posted 8 Dec",
    "live": "2026-12-08",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0
   },
   {
@@ -1122,7 +1122,7 @@
    "date": "2026-12-08",
    "posts": 0,
    "groups": 0,
-   "sessions": 6,
+   "sessions": 7,
    "orders": 0,
    "note": "Run had no access to the PC / Chrome, nothing posted"
   },
@@ -1130,11 +1130,11 @@
    "date": "2026-12-08",
    "posts": 25,
    "note": "25 posts (24 live, 1 pending); m455 post deleted",
-   "sessions": 6,
+   "sessions": 7,
    "orders": 0
   }
  ],
- "refreshed_at": "08 Dec 2026, 20:00",
+ "refreshed_at": "09 Dec 2026, 04:00",
  "questions": [],
  "more": [
   {
@@ -1302,7 +1302,7 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-06",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0
   },
   {
@@ -1671,8 +1671,8 @@
   "m536": "2026-12-07",
   "m541": "2026-12-07",
   "m552": "2026-12-07",
-  "m510": "2026-12-08",
-  "m517": "2026-12-08",
-  "m520": "2026-12-08"
+  "m510": "2026-12-09",
+  "m517": "2026-12-09",
+  "m520": "2026-12-09"
  }
 }
