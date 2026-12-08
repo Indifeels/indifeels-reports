@@ -5,7 +5,7 @@
   "verified": "2026-12-04"
  },
  "round": 1,
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
@@ -80,7 +80,8 @@
    "code": "m402",
    "name": "Indian community in tarneit",
    "result": "",
-   "note": ""
+   "note": "",
+   "sessions": 0
   },
   {
    "code": "m403",
@@ -106,14 +107,15 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-04",
-   "sessions": 14,
+   "sessions": 15,
    "orders": 0
   },
   {
    "code": "m406",
    "name": "Tarneit Indian Community",
    "result": "Group unavailable",
-   "note": ""
+   "note": "",
+   "sessions": 0
   },
   {
    "code": "m407",
@@ -128,7 +130,8 @@
    "code": "m408",
    "name": "Pakistani & Indian Women Living In Melbourne",
    "result": "Group unavailable",
-   "note": "Needs prices in post"
+   "note": "Needs prices in post",
+   "sessions": 0
   },
   {
    "code": "m409",
@@ -142,7 +145,8 @@
    "code": "m411",
    "name": "Wyndham Council Indian Community Group",
    "result": "Pending admin approval",
-   "note": ""
+   "note": "",
+   "sessions": 0
   },
   {
    "code": "m413",
@@ -165,7 +169,8 @@
    "code": "m415",
    "name": "Indian Community In Woodlea (Aintree & Bonniebrook)",
    "result": "Pending admin approval",
-   "note": ""
+   "note": "",
+   "sessions": 0
   },
   {
    "code": "m416",
@@ -180,7 +185,8 @@
    "code": "m417",
    "name": "Indian Community In Melton",
    "result": "Join requested 4 Dec (private)",
-   "note": "Thu/Fri only"
+   "note": "Thu/Fri only",
+   "sessions": 0
   },
   {
    "code": "m418",
@@ -194,7 +200,8 @@
    "code": "m419",
    "name": "Point Cook Indian Community",
    "result": "Join requested 4 Dec (private)",
-   "note": ""
+   "note": "",
+   "sessions": 0
   },
   {
    "code": "m421",
@@ -236,13 +243,15 @@
    "code": "m429",
    "name": "Pakistanis in Australia!",
    "result": "Group unavailable",
-   "note": ""
+   "note": "",
+   "sessions": 0
   },
   {
    "code": "m430",
    "name": "Indians in Melbourne (Global Indian)",
    "result": "Pending admin approval",
-   "note": "posted 7 Dec (member)"
+   "note": "posted 7 Dec (member)",
+   "sessions": 0
   },
   {
    "code": "m431",
@@ -257,13 +266,15 @@
    "code": "m432",
    "name": "Pakistani Community In Australia",
    "result": "Group unavailable",
-   "note": ""
+   "note": "",
+   "sessions": 0
   },
   {
    "code": "m433",
    "name": "Punjabi Community Melbourne",
    "result": "Pending admin approval",
-   "note": ""
+   "note": "",
+   "sessions": 0
   },
   {
    "code": "m434",
@@ -278,7 +289,8 @@
    "code": "m435",
    "name": "Muslims in Auburn - Sydney Australia",
    "result": "Skipped: link is a Page, not a group",
-   "note": ""
+   "note": "",
+   "sessions": 0
   },
   {
    "code": "m436",
@@ -293,7 +305,8 @@
    "code": "m439",
    "name": "Indian Bazaar In Australia",
    "result": "Pending admin approval",
-   "note": ""
+   "note": "",
+   "sessions": 0
   },
   {
    "code": "m440",
@@ -307,7 +320,8 @@
    "code": "m442",
    "name": "Indians in Wyndham Vale, Werribee, Mambo",
    "result": "Join requested",
-   "note": "private; join requested 7 Dec"
+   "note": "private; join requested 7 Dec",
+   "sessions": 0
   },
   {
    "code": "m444",
@@ -364,8 +378,8 @@
   {
    "code": "m455",
    "name": "Delhi wale in Melbourne",
-   "result": "Y",
-   "note": "posted 7 Dec in error - property group, earlier skipped as not relevant; consider deleting",
+   "result": "Removed",
+   "note": "Not relevant (property group): post deleted 8 Dec",
    "live": "2026-12-07",
    "sessions": 0,
    "orders": 0
@@ -496,13 +510,15 @@
    "code": "m461",
    "name": "Indians In Guildford",
    "result": "",
-   "note": "Post deleted (UK group)"
+   "note": "Post deleted (UK group)",
+   "sessions": 0
   },
   {
    "code": "m475",
    "name": "All Pakistanis In Australia",
    "result": "Pending",
-   "note": "Posted: pending admin approval"
+   "note": "Posted: pending admin approval",
+   "sessions": 0
   },
   {
    "code": "m480",
@@ -516,7 +532,8 @@
    "code": "m481",
    "name": "Gujaratis In Sydney",
    "result": "",
-   "note": "Skipped: Marketplace restriction (buy/sell group)"
+   "note": "Skipped: Marketplace restriction (buy/sell group)",
+   "sessions": 0
   },
   {
    "code": "m482",
@@ -555,66 +572,78 @@
    "code": "m532",
    "name": "Melbourne Desi Group",
    "result": "Pending admin approval",
-   "note": "posted 7 Dec"
+   "note": "posted 7 Dec",
+   "sessions": 0
   },
   {
    "code": "m533",
    "name": "Indians In South East Melbourne",
-   "result": "Skipped: Marketplace restriction"
+   "result": "Skipped: Marketplace restriction",
+   "sessions": 0
   },
   {
    "code": "m488",
    "name": "Gujrati Community in Melbourne",
    "result": "Join requested",
-   "note": "private; join requested 7 Dec"
+   "note": "private; join requested 7 Dec",
+   "sessions": 0
   },
   {
    "code": "m536",
    "name": "Indian Community In South East Melbourne",
    "result": "Join requested",
-   "note": "private; join requested 7 Dec"
+   "note": "private; join requested 7 Dec",
+   "sessions": 0
   },
   {
    "code": "m541",
    "name": "Melbourne Indian Community Group",
    "result": "Join requested",
-   "note": "private; join requested 7 Dec"
+   "note": "private; join requested 7 Dec",
+   "sessions": 0
   },
   {
    "code": "m538",
    "name": "Indian Community Australia",
-   "result": "Skipped: Marketplace restriction"
+   "result": "Skipped: Marketplace restriction",
+   "sessions": 0
   },
   {
    "code": "m531",
    "name": "Melbourne Indian Community",
    "result": "Skipped",
-   "note": "link is a website, not a group"
+   "note": "link is a website, not a group",
+   "sessions": 0
   },
   {
    "code": "m534",
    "name": "Melbourne Indians Official",
-   "result": "Not joined yet (join limit today), join next run"
+   "result": "Not joined yet (join limit today), join next run",
+   "sessions": 0
   },
   {
    "code": "m535",
    "name": "Indian Small Businesses in Melbourne",
-   "result": "Not joined yet (join limit today), join next run"
+   "result": "Not joined yet (join limit today), join next run",
+   "sessions": 0
   },
   {
    "code": "m537",
    "name": "fiji born indians in Melbourne",
-   "result": "Not joined yet (join limit today), join next run"
+   "result": "Not joined yet (join limit today), join next run",
+   "sessions": 0
   },
   {
    "code": "m539",
    "name": "Melbourne West Indian community",
-   "result": "Not joined yet (join limit today), join next run"
+   "result": "Not joined yet (join limit today), join next run",
+   "sessions": 0
   },
   {
    "code": "m540",
    "name": "Indian Community in Australia",
-   "result": "Not joined yet (join limit today), join next run"
+   "result": "Not joined yet (join limit today), join next run",
+   "sessions": 0
   },
   {
    "code": "m545",
@@ -629,7 +658,8 @@
    "code": "m552",
    "name": "Clyde North Indians Victoria",
    "result": "Pending admin approval",
-   "note": "posted 7 Dec (a pending post may also exist from earlier)"
+   "note": "posted 7 Dec (a pending post may also exist from earlier)",
+   "sessions": 0
   },
   {
    "code": "m542",
@@ -642,12 +672,14 @@
   {
    "code": "m543",
    "name": "Indians in Melbourne IIM",
-   "result": "Skipped: Marketplace restriction"
+   "result": "Skipped: Marketplace restriction",
+   "sessions": 0
   },
   {
    "code": "m544",
    "name": "Indians in Melbourne - Official",
-   "result": "Skipped: group paused"
+   "result": "Skipped: group paused",
+   "sessions": 0
   },
   {
    "code": "m546",
@@ -676,7 +708,377 @@
   {
    "code": "m547",
    "name": "Indians In Adelaide (IIAG)",
-   "result": "Not joined yet (join limit today), join next run"
+   "result": "Not joined yet (join limit today), join next run",
+   "sessions": 0
+  },
+  {
+   "code": "m498",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m526",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m555",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m501",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m565",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m507",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 2,
+   "orders": 0
+  },
+  {
+   "code": "m508",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m510",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 1,
+   "orders": 0
+  },
+  {
+   "code": "m512",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m515",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m520",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m523",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m524",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m527",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 1,
+   "orders": 0
+  },
+  {
+   "code": "m529",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m530",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 1,
+   "orders": 0
+  },
+  {
+   "code": "m556",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m559",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m561",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m562",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m563",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m566",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m570",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m569",
+   "name": "",
+   "result": "Y",
+   "note": "posted 8 Dec",
+   "live": "2026-12-08",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m518",
+   "name": "",
+   "result": "Pending admin approval",
+   "note": "posted 8 Dec",
+   "live": null,
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m517",
+   "name": "",
+   "result": "Not posted",
+   "note": "Participation questions required (suburb/postcode)",
+   "live": null,
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m494",
+   "name": "",
+   "result": "Skipped: group paused",
+   "note": "",
+   "live": null,
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m496",
+   "name": "",
+   "result": "Skipped: group paused",
+   "note": "",
+   "live": null,
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m495",
+   "name": "",
+   "result": "Skipped: group paused",
+   "note": "",
+   "live": null,
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m506",
+   "name": "",
+   "result": "Skipped: group paused",
+   "note": "",
+   "live": null,
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m516",
+   "name": "",
+   "result": "Skipped: group paused",
+   "note": "",
+   "live": null,
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m557",
+   "name": "",
+   "result": "Skipped: group paused",
+   "note": "",
+   "live": null,
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m568",
+   "name": "",
+   "result": "Skipped: group paused",
+   "note": "",
+   "live": null,
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m509",
+   "name": "",
+   "result": "Skipped: Marketplace restriction",
+   "note": "",
+   "live": null,
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m485",
+   "name": "",
+   "result": "Pending admin approval",
+   "note": "earlier post exists, not re-posted",
+   "live": null,
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m491",
+   "name": "",
+   "result": "Pending admin approval",
+   "note": "earlier post exists, not re-posted",
+   "live": null,
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m492",
+   "name": "",
+   "result": "Pending admin approval",
+   "note": "earlier post exists, not re-posted",
+   "live": null,
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m497",
+   "name": "",
+   "result": "Pending admin approval",
+   "note": "earlier post exists, not re-posted",
+   "live": null,
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m500",
+   "name": "",
+   "result": "Pending admin approval",
+   "note": "earlier post exists, not re-posted",
+   "live": null,
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m502",
+   "name": "",
+   "result": "Pending admin approval",
+   "note": "earlier post exists, not re-posted",
+   "live": null,
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m499",
+   "name": "",
+   "result": "",
+   "note": "",
+   "live": null,
+   "sessions": 4,
+   "orders": 0
   }
  ],
  "deferred": [
@@ -686,7 +1088,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m548",
+ "next_group": "m571",
  "history": [
   {
    "date": "2026-12-04",
@@ -723,6 +1125,11 @@
    "sessions": 2,
    "orders": 0,
    "note": "Run had no access to the PC / Chrome, nothing posted"
+  },
+  {
+   "date": "2026-12-08",
+   "posts": 25,
+   "note": "25 posts (24 live, 1 pending); m455 post deleted"
   }
  ],
  "refreshed_at": "08 Dec 2026, 14:00",
