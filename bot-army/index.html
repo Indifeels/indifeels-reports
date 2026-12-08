@@ -119,6 +119,19 @@ h2{font-size:24px;margin:4px 0 4px;font-weight:800}
 .dir{border-color:#e8b34166!important}
 .step{display:flex;gap:12px;align-items:center;border-radius:14px;padding:10px 14px;margin-top:8px;box-shadow:none}
 .step i{width:26px;height:26px;border-radius:50%;background:var(--gold);color:#111;font-style:normal;font-weight:800;display:grid;place-items:center;flex:none}
+.sxo{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:14px;margin-top:16px}
+.sxall,.sxgoal,.sx{background:linear-gradient(160deg,#26272e,#16171b);border-radius:20px;box-shadow:inset 0 1px 0 #ffffff14,0 4px 0 #0f1013,0 8px 0 #0a0a0c,0 18px 30px #0009}
+.sxall{display:flex;gap:18px;align-items:center;padding:16px}.sxall b{display:block;font-size:20px}.sxall span{display:inline-block;margin-right:10px;font-weight:800}.sxall em{display:block;font-style:normal;font-size:11px;color:var(--mu);margin-top:6px}
+.sxgoal{padding:16px}.sxgoal small,.sxb small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}.sxgoal>b{display:block;font-size:17px;color:#2ee6a8;margin:2px 0 10px}
+.sxflow,.sxrules{display:flex;flex-wrap:wrap;gap:6px}.sxflow span,.sxrules span{background:#33353e;border-radius:10px;padding:5px 10px;font-size:12px}.sxflow i{font-style:normal;font-weight:800;color:#4da3ff;margin-right:6px}.sxrules{margin-top:8px}.sxrules span{color:#ff9f43}
+.sxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px 14px;margin:20px 0 10px;grid-auto-flow:dense;align-items:start}
+.sx.open{grid-column:1/-1}
+.sxh{width:100%;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px;text-align:center}
+.sxn{font-weight:800;font-size:15px}.sxw{font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sc)}
+.sxs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:44px}.sxs span{background:#33353e;border-radius:10px;padding:4px 8px;font-size:10px;color:var(--mu)}.sxs b{display:block;font-size:14px;color:#fff}
+.sxt{font-size:12px;color:#7cc0ff;font-weight:700}
+.sxb{padding:0 14px 14px}.sxb>div:not(.ln){background:#33353e;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+@media(max-width:700px){.sxo{grid-template-columns:1fr}.sxg{grid-template-columns:1fr 1fr;gap:16px 10px}}
 .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
 .sum>div{border-radius:20px;padding:16px 18px}
 .sum b{display:block;font-size:40px;font-weight:800;line-height:1.1}
@@ -159,7 +172,7 @@ h2{font-size:24px;margin:4px 0 4px;font-weight:800}
 <div class="top">
   <a href="../" class="pill" style="text-decoration:none;color:#fff;border-color:#ffffff33;background:#ffffff14">‹ Reports hub</a>
   <h1>Master Dashboard · Bot Army</h1>
-  <span class="pill">LIVE: SEO + Google Ads</span>
+  <span class="pill">LIVE: SEO + Google Ads + Semrush</span>
   <input id="q" type="search" placeholder="Search bots or tasks…" autocomplete="off">
   <span class="sp"></span>
   <div class="viewas">View as
@@ -187,18 +200,19 @@ const BOTS=[
  {id:'track',owner:'karan',role:'Tracking and Orders',c:'#22d3ee',tags:['Orders','Data'],live:false,active:null,base:[5,5,5,91],spark:[2,1,2,2,3,2,2],src:'Shopify + Nimbata'},
  {id:'social',owner:'mia',role:'Social',c:'#fb923c',tags:['Social','Organic'],live:false,active:null,base:[6,3,2,63],spark:[1,2,1,3,2,2,3],src:'Facebook groups + posts'},
  {id:'gsc',owner:'sam',role:'Search Console',c:'#84cc16',tags:['SEO','Data'],live:true,active:'Reading query changes',base:[11,9,8,85],spark:[3,4,5,5,6,7,8],src:'Google Search Console',hub:true},
- {id:'semrush',owner:'riya',role:'Semrush Strategy',c:'#ff6b35',tags:['SEO','Local','Data'],live:false,active:'Reading open Semrush tab',base:[6,4,3,77],spark:[1,2,2,3,2,3,4],src:'Semrush (via Chrome) + Google Business Profile'},
+ {id:'semrush',owner:'riya',role:'Semrush Strategy',c:'#ff6b35',tags:['SEO','Local','Data'],live:true,active:'Reading open Semrush tab',base:[6,4,3,77],spark:[1,2,2,3,2,3,4],src:'Semrush (via Chrome) + Google Business Profile'},
  {id:'leads',owner:'laila',role:'Lead Radar',c:'#eab308',tags:['Social','Paid'],live:false,active:null,base:[5,3,2,69],spark:[0,1,2,1,2,3,2],src:'Public Facebook posts + Meta lookalikes'},
  {id:'aisha',owner:'aisha',role:'Customer Chat',c:'#38bdf8',tags:['Chat','Orders'],live:true,active:'Answering Instagram DMs',base:[9,7,6,81],spark:[4,5,4,6,7,6,8],src:'Chatwoot: Facebook, Instagram, Shopify'},
  {id:'fbpost',owner:'fiza',role:'Facebook Posting',c:'#e879f9',tags:['Social','Organic'],live:false,active:null,base:[7,6,5,84],spark:[3,3,4,2,4,5,4],src:'Facebook groups sheet + GA4'},
  {id:'igtips',owner:'ira',role:'Instagram Tips',c:'#14b8a6',tags:['SEO','Organic'],live:false,active:null,base:[4,2,1,62],spark:[0,0,1,1,2,1,2],src:'Instagram posts and reels'}
 ];
 /* ---------- LIVE DATA: boards that report to the Director ---------- */
-const LIVE={seo:['Veronica · SEO','veronica','seo'],gads:['Google Ads bot']};
+const LIVE={seo:['Veronica · SEO','veronica','seo'],gads:['Google Ads bot'],semrush:[]};
+let SEM=null;
 let ROWS=[],RUNS=[],WHO='',READY=false,LOADMSG='Loading tasks…';
 const sb=window.supabase.createClient(window.APP_CONFIG.url,window.APP_CONFIG.key,{auth:{persistSession:true,autoRefreshToken:true}});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const boardOf=r=>Object.keys(LIVE).find(k=>LIVE[k].includes(r.bot));
+const boardOf=r=>r.payload&&r.payload.board==='semrush'?'semrush':Object.keys(LIVE).find(k=>LIVE[k].includes(r.bot));
 const DESC={gads:'Watches Google Ads daily, finds wasted spend and tasks to fix it.',seo:'Audits indifeels.com, fixes low-risk SEO issues, queues risky ones for approval.',meta:'Tracks Meta ad sets and flags rising costs and tired creative.',stock:'Spots fast sellers and low stock, drafts restock lists for suppliers.',price:'Checks margin per product after ads and costs, flags low-profit items.',local:'Reads new reviews, drafts replies, keeps the Google profile fresh.',track:'Matches orders to ad sources and checks tracking is healthy.',social:'Plans posts and tests products free on social before paid ads.',gsc:'Reads Search Console and passes rising queries to SEO and Google Ads.',semrush:'Reads your open Semrush, lists pending tasks, asks approval in one line. Also covers Google Business Profile.',leads:'Finds public posts asking for Indian wear in Australia and builds lookalike audiences from group traffic.',aisha:'Answers customers on Facebook, Instagram and the website. Next: comment replies and fixing answer gaps.',fbpost:'Posts approved photos to Facebook groups every day and tracks results by group code.',igtips:'Reads an Instagram account\'s posts and reels, rates the SEO tips, does the easy ones.',dir:'Sees every board and ranks what matters today.'};
 BOTS.forEach(b=>{b.desc=DESC[b.id]});
 const NOTIF={};BOTS.forEach(b=>NOTIF[b.id]={on:b.live,inapp:true,email:false});
@@ -299,7 +313,7 @@ const isOk=r=>['pending','acknowledged'].includes(r.status)&&r.work_state!=='mer
 const isRun=r=>r.status==='approved'&&r.work_state!=='merged';
 const isDone=r=>['applied','failed'].includes(r.status);
 const byRank=(a,b)=>(a.director_rank||999)-(b.director_rank||999);
-const of=id=>ROWS.filter(r=>boardOf(r)===id);
+const of=id=>id==='semrush'?ROWS.filter(r=>r.payload&&r.payload.sem_area):ROWS.filter(r=>boardOf(r)===id);
 const running=()=>ROWS.find(r=>r.status==='approved'&&['start','working'].includes(r.work_state));
 const blocker=r=>{const d=r.depends_on&&ROWS.find(x=>x.id===r.depends_on);return d&&!['applied','seen','rejected','cancelled'].includes(d.status)?d:null};
 const whenTxt=t=>new Date(t).toLocaleString('en-AU',{weekday:'short',hour:'numeric',minute:'2-digit'});
@@ -357,7 +371,7 @@ function lineRow(r,showBoard){
    else acts+=`<button class="btn gold go" data-go-start="${esc(r.id)}" title="Hold to pick a time">▶ Start</button>`;
    acts+=`<button class="btn" data-pick="${esc(r.id)}" aria-label="Schedule start" title="Schedule start">⏰</button>`;
   }
- }else acts=`<span class="note">${r.status==='failed'?'Failed':'Done'}</span>`+(k==='seo'?btn('incomplete','Incomplete'):'');
+ }else acts=`<span class="note">${r.status==='failed'?'Failed':'Done'}</span>`+(k==='seo'||k==='semrush'?btn('incomplete','Incomplete'):'');
  let h=`<div class="ln" style="--bc:${b.c}"><div class="lh"><i>${esc(r.director_rank||'•')}</i>${showBoard?`<span class="bt">${esc(PEOPLE[b.owner].n)} · ${b.role}</span>`:''}<button class="lt" data-open="${esc(r.id)}">${open?'▾':'▸'} ${esc(r.director_line||r.title)}</button>${d.length&&!isDone(r)?`<button class="btn blu" data-open="${esc(r.id)}">${openQ?openQ+' doubt'+(openQ>1?'s':''):'Doubts answered'}</button>`:''}${acts}</div>`;
  if(S.pick===r.id)h+=`<div class="pick"><span class="note">Start at</span><input type="datetime-local" data-time value="${esc(S.when)}"><button class="btn gold" data-sched="${esc(r.id)}">Schedule</button><button class="btn" data-pick="">Close</button></div>`;
  if(!open)return h+'</div>';
@@ -423,7 +437,33 @@ function vProfile(id){
   ${live?tiles(counts(of(id))):''}
   ${run?`<div class="note" style="margin-top:10px">Last run ${esc(new Date(run.ran_at).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))}: ${esc(run.summary)}</div>`:''}
  </div>
+ ${id==='semrush'?semView():''}
  <div class="card" style="margin-top:16px">${live?status()+lists(of(id),false):'<div class="empty">This board is not set up yet, so it sends nothing to the Director.</div>'}</div>`;
+}
+
+const semCol=v=>v==null?'#4da3ff':v>=75?'#2ee6a8':v>=60?'#ffd21f':v>=40?'#ff9f43':'#ff5a5f';
+const semWord=v=>v==null?'Info':v>=75?'Good':v>=60?'Watch':v>=40?'Weak':'Bad';
+const semRing=(v,big,size)=>{const r=size/2-8,C=2*Math.PI*r,c=semCol(v),t=v==null?big:v;return `<svg width="${size}" height="${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="#34363f" stroke-width="10" fill="none"/><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${v==null?C:C*v/100} ${C}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="${c}" font-weight="800" font-size="${String(t).length>3?size/5:size/3.2}">${esc(t)}</text></svg>`};
+function semView(){
+ if(!SEM)return '';
+ const a=SEM.areas||[],sc=a.filter(x=>x.score!=null),all=sc.length?Math.round(sc.reduce((n,x)=>n+x.score,0)/sc.length):null;
+ const sorted=[...a.filter(x=>x.id==='local'),...sc.filter(x=>x.id!=='local').sort((x,y)=>x.score-y.score),...a.filter(x=>x.id!=='local'&&x.score==null)];
+ const n=f=>sc.filter(x=>f(x.score)).length;
+ const tile=x=>{
+  const open=S.open['sem-'+x.id],t=ROWS.filter(r=>r.payload&&r.payload.sem_area===x.id),live=t.filter(r=>isOk(r)||isRun(r)).sort(byRank);
+  const url=/^https:\/\/(www\.semrush\.com|business\.google\.com)\//.test(x.url||'')?x.url:'';
+  return `<div class="sx ${open?'open':''}" style="--sc:${semCol(x.score)}">
+   <button class="sxh" data-toggle="sem-${esc(x.id)}" aria-expanded="${!!open}">
+    <span class="sxn">${esc(x.icon)} ${esc(x.name)}</span>${semRing(x.score,x.big,92)}
+    <span class="sxw">${x.id==='local'?'Priority 1':semWord(x.score)}</span>
+    <span class="sxs">${(x.stats||[]).map(v=>`<span><b>${esc(v[0])}</b>${esc(v[1])}</span>`).join('')}</span>
+    <span class="sxt">${live.length?live.length+' task'+(live.length>1?'s':''):'No tasks'} ${open?'▴':'▾'}</span></button>
+   ${open?`<div class="sxb"><div><small>What it does</small>${esc(x.does)}</div><div><small>How we lift it</small>${esc(x.lift)}</div>${url?`<a class="btn blu" href="${esc(url)}" target="_blank" rel="noopener">Open ↗</a>`:''}${live.map(r=>lineRow(r,false)).join('')}</div>`:''}
+  </div>`;
+ };
+ return `<div class="sxo"><div class="sxall">${semRing(all,'–',120)}<div><b>Overall</b><span style="color:#ff5a5f">${n(v=>v<40)} bad</span><span style="color:#ff9f43">${n(v=>v>=40&&v<60)} weak</span><span style="color:#ffd21f">${n(v=>v>=60&&v<75)} watch</span><span style="color:#2ee6a8">${n(v=>v>=75)} good</span><em>Scores as of ${esc(SEM.at)}</em></div></div>
+  <div class="sxgoal"><small>Strategy</small><b>${esc(SEM.goal)}</b><div class="sxflow">${(SEM.steps||[]).map((v,i)=>`<span><i>${i+1}</i>${esc(v)}</span>`).join('')}</div><div class="sxrules">${(SEM.rules||[]).map(v=>`<span>🔒 ${esc(v)}</span>`).join('')}</div></div></div>
+  <div class="sxg">${sorted.map(tile).join('')}</div>`;
 }
 
 function vDirector(inProfile){
@@ -482,12 +522,13 @@ async function load(){
   if(!session){LOADMSG='Sign in on the <a href="../">Reports hub</a> first, then open Bot Army.';return render()}
   WHO=(session.user.email||'').split('@')[0];
   const names=Object.values(LIVE).flat();
-  const [d,run,ready]=await Promise.all([
+  const [d,run,ready,sem]=await Promise.all([
    sb.from('cc_decisions').select('id,bot,title,why,change_detail,risk,status,result_note,thread,awaiting,payload,updated_at,work_state,director_rank,director_line,director_doubts,start_at,depends_on').in('bot',names).order('created_at',{ascending:false}).limit(300),
    sb.from('cc_bot_runs').select('bot,ran_at,summary').in('bot',names).order('ran_at',{ascending:false}).limit(20),
-   sb.rpc('bot_ready')]);
+   sb.rpc('bot_ready'),
+   sb.from('seo_agent_state').select('value').eq('key','semrush_areas').maybeSingle()]);
   if(d.error)throw d.error;
-  ROWS=d.data||[];RUNS=run.data||[];READY=ready.data===true;
+  ROWS=d.data||[];RUNS=run.data||[];READY=ready.data===true;SEM=sem.data?sem.data.value:null;
   LOADMSG=ROWS.length?'':'No tasks visible for this sign-in. Only admins see the lists.';
  }catch(e){LOADMSG='Could not load: '+esc(e.message)}
  render();

@@ -17,3 +17,6 @@ Only reviews newer than the watermark in `review_check.watermark_reviewer`. Olde
 
 ## Start button
 Bot Army Start calls `bot_start()`; scheduled times are handled by `bot_dispatch()` (pg_cron, every minute). Both fire a Claude API-triggered task using the Vault secrets `routine_fire_url` and `routine_fire_token`. One task runs at a time; `depends_on` blocks until the earlier task is finished. Never commit those values.
+
+## Semrush board (Bot Army > Semrush Strategy)
+Ten area tiles come from `seo_agent_state.semrush_areas` (kept in the database, not this public repo). Tasks are `Veronica · SEO` rows: `payload.sem_area` = tile id, `payload.board='semrush'` for Semrush-only tasks. Refresh scores and `at` on the Monday full run; never invent a score (use null).
