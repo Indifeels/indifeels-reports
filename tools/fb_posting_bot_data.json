@@ -107,7 +107,7 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-04",
-   "sessions": 16,
+   "sessions": 20,
    "orders": 0
   },
   {
@@ -1378,11 +1378,11 @@
    "date": "2026-12-09",
    "posts": 18,
    "note": "18 of 25 (17 live, 1 likely pending); stopped: could not read sheet for next candidates",
-   "sessions": 0,
+   "sessions": 5,
    "orders": 0
   }
  ],
- "refreshed_at": "09 Dec 2026, 16:37",
+ "refreshed_at": "09 Dec 2026, 20:01",
  "questions": [],
  "more": [
   {
@@ -1478,7 +1478,7 @@
    "result": "Y",
    "note": "re-posted 7 Dec (also 6 Dec)",
    "live": "2026-12-07",
-   "sessions": 4,
+   "sessions": 5,
    "orders": 0
   },
   {
