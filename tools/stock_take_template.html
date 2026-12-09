@@ -1518,12 +1518,12 @@ function showChanges(s, at, mark) {
   const lists = {
     sold: rows.filter(r => r.sold).map(r => line(r, '−' + r.sold, ordTxt(r))).join(''),
     added: rows.filter(r => r.added).map(r => line(r, '+' + r.added, E([r.box || 'Added in Shopify', r.by].filter(Boolean).join(' · ')))).join(''),
-    removed: rows.filter(r => r.removed).map(r => line(r, '−' + r.removed, 'No order found (transfer or manual change)' + (r.check ? '<br><b class="n0">Please check</b>' : ''))).join('')
+    removed: rows.filter(r => r.removed).map(r => line(r, '−' + r.removed, 'Sold before this count started (the stock list was out of date), or moved' + (r.check ? '<br><b class="n0">Please check</b>' : ''))).join('')
   };
   const one = entries.length === 1 ? entries[0] : null, ov = document.createElement('div'); ov.className = 'dupov';
   const btn = (k, n, label) => n ? `<button type="button" data-k="${k}" style="flex:1;padding:14px;font-size:16px"><b style="font-size:22px">${n}</b> ${label}</button>` : '';
   ov.innerHTML = `<div><div style="display:flex;align-items:center;gap:8px"><h3 style="margin:0;flex:1">Count updated</h3><button type="button" data-x>Close</button></div>
-    <div class="actions" style="margin:10px 0">${btn('sold', sold, 'sold')}${btn('added', added, 'added')}${btn('removed', removed, 'removed')}</div>
+    <div class="actions" style="margin:10px 0">${btn('sold', sold, 'sold')}${btn('added', added, 'added')}${btn('removed', removed, 'older sales')}</div>
     ${checks ? `<div class="msg bad">${checks} size${checks === 1 ? '' : 's'} partly counted had a sale: please check.</div>` : ''}
     ${one && added ? `<label class="msg" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-ct${one.countThem ? ' checked' : ''}> I will count the added pieces myself</label>` : ''}
     <div data-list></div></div>`;
