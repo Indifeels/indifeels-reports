@@ -608,6 +608,7 @@ const Store = PREVIEW ? {
   takeApply: async (id, counts, outside, vids) => { const a = LS.get('st-demo-takes') || [], s = a.find(x => x.id === id); return {id, code: 'ST-0001', status: s ? s.status || 'open' : 'open', counts: s ? s.counts : {}, outside: s ? s.outside : {}, vids: s ? s.vids : [], members: {}}; },
   takePushed: async () => ({ok: true, by: 'You'}),
   takeResume: async () => window.__demoResume || {ok: true, rows: [], entries: []},
+  takeLive: async () => ({ok: true, q: {}}),
   history: async () => ({}),
   counted: async () => ({}),
   adds: async () => ({}),
@@ -647,6 +648,7 @@ const Store = PREVIEW ? {
   takeApply: (id, counts, outside, vids, drop) => call('takeapply', {id, counts, outside, vids, drop}, 30000),
   takePushed: id => call('takepushed', {id}, 20000),
   takeResume: p => call('takeresume', p, 120000),
+  takeLive: (loc, vids) => call('takelive', {loc, vids}, 90000),
   takeCancel: id => call('takecancel', {id}, 20000),
   history: vids => call('takehistory', {vids}, 30000),
   counted: since => call('takecounted', {since}, 60000),
@@ -1350,14 +1352,14 @@ async function sync(force) {
     if (r.status === 'ended' || r.status === 'cancelled') { tkMsg('This stock take was ' + (r.status === 'ended' ? 'ended' : 'cancelled') + ' on another device.', 'bad'); take = null; saveUi(); takeOpen(); return 'ended'; }
     const before = JSON.stringify([s.counts, s.outside, s.vids.length, s.members]);
     // changes made on this device while the request was in flight stay on top of the merged list
-    const cc = Object.assign({}, r.counts), oo = JSON.parse(JSON.stringify(r.outside || {}));
+    const cc = Object.assign({}, r.counts), oo = {};
     new Set([...Object.keys(s.counts), ...Object.keys(sent.counts)]).forEach(k => { const d = (s.counts[k] || 0) - (sent.counts[k] || 0); if (d) cc[k] = Math.max(0, (cc[k] || 0) + d); });
     new Set([...Object.keys(s.outside), ...Object.keys(sent.outside)]).forEach(k => { const d = ((s.outside[k] || {}).n || 0) - ((sent.outside[k] || {}).n || 0); if (d) { const o = oo[k] || (oo[k] = {pt: (s.outside[k] || {}).pt, t: (s.outside[k] || {}).t, n: 0}); o.n = Math.max(0, (o.n || 0) + d); } });
     const have = new Set(r.vids.map(x => String(x[0])));
     const extra = s.vids.filter(x => !have.has(String(x[0])));
     s.vids = r.vids.filter(x => byVid.has(String(x[0]))).concat(extra);
     s.drops = (s.drops || []).filter(x => !sentDrops.includes(x)); s.dropped = r.dropped || s.dropped || [];
-    s.counts = cc; s.outside = oo; window.__meId = s.meId = r.meId || s.meId; s.members = r.members || {}; s.code = r.code || s.code; s.pushedBy = r.pushedBy;
+    s.counts = cc; s.outside = {}; r.outside = {}; window.__meId = s.meId = r.meId || s.meId; s.members = r.members || {}; s.code = r.code || s.code; s.pushedBy = r.pushedBy;
     s.base = {counts: Object.assign({}, r.counts), outside: JSON.parse(JSON.stringify(r.outside || {})), vids: have};
     s.dirty = JSON.stringify(cc) !== JSON.stringify(r.counts) || JSON.stringify(oo) !== JSON.stringify(r.outside || {}) || extra.length > 0;
     return JSON.stringify([s.counts, s.outside, s.vids.length, s.members]) !== before;
@@ -1461,7 +1463,7 @@ function tally(s) {
   Object.values(s.outside || {}).forEach(o => { extra += o.n; });
   return {e, s: sc, miss, extra};
 }
-$('tkStart').onclick = () => {
+$('tkStart').onclick = async () => {
   const f = setupScope(); if (!f) return;
   if (!f.col) {
     const d = new Date(), nm = 'Open count · ' + d.toLocaleString(undefined, {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'}), loc0 = $('tkLoc').value;
@@ -1470,8 +1472,9 @@ $('tkStart').onclick = () => {
   }
   const loc = $('tkLoc').value, vs = takeVars(f, loc);
   const parts = [f.col]; if (f.size) parts.push('size ' + f.size); if (f.pids && f.pids.length) parts.push(ssDes.label());
+  tkMsg('Reading live stock…'); const live = await liveStart(vs, loc);
   const hasStock = vs.some(v => (v.q[loc] || 0) > 0); if (!hasStock) parts.push('adding stock');
-  begin({id: uid(), mode: hasStock ? 'count' : 'add', name: parts.join(' · '), loc, locName: locName(loc), filters: f, vids: vs.map(v => [v.vid, v.q[loc] || 0]), counts: {}, outside: {}, startedAt: new Date().toISOString(), status: 'open'});
+  begin({id: uid(), mode: hasStock ? 'count' : 'add', name: parts.join(' · '), loc, locName: locName(loc), filters: f, vids: live, counts: {}, outside: {}, startedAt: new Date().toISOString(), status: 'open'});
 };
 /* ---------- catch up: what sold or arrived since this count was last looked at ---------- */
 const quietSync = async () => { for (let i = 0; i < 100 && syncBusy; i++) await new Promise(r => setTimeout(r, 100)); await sync(true); };
@@ -1504,8 +1507,9 @@ async function catchUp(s) {
 }
 /* pop-up: sold and added, with photo, size and order details. at = one update; empty = all of them */
 const seenKey = (s, at) => s.id + ':' + at;
-const unseenAts = s => { const seen = new Set(LS.get('st-seen-adj') || []); return ((s.adjust || {}).entries || []).map(e => e.at).filter(a => !seen.has(seenKey(s, a))); };
-const markSeen = (s, ats) => { const seen = LS.get('st-seen-adj') || []; ats.forEach(a => { if (!seen.includes(seenKey(s, a))) seen.push(seenKey(s, a)); }); LS.set('st-seen-adj', seen.slice(-200)); };
+window.__seenAdj = window.__seenAdj || new Set();
+const unseenAts = s => { const seen = new Set([...(LS.get('st-seen-adj') || []), ...window.__seenAdj]); return ((s.adjust || {}).entries || []).map(e => e.at).filter(a => !seen.has(seenKey(s, a))); };
+const markSeen = (s, ats) => { ats.forEach(a => window.__seenAdj.add(seenKey(s, a))); const seen = LS.get('st-seen-adj') || []; ats.forEach(a => { if (!seen.includes(seenKey(s, a))) seen.push(seenKey(s, a)); }); LS.set('st-seen-adj', seen.slice(-200)); };
 function showChanges(s, at, mark) {
   const want = at ? [].concat(at) : null;
   const entries = ((s.adjust || {}).entries || []).filter(e => !want || want.includes(e.at));
@@ -1548,7 +1552,15 @@ function syncScopeSeg() {
   if (open) document.querySelectorAll('#tkScopeSeg button').forEach(b => b.classList.toggle('on', b.dataset.s === (take.filters.scope || 'variant')));
 }
 $('tkScopeSeg').onclick = e => { const b = e.target.closest('button'); if (!b || !take) return; take.filters.scope = b.dataset.s; take.dirty = true; syncScopeSeg(); tkMsg(b.dataset.s === 'product' ? 'Next scan adds the whole product: you must scan every size of it.' : 'Next scan adds just that variant.', 'ok'); drawTake(); };
+/* a new count starts from TODAY's Shopify stock, not from the report's list (which can be hours or days old) */
+async function liveStart(vs, loc) {
+  try {
+    const r = await Store.takeLive(loc, vs.map(v => v.vid));
+    return vs.map(v => { const n = r.q && r.q[v.vid]; if (n != null) v.q[loc] = n; return [v.vid, n != null ? n : (v.q[loc] || 0)]; });
+  } catch (e) { tkMsg('Could not read live stock, so this count used the report numbers: ' + e.message, 'bad'); return vs.map(v => [v.vid, v.q[loc] || 0]); }
+}
 function begin(s) {
+  s.outside = {};
   take = s; if (take.remote) take.base = snapOf(take); if (!take.mode) take.mode = (take.filters && take.filters.open) || (take.vids || []).some(x => x[1] > 0) ? 'count' : 'add'; take.counts = take.counts || {}; take.outside = take.outside || {}; take.dirty = false;
   { const fl = take.filters || {}; Object.keys(take.outside).forEach(k => { const v = byVid.get(k), o = take.outside[k]; if (v && o && o.n > 0 && inFilter(v, fl)) { take.counts[k] = (take.counts[k] || 0) + o.n; delete take.outside[k]; take.dirty = true; } }); }
   { const fl = take.filters || {}, have = new Set((take.vids || []).map(x => x[0])); take.vids = take.vids || [];
@@ -1588,6 +1600,7 @@ function drawTake(flash) {
   { let cb = $('tkChanges'); if (!cb) { cb = document.createElement('button'); cb.id = 'tkChanges'; cb.type = 'button'; cb.style.margin = '6px 0'; cb.onclick = () => take && showChanges(take); $('tkLast').before(cb); }
     const cr = changeRows(take); cb.hidden = !cr.length; cb.textContent = `Changes: ${cr.reduce((a, r) => a + r.sold, 0)} sold · ${cr.reduce((a, r) => a + r.added, 0)} added`;
     checkSet(take).forEach(vid => document.querySelectorAll('#viewTake .vr[data-vid="' + vid + '"]').forEach(el => { const t = document.createElement('small'); t.className = 'n0'; t.style.cssText = 'display:block;font-weight:800;font-size:11px;line-height:1.2;white-space:normal;overflow:visible'; t.textContent = 'Sold, please check'; (el.firstElementChild || el).appendChild(t); })); }
+  if (!window.__popTimer) window.__popTimer = setTimeout(() => { window.__popTimer = 0; if (take && !document.querySelector('.dupov')) { const u = unseenAts(take); if (u.length && (take.adjust || {}).entries) showChanges(take, u, true); } }, 1500);
   $('tkSave').textContent = take.dirty ? 'Save ●' : 'Saved ✓'; $('tkSave').disabled = !take.dirty;
   if (take.dirty && !window.__autoT) window.__autoT = setTimeout(() => { window.__autoT = 0; if (take && take.dirty && !pushBusy) save(false, true); }, 1500);
   $('tkEnd').classList.toggle('arm', endArmed); $('tkEnd').textContent = endArmed ? `Tap again: end (${L} left, ${X + outN} extra)` : 'End stock take';
@@ -1777,8 +1790,7 @@ function takeScan(code, forced) {
     tkMsg(`${v.pt} · ${v.t}: ${take.counts[v.vid]} of ${ex}${over ? ' · EXTRA' : ''}`, over ? 'bad' : 'ok'); beep(over ? 'warn' : 'ok');
     drawTake(v.vid);
   } else {
-    const o = take.outside[v.vid] || (take.outside[v.vid] = {pt: v.pt, t: v.t, n: 0}); o.n++; take.dirty = true;
-    tkMsg(`${v.pt} · ${v.t} is not in this filter. Added to "outside this filter".`, 'bad'); beep('warn'); drawTake();
+    tkMsg(`${v.pt} · ${v.t} is not in this count. Ignored: nothing was counted or changed.`, 'bad'); beep('warn');
   }
 }
 window.takeScan = takeScan;
@@ -1866,7 +1878,6 @@ function pushItems(s, withZero) {
   const o = new Map();
   (s.vids || []).forEach(([vid]) => { const n = s.counts[vid] || 0; if (n > 0 || withZero) o.set(vid, n); });
   Object.entries(s.counts || {}).forEach(([k, n]) => { if (n > 0) o.set(k, n); });
-  Object.entries(s.outside || {}).forEach(([k, x]) => { if (x && x.n > 0 && /^\d+$/.test(k)) o.set(k, x.n); });
   return [...o].map(([vid, qty]) => ({vid, qty}));
 }
 let pushBusy = false;

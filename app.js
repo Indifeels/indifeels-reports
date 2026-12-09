@@ -2272,6 +2272,11 @@
       const r = rpOk(await sb.rpc("st_apply", { p_id: d.id, p_counts: num(d.counts), p_outside: out, p_vids: vids, p_name: rpText(me.display_name || me.username, 60), p_drop: (Array.isArray(d.drop) ? d.drop : []).slice(0, 2000).map((x) => String(x)).filter((x) => /^\d{1,20}$/.test(x)) }));
       return { dropped: r.dropped || [], meId: me.id, id: r.id, code: r.code, status: r.status, counts: r.counts, outside: r.outside, vids: r.vids, members: r.members, pushedBy: r.pushed_by || "", pushedAt: r.pushed_at || "" };
     },
+    takelive: async (d) => {
+      const { data, error } = await sb.functions.invoke("stock-live", { body: { loc: rpText(d.loc, 30), vids: (Array.isArray(d.vids) ? d.vids : []).slice(0, 5000).map(String) } });
+      if (error || !data?.ok) { let m = data?.error; try { if (!m && error?.context) m = (await error.context.json()).error; } catch (_) {} throw new Error(m || error?.message || "Couldn't read live stock"); }
+      return data;
+    },
     takeresume: async (d) => {
       const body = { action: d.op === "choose" ? "choose" : "apply", id: rpText(d.id, 40), mode: d.mode === "add" ? "add" : "count", at: rpText(d.at, 40), countThem: !!d.countThem, extra: (Array.isArray(d.extra) ? d.extra : []).slice(0, 3000).map(String) };
       const { data, error } = await sb.functions.invoke("stock-take-resume", { body });
