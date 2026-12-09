@@ -198,10 +198,10 @@
   "reason": ""
  },
  "stock-take": {
-  "at": "2026-12-09T14:53+11:00",
-  "code_sha": "a37bab6b366bdc23b8dd1fb7a050a3e96538a575",
+  "at": "2026-12-09T15:04+11:00",
+  "code_sha": "c1e3e0fb260a83e88479305beedc3e223eb5e44a",
   "data_through": null,
-  "last_ok": "2026-12-09T14:53+11:00",
+  "last_ok": "2026-12-09T15:04+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
