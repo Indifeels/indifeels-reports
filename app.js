@@ -384,8 +384,35 @@
       if(Number.isFinite(temp)){const el=$("#home-weather");el.innerHTML=`<small class="weather-city">Melbourne</small><span>${icon} ${Math.round(temp)}°C</span><small class="weather-credit">Weather source</small>`;el.title=`Melbourne forecast · ${label} · Weather data: MET Norway`;el.href="https://www.met.no/en";el.hidden=false;}
     }catch(_){}
   }
+  // Recent shortcuts store report IDs only, scoped to the signed-in user.
+  function recentReportKey() { return "ir-recent-reports:" + me.id; }
+  function recentReportIds() {
+    try {
+      const ids = JSON.parse(localStorage.getItem(recentReportKey()) || "[]");
+      return Array.isArray(ids) ? [...new Set(ids.filter(id => typeof id === "string"))].filter(id => reports.some(r => r.id === id)).slice(0, 5) : [];
+    } catch (_) { return []; }
+  }
+  function rememberReport(id) {
+    if (!me) return;
+    try { localStorage.setItem(recentReportKey(), JSON.stringify([id, ...recentReportIds().filter(x => x !== id)].slice(0, 5))); } catch (_) {}
+  }
+  function renderRecentReports() {
+    let section = $("#recent-reports");
+    if (!section) {
+      section = document.createElement("section");
+      section.id = "recent-reports";
+      section.setAttribute("aria-labelledby", "recent-reports-title");
+      section.style.cssText = "margin:0 0 22px";
+      $("#tiles").before(section);
+    }
+    const recent = recentReportIds().map(id => reports.find(r => r.id === id));
+    section.hidden = !recent.length;
+    section.innerHTML = '<h3 id="recent-reports-title" style="margin:0 0 12px;font-size:18px">Recently used</h3><div style="display:flex;flex-wrap:wrap;gap:10px">' + recent.map(r => `<button type="button" class="btn sm" data-recent-report="${esc(r.id)}" style="min-height:44px;max-width:100%;white-space:normal;text-align:left">${esc(HOME_TITLES[r.id] || r.title)} <span aria-hidden="true">›</span></button>`).join("") + '</div>';
+    section.querySelectorAll("[data-recent-report]").forEach(button => button.addEventListener("click", () => openReport(button.dataset.recentReport)));
+  }
   async function renderHome() {
     const box=$("#tiles");
+    renderRecentReports();
     updateHomeClock();
     loadHomeWeather();
     await loadStatus();
@@ -1434,6 +1461,7 @@
   // ---------- report viewer ----------
   async function openReport(id, full) {
     const r = reports.find((x) => x.id === id); if (!r) return go("home");
+    rememberReport(id);
     if (id === "bot-army") { location.assign(id + "/"); return; } // standalone page, not an encrypted report; same tab so browsers cannot block it
     if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
     try { localStorage.setItem("ir-last-route", id); } catch (_) {}
@@ -2620,4 +2648,5 @@
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   start();
 })();
+
 
