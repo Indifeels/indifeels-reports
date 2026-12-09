@@ -1517,6 +1517,7 @@ function showChanges(s, at, mark) {
   const when = t => new Date(t).toLocaleString('en-AU', {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'});
   const rows = entries.flatMap(e => e.rows || []), sum = k => rows.reduce((a, r) => a + (r[k] || 0), 0);
   const sold = sum('sold'), removed = sum('removed'), added = sum('added'), checks = rows.filter(r => r.check).length;
+  if (!sold && !added && !checks) { if (mark) markSeen(s, entries.map(x => x.at)); return; }
   const line = (r, qty, extra) => { const v = byVid.get(r.vid) || {pt: 'Variant ' + r.vid, t: '', image: ''}; return `<div class="sess"><div class="im" style="width:52px;height:66px;flex:none;border-radius:8px;overflow:hidden">${v.image ? `<img src="${E(v.image)}" alt="" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">` : ''}</div><div class="nm" style="flex:1"><b>${E(v.pt)}</b><span class="tag">${E(v.t)}</span><small>${extra}</small></div><b style="font-size:18px">${qty}</b></div>`; };
   const ordTxt = r => r.orders.map(o => `${E(o.n)} · ${E(when(o.at))} · ${o.pos ? 'in store' : 'online'}${o.unpacked ? ' · <b class="n0">not packed: set it aside</b>' : ''}`).join('<br>') + (r.check ? '<br><b class="n0">Sold, please check</b>' : '');
   const lists = {
@@ -1527,7 +1528,7 @@ function showChanges(s, at, mark) {
   const one = entries.length === 1 ? entries[0] : null, ov = document.createElement('div'); ov.className = 'dupov';
   const btn = (k, n, label) => n ? `<button type="button" data-k="${k}" style="flex:1;padding:14px;font-size:16px"><b style="font-size:22px">${n}</b> ${label}</button>` : '';
   ov.innerHTML = `<div><div style="display:flex;align-items:center;gap:8px"><h3 style="margin:0;flex:1">Count updated</h3><button type="button" data-x>Close</button></div>
-    <div class="actions" style="margin:10px 0">${btn('sold', sold, 'sold')}${btn('added', added, 'added')}${btn('removed', removed, 'older sales')}</div>
+    <div class="actions" style="margin:10px 0">${btn('sold', sold, 'sold')}${btn('added', added, 'added')}</div>
     ${checks ? `<div class="msg bad">${checks} size${checks === 1 ? '' : 's'} partly counted had a sale: please check.</div>` : ''}
     ${one && added ? `<label class="msg" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-ct${one.countThem ? ' checked' : ''}> I will count the added pieces myself</label>` : ''}
     <div data-list></div></div>`;
