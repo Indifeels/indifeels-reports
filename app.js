@@ -401,14 +401,13 @@
     if (!section) {
       section = document.createElement("section");
       section.id = "recent-reports";
-      section.setAttribute("aria-labelledby", "recent-reports-title");
-      section.style.cssText = "margin:0 0 22px";
+      section.setAttribute("aria-label", "Recent reports");
+      section.style.cssText = "margin:0 0 8px";
       $("#tiles").before(section);
     }
     const recent = recentReportIds().map(id => reports.find(r => r.id === id));
-    section.hidden = false;
-    section.innerHTML = '<h3 id="recent-reports-title" style="margin:0 0 12px;font-size:18px">Recently used</h3><div style="display:flex;flex-wrap:wrap;gap:10px">' + recent.map(r => `<button type="button" class="btn sm" data-recent-report="${esc(r.id)}" style="min-height:44px;max-width:100%;white-space:normal;text-align:left">${esc(HOME_TITLES[r.id] || r.title)} <span aria-hidden="true">›</span></button>`).join("") + '</div>';
-    if (!recent.length) section.insertAdjacentHTML("beforeend", '<p style="margin:0;opacity:.7;font-size:14px">Open a report and it will appear here. Your last 5 reports will stay within easy reach.</p>');
+    section.hidden = !recent.length;
+    section.innerHTML = '<div style="display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:thin">' + recent.map(r => `<button type="button" class="btn sm" data-recent-report="${esc(r.id)}" style="flex:0 0 auto;min-height:30px;height:30px;padding:3px 10px;font-size:12px;line-height:20px;white-space:nowrap;border-radius:15px">${esc(HOME_TITLES[r.id] || r.title)}</button>`).join("") + '</div>';
     section.querySelectorAll("[data-recent-report]").forEach(button => button.addEventListener("click", () => openReport(button.dataset.recentReport)));
   }
   async function renderHome() {
