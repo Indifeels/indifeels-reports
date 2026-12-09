@@ -5,7 +5,7 @@
   "verified": "2026-12-04"
  },
  "round": 1,
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
@@ -1079,6 +1079,247 @@
    "live": null,
    "sessions": 4,
    "orders": 0
+  },
+  {
+   "code": "m564",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m572",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m573",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m574",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m576",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m577",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m578",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m579",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m580",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m585",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m586",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m587",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m591",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m592",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m594",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m596",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m598",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 9 Dec",
+   "live": "2026-12-09"
+  },
+  {
+   "code": "m584",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "posted 9 Dec - likely pending admin approval"
+  },
+  {
+   "code": "m528",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Not posted",
+   "note": "Not posted: join questions (free text)"
+  },
+  {
+   "code": "m571",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: Marketplace restriction",
+   "note": "Not posted: Facebook selling restriction"
+  },
+  {
+   "code": "m575",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Group unavailable",
+   "note": "Group unavailable"
+  },
+  {
+   "code": "m582",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Not posted",
+   "note": "Not posted: participation questions (free text)"
+  },
+  {
+   "code": "m588",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Not posted",
+   "note": "Not posted: participation questions (free text)"
+  },
+  {
+   "code": "m590",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Group unavailable",
+   "note": "Group unavailable"
+  },
+  {
+   "code": "m593",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Group unavailable",
+   "note": "Group unavailable"
+  },
+  {
+   "code": "m595",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Not postable (no member access)"
+  },
+  {
+   "code": "m599",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Excluded: UK group"
+  },
+  {
+   "code": "m600",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Excluded: business networking group (B2B)"
   }
  ],
  "deferred": [
@@ -1088,7 +1329,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m571",
+ "next_group": "m601",
  "history": [
   {
    "date": "2026-12-04",
@@ -1131,6 +1372,13 @@
    "posts": 25,
    "note": "25 posts (24 live, 1 pending); m455 post deleted",
    "sessions": 7,
+   "orders": 0
+  },
+  {
+   "date": "2026-12-09",
+   "posts": 18,
+   "note": "18 of 25 (17 live, 1 likely pending); stopped: could not read sheet for next candidates",
+   "sessions": 0,
    "orders": 0
   }
  ],
