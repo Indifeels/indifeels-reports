@@ -605,6 +605,7 @@ const Store = PREVIEW ? {
   takeSave: async s => { const a = (LS.get('st-demo-takes') || []).filter(x => x.id !== s.id); a.unshift(Object.assign({}, s, {updated: new Date().toISOString()})); LS.set('st-demo-takes', a.slice(0, 30)); return {ok: true}; },
   takeApply: async (id, counts, outside, vids) => { const a = LS.get('st-demo-takes') || [], s = a.find(x => x.id === id); return {id, code: 'ST-0001', status: s ? s.status || 'open' : 'open', counts: s ? s.counts : {}, outside: s ? s.outside : {}, vids: s ? s.vids : [], members: {}}; },
   takePushed: async () => ({ok: true, by: 'You'}),
+  takeResume: async () => window.__demoResume || {ok: true, rows: [], entries: []},
   history: async () => ({}),
   counted: async () => ({}),
   adds: async () => ({}),
@@ -643,6 +644,7 @@ const Store = PREVIEW ? {
   takeEnd: s => call('takeend', {session: s}),
   takeApply: (id, counts, outside, vids, drop) => call('takeapply', {id, counts, outside, vids, drop}, 30000),
   takePushed: id => call('takepushed', {id}, 20000),
+  takeResume: p => call('takeresume', p, 120000),
   takeCancel: id => call('takecancel', {id}, 20000),
   history: vids => call('takehistory', {vids}, 30000),
   counted: since => call('takecounted', {since}, 60000),
@@ -1469,6 +1471,70 @@ $('tkStart').onclick = () => {
   const hasStock = vs.some(v => (v.q[loc] || 0) > 0); if (!hasStock) parts.push('adding stock');
   begin({id: uid(), mode: hasStock ? 'count' : 'add', name: parts.join(' · '), loc, locName: locName(loc), filters: f, vids: vs.map(v => [v.vid, v.q[loc] || 0]), counts: {}, outside: {}, startedAt: new Date().toISOString(), status: 'open'});
 };
+/* ---------- catch up: what sold or arrived since this count was last looked at ---------- */
+const quietSync = async () => { for (let i = 0; i < 100 && syncBusy; i++) await new Promise(r => setTimeout(r, 100)); await sync(true); };
+const changeRows = s => ((s.adjust || {}).entries || []).flatMap(e => e.rows || []);
+const checkSet = s => new Set(changeRows(s).filter(r => r.check).map(r => r.vid));
+/* brings a count up to date; returns the new changes, or throws */
+async function adjustTake(s) {
+  const have = new Set((s.vids || []).map(x => String(x[0]))), fl = s.filters || {};
+  const extra = fl.col ? scopeVars(fl).map(v => v.vid).filter(v => !have.has(v) && !(s.dropped || []).includes(v)) : [];
+  const mode = s.mode || (fl.open || (s.vids || []).some(x => x[1] > 0) ? 'count' : 'add');
+  const r = await Store.takeResume({op: 'apply', id: s.id, mode, extra});
+  s.adjust = {at: r.at || (s.adjust || {}).at, entries: r.entries || []};
+  return r;
+}
+async function catchUp(s) {
+  if (!s || s.mode === 'add' || s.pushedAt) { try { await quietSync(); if (take === s) drawTake(); } catch (e) {} return; }
+  tkMsg('Checking what sold or was added since you last counted…');
+  try {
+    await quietSync();
+    if (take !== s) return;
+    const r = await adjustTake(s);
+    if (take !== s) return;
+    await quietSync(); if (take !== s) return;
+    drawTake();
+    if (r.rows && r.rows.length) { tkMsg('Count updated. Tap "Changes" to see the list again.', 'ok'); showChanges(s, r.at); }
+    else tkMsg('Nothing sold or added since last time. Scan a barcode to count it.', 'ok');
+  } catch (e) { if (take === s) { tkMsg('Could not check sales and added stock: ' + e.message + ' Do not push yet. Pause and Resume to try again.', 'bad'); drawTake(); } }
+}
+/* pop-up: sold and added, with photo, size and order details. at = one update; empty = all of them */
+function showChanges(s, at) {
+  const entries = ((s.adjust || {}).entries || []).filter(e => !at || e.at === at);
+  if (!entries.length) return;
+  const when = t => new Date(t).toLocaleString('en-AU', {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'});
+  const rows = entries.flatMap(e => e.rows || []), sum = k => rows.reduce((a, r) => a + (r[k] || 0), 0);
+  const sold = sum('sold'), removed = sum('removed'), added = sum('added'), checks = rows.filter(r => r.check).length;
+  const line = (r, qty, extra) => { const v = byVid.get(r.vid) || {pt: 'Variant ' + r.vid, t: '', image: ''}; return `<div class="sess"><div class="im" style="width:52px;height:66px;flex:none;border-radius:8px;overflow:hidden">${v.image ? `<img src="${E(v.image)}" alt="" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">` : ''}</div><div class="nm" style="flex:1"><b>${E(v.pt)}</b><span class="tag">${E(v.t)}</span><small>${extra}</small></div><b style="font-size:18px">${qty}</b></div>`; };
+  const ordTxt = r => r.orders.map(o => `${E(o.n)} · ${E(when(o.at))} · ${o.pos ? 'in store' : 'online'}${o.unpacked ? ' · <b class="n0">not packed: set it aside</b>' : ''}`).join('<br>') + (r.check ? '<br><b class="n0">Sold, please check</b>' : '');
+  const lists = {
+    sold: rows.filter(r => r.sold).map(r => line(r, '−' + r.sold, ordTxt(r))).join(''),
+    added: rows.filter(r => r.added).map(r => line(r, '+' + r.added, E([r.box || 'Added in Shopify', r.by].filter(Boolean).join(' · ')))).join(''),
+    removed: rows.filter(r => r.removed).map(r => line(r, '−' + r.removed, 'No order found (transfer or manual change)' + (r.check ? '<br><b class="n0">Please check</b>' : ''))).join('')
+  };
+  const one = at ? entries[0] : null, ov = document.createElement('div'); ov.className = 'dupov';
+  const btn = (k, n, label) => n ? `<button type="button" data-k="${k}" style="flex:1;padding:14px;font-size:16px"><b style="font-size:22px">${n}</b> ${label}</button>` : '';
+  ov.innerHTML = `<div><div style="display:flex;align-items:center;gap:8px"><h3 style="margin:0;flex:1">Count updated</h3><button type="button" data-x>Close</button></div>
+    <div class="actions" style="margin:10px 0">${btn('sold', sold, 'sold')}${btn('added', added, 'added')}${btn('removed', removed, 'removed')}</div>
+    ${checks ? `<div class="msg bad">${checks} size${checks === 1 ? '' : 's'} partly counted had a sale: please check.</div>` : ''}
+    ${one && added ? `<label class="msg" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-ct${one.countThem ? ' checked' : ''}> I will count the added pieces myself</label>` : ''}
+    <div data-list></div></div>`;
+  let open = '';
+  ov.onclick = e => {
+    if (e.target === ov || e.target.closest('[data-x]')) { ov.remove(); return; }
+    const b = e.target.closest('[data-k]'); if (!b) return;
+    open = open === b.dataset.k ? '' : b.dataset.k; ov.querySelector('[data-list]').innerHTML = open ? lists[open] : '';
+  };
+  ov.onchange = async e => {
+    const c = e.target.closest('[data-ct]'); if (!c) return;
+    c.disabled = true;
+    try { await quietSync(); await Store.takeResume({op: 'choose', id: s.id, at: one.at, countThem: c.checked}); one.countThem = c.checked; await quietSync(); if (take === s) drawTake(); }
+    catch (err) { c.checked = !c.checked; tkMsg('Could not change that: ' + err.message, 'bad'); }
+    c.disabled = false;
+  };
+  document.body.appendChild(ov);
+}
+
 function syncScopeSeg() {
   const open = !!(take && take.filters && take.filters.open); $('tkScopeSeg').hidden = !open;
   if (open) document.querySelectorAll('#tkScopeSeg button').forEach(b => b.classList.toggle('on', b.dataset.s === (take.filters.scope || 'variant')));
@@ -1483,7 +1549,7 @@ function begin(s) {
   $('tkSetup').hidden = true; $('tkResult').hidden = true; $('tkRun').hidden = false; $('pushBox').hidden = true;
   $('tkTitle').textContent = s.name; $('tkSub').textContent = 'Counting at ' + s.locName;
   document.querySelectorAll('#tkSeg button').forEach(b => b.classList.toggle('on', b.dataset.f === 'all'));
-  tkMsg('Scan a barcode to count it.'); drawTake(); saveUi(); if (take.remote) sync().then(c => { if (c && take) drawTake(); }); setTimeout(() => { try { $('tkIn').focus(); } catch (e) {} }, 50);
+  tkMsg('Scan a barcode to count it.'); drawTake(); saveUi(); if (take.remote) catchUp(take); setTimeout(() => { try { $('tkIn').focus(); } catch (e) {} }, 50);
 }
 const expMap = () => new Map(take.vids);
 function status(e, c) { return c > e ? 'extra' : e === 0 ? 'zero' : c === 0 ? 'red' : c < e ? 'blue' : 'green'; }
@@ -1511,6 +1577,9 @@ function drawTake(flash) {
   $('tkOutBox').hidden = !out.length;
   $('tkOut').innerHTML = out.map(([k, o]) => `<div class="sess out" data-ov="${E(k)}"><div class="nm"><b>${E(o.pt)}</b><span class="tag">${E(o.t)}</span><small class="bad">Outside your filter</small></div><div class="stp"><button data-od="-1">−</button><b>${o.n}</b><button data-od="1">+</button></div></div>`).join('');
   { const o = liveOthers(take); $('tkTitle').textContent = (take.code ? take.code + ' · ' : '') + take.name; $('tkSub').textContent = 'Counting at ' + take.locName + (o.length ? ' · with ' + o.join(', ') : ''); }
+  { let cb = $('tkChanges'); if (!cb) { cb = document.createElement('button'); cb.id = 'tkChanges'; cb.type = 'button'; cb.style.margin = '6px 0'; cb.onclick = () => take && showChanges(take); $('tkLast').before(cb); }
+    const cr = changeRows(take); cb.hidden = !cr.length; cb.textContent = `Changes: ${cr.reduce((a, r) => a + r.sold, 0)} sold · ${cr.reduce((a, r) => a + r.added, 0)} added`;
+    checkSet(take).forEach(vid => document.querySelectorAll('#viewTake .vr[data-vid="' + vid + '"]').forEach(el => { const t = document.createElement('small'); t.className = 'n0'; t.style.cssText = 'display:block;font-weight:800;font-size:11px;line-height:1.2;white-space:normal;overflow:visible'; t.textContent = 'Sold, please check'; (el.firstElementChild || el).appendChild(t); })); }
   $('tkSave').textContent = take.dirty ? 'Save ●' : 'Saved ✓'; $('tkSave').disabled = !take.dirty;
   if (take.dirty && !window.__autoT) window.__autoT = setTimeout(() => { window.__autoT = 0; if (take && take.dirty && !pushBusy) save(false, true); }, 1500);
   $('tkEnd').classList.toggle('arm', endArmed); $('tkEnd').textContent = endArmed ? `Tap again: end (${L} left, ${X + outN} extra)` : 'End stock take';
@@ -1787,6 +1856,16 @@ async function openPush(s, box, keepZero) {
   const head = '<b>Push counts to the website</b>';
   if (!items.length) { box.innerHTML = head + '<div class="pm">Nothing scanned yet.</div>'; return; }
   box.innerHTML = head + '<div class="pm">Checking current stock…</div>';
+  if (s.id && s.mode !== 'add' && !s.pushedAt) {
+    try {
+      if (take === s) await quietSync();
+      const a = await adjustTake(s);
+      if (take === s) { await quietSync(); drawTake(); }
+      else { const f = (await Store.takeList()).find(x => x.id === s.id); if (f) { s.vids = f.vids; s.counts = f.counts; items.length = 0; items.push(...pushItems(s, withZero)); } }
+      if (take === s) { items.length = 0; items.push(...pushItems(s, withZero)); }
+      if (a.rows && a.rows.length) showChanges(s, a.at);
+    } catch (e) { box.innerHTML = head + '<div class="pm bad">Could not check sales and added stock, so push is stopped: ' + E(e.message) + '</div>'; return; }
+  }
   let r;
   try { r = await Store.takePush(s.loc, items, true, s.mode); } catch (e) { box.innerHTML = head + '<div class="pm bad">Could not check: ' + E(e.message) + '</div>'; return; }
   if (!r || r.error) { box.innerHTML = head + '<div class="pm bad">' + E((r && r.error) || 'Could not check') + '</div>'; return; }

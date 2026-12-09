@@ -2070,7 +2070,7 @@
   });
 
   const stJson = (v, max) => { const t = JSON.stringify(v == null ? null : v); if (t && t.length > max) throw new Error("Too much data to save"); return v == null ? null : v; };
-  const stRow = (r) => ({ dropped: r.dropped || [], cancelledBy: r.cancelled_by || "", meId: me.id, id: r.id, code: r.code || "", members: r.members || {}, pushedBy: r.pushed_by || "", pushedAt: r.pushed_at || "", name: r.name, loc: r.loc, locName: r.loc_name, status: r.status, filters: r.filters, vids: r.vids, counts: r.counts, outside: r.outside, summary: r.summary, startedAt: r.started_at, endedAt: r.ended_at, updated: r.updated_at });
+  const stRow = (r) => ({ adjust: r.adjust || {}, dropped: r.dropped || [], cancelledBy: r.cancelled_by || "", meId: me.id, id: r.id, code: r.code || "", members: r.members || {}, pushedBy: r.pushed_by || "", pushedAt: r.pushed_at || "", name: r.name, loc: r.loc, locName: r.loc_name, status: r.status, filters: r.filters, vids: r.vids, counts: r.counts, outside: r.outside, summary: r.summary, startedAt: r.started_at, endedAt: r.ended_at, updated: r.updated_at });
   async function stSave(sess, ended) {
     const x = sess || {};
     if (!/^[A-Za-z0-9_-]{4,40}$/.test(String(x.id || ""))) throw new Error("Bad stock take id");
@@ -2232,7 +2232,7 @@
     bulklookup: async (d) => rpStockCall({ action: "lookup", code: rpText(d.code, 40), from: rpText(d.from, 40), to: rpText(d.to, 40) }, "Couldn't look up the barcode"),
     bulktransfer: async (d) => rpStockCall({ action: "transfer", from: rpText(d.from, 40), to: rpText(d.to, 40), items: (Array.isArray(d.items) ? d.items : []).slice(0, 500).map((i) => ({ vid: rpText(i && i.vid, 20), qty: Math.trunc(Number(i && i.qty) || 0) })) }, "Couldn't finalize the transfer"),
     takepush: async (d) => rpStockCall({ action: "setcounts", loc: rpText(d.loc, 40), dry: !!d.dry, mode: d.mode === "add" ? "add" : "set", items: (Array.isArray(d.items) ? d.items : []).slice(0, 2500).map((i) => ({ vid: rpText(i && i.vid, 20), qty: Math.trunc(Number(i && i.qty) || 0) })) }, "Couldn't push to the website"),
-    takelist: async () => (rpOk(await sb.from("stock_takes").select("id,code,members,pushed_by,pushed_at,cancelled_by,dropped,name,loc,loc_name,status,filters,vids,counts,outside,summary,started_at,ended_at,updated_at").order("updated_at", { ascending: false }).limit(40)) || []).map(stRow),
+    takelist: async () => (rpOk(await sb.from("stock_takes").select("id,code,members,pushed_by,pushed_at,cancelled_by,dropped,name,loc,loc_name,status,filters,vids,counts,outside,summary,adjust,started_at,ended_at,updated_at").order("updated_at", { ascending: false }).limit(40)) || []).map(stRow),
     takehistory: async (d) => {
       const want = (Array.isArray(d.vids) ? d.vids : []).map(String).filter((x) => /^\d{1,20}$/.test(x)).slice(0, 200);
       const rows = rpOk(await sb.from("stock_takes").select("id,code,name,loc_name,status,vids,counts,pushed_at,pushed_by,ended_at,updated_at,cancelled_by").neq("status", "open").neq("status", "cancelled").order("updated_at", { ascending: false }).limit(80)) || [];
@@ -2271,6 +2271,12 @@
       const vids = (Array.isArray(d.vids) ? d.vids : []).slice(0, 5000).filter((x) => Array.isArray(x) && /^\d{1,20}$/.test(String(x[0]))).map((x) => [String(x[0]), Math.max(0, Math.trunc(Number(x[1])) || 0)]);
       const r = rpOk(await sb.rpc("st_apply", { p_id: d.id, p_counts: num(d.counts), p_outside: out, p_vids: vids, p_name: rpText(me.display_name || me.username, 60), p_drop: (Array.isArray(d.drop) ? d.drop : []).slice(0, 2000).map((x) => String(x)).filter((x) => /^\d{1,20}$/.test(x)) }));
       return { dropped: r.dropped || [], meId: me.id, id: r.id, code: r.code, status: r.status, counts: r.counts, outside: r.outside, vids: r.vids, members: r.members, pushedBy: r.pushed_by || "", pushedAt: r.pushed_at || "" };
+    },
+    takeresume: async (d) => {
+      const body = { action: d.op === "choose" ? "choose" : "apply", id: rpText(d.id, 40), mode: d.mode === "add" ? "add" : "count", at: rpText(d.at, 40), countThem: !!d.countThem, extra: (Array.isArray(d.extra) ? d.extra : []).slice(0, 3000).map(String) };
+      const { data, error } = await sb.functions.invoke("stock-take-resume", { body });
+      if (error || !data?.ok) { let m = data?.error; try { if (!m && error?.context) m = (await error.context.json()).error; } catch (_) {} throw new Error(m || error?.message || "Couldn't check what changed"); }
+      return data;
     },
     takecancel: async (d) => { if (!/^[A-Za-z0-9_-]{4,40}$/.test(String(d.id || ""))) throw new Error("Bad stock take id"); rpOk(await sb.rpc("st_cancel", { p_id: d.id, p_name: rpText(me.display_name || me.username, 60) })); return { ok: true }; },
     takepushed: async (d) => { if (!/^[A-Za-z0-9_-]{4,40}$/.test(String(d.id || ""))) throw new Error("Bad stock take id"); rpOk(await sb.rpc("st_pushed", { p_id: d.id, p_name: rpText(me.display_name || me.username, 60) })); return { ok: true, by: me.display_name || me.username }; },
