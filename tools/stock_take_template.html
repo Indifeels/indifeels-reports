@@ -83,13 +83,15 @@ select,input[type=text],input[type=date],input[type=time],.ssb{background:var(--
 .bar .bh{display:flex;align-items:center;gap:8px}.bar .bh button{padding:5px 10px;font-size:13px;flex:none}
 .bar .nums{gap:4px;margin-top:4px}.bar .nums div{padding:2px 4px}.bar .nums b{font-size:16px}.bar .nums span{font-size:9.5px}.bar .pb{margin-top:4px;height:6px}
 #tkLast{position:sticky;top:var(--barh,0px);z-index:25}
+#tkLast.mini .vlist{display:none}#tkLast.mini .ph .im{width:40px;height:52px}#tkLast.mini .ph b{font-size:14px}#tkLast.mini .pc{margin-bottom:4px}
+.bar.mini .sub,.bar.mini .pb,.bar.mini .msg,.bar.mini #tkScopeSeg,.bar.mini .nums{display:none}.bar.mini .scan{margin-top:6px!important}
 #tkLast .pc{margin:0 0 8px;border:2px solid var(--blue);box-shadow:0 8px 18px #0007}
 #tkLast .ph .im{width:92px;height:122px;border-radius:12px}#tkLast .ph b{font-size:17px}
 .vlist{position:relative;max-height:34vh;overflow:auto}
 .vr.last{outline:3px solid #ffd33d;outline-offset:-3px;background:var(--info-bg)}
 .vr.last .vt::before{content:'LAST';background:#ffd33d;color:#1a1400;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;margin-right:8px;vertical-align:middle}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 6px}
-.nums div{border-radius:10px;padding:5px 4px;text-align:center;background:var(--grey-bg)}
+.nums div{border-radius:10px;padding:5px 4px;text-align:center;background:var(--grey-bg)}.nums div[data-f]{cursor:pointer;border:1px solid var(--border)}.nums div.sel{outline:2px solid var(--blue);background:var(--info-bg)}
 .nums b{display:block;font-size:20px;line-height:1.15}.nums span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
 .nums .e b{color:var(--info)}.nums .l b{color:var(--red)}.nums .x b{color:var(--orange)}.nums .s b{color:var(--green)}
 .pb{height:8px;border-radius:99px;background:var(--grey-bg);overflow:hidden;display:flex}.pb i{display:block;height:100%}
@@ -374,8 +376,8 @@ select,input[type=text],input[type=date],input[type=time],.ssb{background:var(--
 
     <div id="tkRun" hidden>
       <div class="bar">
-        <div class="bh"><div style="flex:1;min-width:0"><h2 id="tkTitle"></h2><div class="sub" id="tkSub"></div></div><button type="button" id="tkMoreB">Actions ▾</button></div>
-        <div class="nums"><div class="e"><b id="nE">0</b><span>Stock</span></div><div class="s"><b id="nS">0</b><span>Scanned</span></div><div class="l"><b id="nL">0</b><span>Remaining</span></div><div class="x"><b id="nX">0</b><span>Extra</span></div></div>
+        <div class="bh"><div style="flex:1;min-width:0"><h2 id="tkTitle"></h2><div class="sub" id="tkSub"></div></div><button type="button" id="tkBarTog" title="Hide or show the top numbers">▴</button><button type="button" id="tkMoreB">Actions ▾</button></div>
+        <div class="nums"><div class="e" data-f="all"><b id="nE">0</b><span>Stock</span></div><div class="s" data-f="scanned"><b id="nS">0</b><span>Scanned</span></div><div class="l" data-f="left"><b id="nL">0</b><span>Remaining</span></div><div class="x" data-f="extra"><b id="nX">0</b><span>Extra</span></div></div>
         <div class="pb"><i class="g" id="pbG"></i><i class="o" id="pbO"></i></div>
         <div class="scan" style="margin-top:10px"><input id="tkIn" type="text" inputmode="numeric" autocomplete="off" placeholder="Scan or type barcode, then Enter"><button id="tkAdd">Add</button><button id="tkCam" type="button" title="Scan with camera">📷</button></div>
         <div class="seg" id="tkScopeSeg" hidden style="margin:8px 0 0"><button type="button" data-s="variant" class="on">Count this variant</button><button type="button" data-s="product">Count whole product</button></div>
@@ -385,7 +387,7 @@ select,input[type=text],input[type=date],input[type=time],.ssb{background:var(--
         <div class="pushbox" id="pushBox" hidden></div>
       </div>
       <div id="tkLast"></div>
-      <div class="seg" id="tkSeg"><button data-f="all" class="on">All</button><button data-f="left">Remaining</button><button data-f="done">Done</button><button data-f="extra">Extra</button></div>
+      <div class="seg" id="tkSeg"><button data-f="all" class="on">All</button><button data-f="scanned">Scanned</button><button data-f="left">Remaining</button><button data-f="done">Done</button><button data-f="extra">Extra</button></div>
       <div id="tkList" class="cards"></div>
       <div class="bk" id="tkOutBox" hidden><h3>Scanned but outside this filter</h3><div id="tkOut"></div></div>
     </div>
@@ -690,7 +692,7 @@ async function applyUi(ui) {
     try {
       await takeOpen();
       const s = (window.__takes || []).find(x => x.id === ui.take && x.status !== 'ended' && x.status !== 'cancelled');
-      if (s) { const c0 = JSON.parse(JSON.stringify(s)); c0.remote = true; begin(c0); if (['all', 'left', 'done', 'extra'].includes(ui.filt)) { filt = ui.filt; document.querySelectorAll('#tkSeg button').forEach(b => b.classList.toggle('on', b.dataset.f === filt)); drawTake(); saveUi(); } }
+      if (s) { const c0 = JSON.parse(JSON.stringify(s)); c0.remote = true; begin(c0); if (['all', 'scanned', 'left', 'done', 'extra'].includes(ui.filt)) { filt = ui.filt; document.querySelectorAll('#tkSeg button').forEach(b => b.classList.toggle('on', b.dataset.f === filt)); drawTake(); saveUi(); } }
     } catch (e) {}
   }
   uiLock = false; saveUi();
@@ -1481,6 +1483,7 @@ async function adjustTake(s) {
   const extra = fl.col ? scopeVars(fl).map(v => v.vid).filter(v => !have.has(v) && !(s.dropped || []).includes(v)) : [];
   const mode = s.mode || (fl.open || (s.vids || []).some(x => x[1] > 0) ? 'count' : 'add');
   const r = await Store.takeResume({op: 'apply', id: s.id, mode, extra});
+  if (r.busy) { try { const f = (await Store.takeList()).find(x => x.id === s.id); if (f && f.adjust) { s.adjust = f.adjust; return r; } } catch (e) {} }
   s.adjust = {at: r.at || (s.adjust || {}).at, entries: r.entries || []};
   return r;
 }
@@ -1494,13 +1497,18 @@ async function catchUp(s) {
     if (take !== s) return;
     await quietSync(); if (take !== s) return;
     drawTake();
-    if (r.rows && r.rows.length) { tkMsg('Count updated. Tap "Changes" to see the list again.', 'ok'); showChanges(s, r.at); }
-    else tkMsg('Nothing sold or added since last time. Scan a barcode to count it.', 'ok');
+    const unseen = unseenAts(s);
+    if (unseen.length) { tkMsg('Count updated. Tap "Changes" to see the list again.', 'ok'); showChanges(s, unseen, true); }
+    else tkMsg('Nothing new sold or added. Scan a barcode to count it.', 'ok');
   } catch (e) { if (take === s) { tkMsg('Could not check sales and added stock: ' + e.message + ' Do not push yet. Pause and Resume to try again.', 'bad'); drawTake(); } }
 }
 /* pop-up: sold and added, with photo, size and order details. at = one update; empty = all of them */
-function showChanges(s, at) {
-  const entries = ((s.adjust || {}).entries || []).filter(e => !at || e.at === at);
+const seenKey = (s, at) => s.id + ':' + at;
+const unseenAts = s => { const seen = new Set(LS.get('st-seen-adj') || []); return ((s.adjust || {}).entries || []).map(e => e.at).filter(a => !seen.has(seenKey(s, a))); };
+const markSeen = (s, ats) => { const seen = LS.get('st-seen-adj') || []; ats.forEach(a => { if (!seen.includes(seenKey(s, a))) seen.push(seenKey(s, a)); }); LS.set('st-seen-adj', seen.slice(-200)); };
+function showChanges(s, at, mark) {
+  const want = at ? [].concat(at) : null;
+  const entries = ((s.adjust || {}).entries || []).filter(e => !want || want.includes(e.at));
   if (!entries.length) return;
   const when = t => new Date(t).toLocaleString('en-AU', {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'});
   const rows = entries.flatMap(e => e.rows || []), sum = k => rows.reduce((a, r) => a + (r[k] || 0), 0);
@@ -1512,7 +1520,7 @@ function showChanges(s, at) {
     added: rows.filter(r => r.added).map(r => line(r, '+' + r.added, E([r.box || 'Added in Shopify', r.by].filter(Boolean).join(' · ')))).join(''),
     removed: rows.filter(r => r.removed).map(r => line(r, '−' + r.removed, 'No order found (transfer or manual change)' + (r.check ? '<br><b class="n0">Please check</b>' : ''))).join('')
   };
-  const one = at ? entries[0] : null, ov = document.createElement('div'); ov.className = 'dupov';
+  const one = entries.length === 1 ? entries[0] : null, ov = document.createElement('div'); ov.className = 'dupov';
   const btn = (k, n, label) => n ? `<button type="button" data-k="${k}" style="flex:1;padding:14px;font-size:16px"><b style="font-size:22px">${n}</b> ${label}</button>` : '';
   ov.innerHTML = `<div><div style="display:flex;align-items:center;gap:8px"><h3 style="margin:0;flex:1">Count updated</h3><button type="button" data-x>Close</button></div>
     <div class="actions" style="margin:10px 0">${btn('sold', sold, 'sold')}${btn('added', added, 'added')}${btn('removed', removed, 'removed')}</div>
@@ -1521,7 +1529,7 @@ function showChanges(s, at) {
     <div data-list></div></div>`;
   let open = '';
   ov.onclick = e => {
-    if (e.target === ov || e.target.closest('[data-x]')) { ov.remove(); return; }
+    if (e.target === ov || e.target.closest('[data-x]')) { if (mark) markSeen(s, entries.map(x => x.at)); ov.remove(); return; }
     const b = e.target.closest('[data-k]'); if (!b) return;
     open = open === b.dataset.k ? '' : b.dataset.k; ov.querySelector('[data-list]').innerHTML = open ? lists[open] : '';
   };
@@ -1563,12 +1571,12 @@ function drawTake(flash) {
   $('nE').textContent = E_; $('nS').textContent = S + outN; $('nL').textContent = L; $('nX').textContent = X + outN;
   const tot = Math.max(E_ + X, 1); $('pbG').style.width = (ok / tot * 100) + '%'; $('pbO').style.width = (X / tot * 100) + '%';
   const groups = new Map();
-  [...ids].map(k => byVid.get(k)).filter(Boolean).forEach(v => { const ex = em.get(v.vid) || 0, n = c[v.vid] || 0, st = status(ex, n); if (filt === 'left' && !(st === 'red' || st === 'blue')) return; if (filt === 'done' && st !== 'green') return; if (filt === 'extra' && st !== 'extra') return; if (!groups.has(v.pid)) groups.set(v.pid, []); groups.get(v.pid).push({v, ex, n, st}); });
+  [...ids].map(k => byVid.get(k)).filter(Boolean).forEach(v => { const ex = em.get(v.vid) || 0, n = c[v.vid] || 0, st = status(ex, n); if (filt === 'scanned' && n <= 0) return; if (filt === 'left' && !(st === 'red' || st === 'blue')) return; if (filt === 'done' && st !== 'green') return; if (filt === 'extra' && st !== 'extra') return; if (!groups.has(v.pid)) groups.set(v.pid, []); groups.get(v.pid).push({v, ex, n, st}); });
   const icon = {red: '', blue: '', green: '✓', extra: '!', zero: ''};
-  if (flash && byVid.get(flash)) { lastVid = flash; lastPid = byVid.get(flash).pid; }
+  if (flash && byVid.get(flash)) { lastVid = flash; lastPid = byVid.get(flash).pid; if (window.__mini) { window.__noMini = Date.now() + 1500; window.__mini = false; setMini(false); } }
   const card = (g, isLast) => {
     const p = g[0].v, img = p.image ? `<img src="${E(p.image)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : E(p.pt.slice(0, 2).toUpperCase());
-    return `<div class="pc"><div class="ph"><div class="im">${img}</div><b style="flex:1">${E(p.pt)}</b><button type="button" class="rmv" data-hist="${E(p.pid)}" title="Stock take history">History</button><button type="button" class="rmv" data-rmp="${E(p.pid)}" title="Remove this product from the count">✕ Remove</button></div><div class="vlist">` + g.sort((a, b) => a.v.t.localeCompare(b.v.t, undefined, {numeric: true})).map(r => `<div class="vr ${r.st}${flash === r.v.vid ? ' flash' : ''}${isLast && r.v.vid === lastVid ? ' last' : ''}" data-vid="${E(r.v.vid)}"><div class="vt">${E(r.v.t)}</div><div class="tl"><b>${r.ex}</b><span>Stock</span></div><div class="tl"><b>${r.n}</b><span>Scanned</span></div><div class="tl l"><b>${r.n > r.ex ? '+' + (r.n - r.ex) : r.ex - r.n}</b><span>${r.n > r.ex ? 'Extra' : 'Left'}</span></div><div class="stp"><button data-d="-1" ${r.n <= 0 ? 'disabled' : ''}>−</button><button data-d="1">+</button><button type="button" class="rmv" data-rm title="Remove this size from the count">✕</button></div><div class="st">${icon[r.st]}</div></div>`).join('') + '</div></div>';
+    return `<div class="pc"><div class="ph"><div class="im">${img}</div><b style="flex:1">${E(p.pt)}</b>${isLast ? `<button type="button" class="rmv" data-tog style="color:var(--muted)">${window.__mini ? '▾ Show' : '▴ Hide'}</button>` : ''}<button type="button" class="rmv" data-hist="${E(p.pid)}" title="Stock take history">History</button><button type="button" class="rmv" data-rmp="${E(p.pid)}" title="Remove this product from the count">✕ Remove</button></div><div class="vlist">` + g.sort((a, b) => a.v.t.localeCompare(b.v.t, undefined, {numeric: true})).map(r => `<div class="vr ${r.st}${flash === r.v.vid ? ' flash' : ''}${isLast && r.v.vid === lastVid ? ' last' : ''}" data-vid="${E(r.v.vid)}"><div class="vt">${E(r.v.t)}</div><div class="tl"><b>${r.ex}</b><span>Stock</span></div><div class="tl"><b>${r.n}</b><span>Scanned</span></div><div class="tl l"><b>${r.n > r.ex ? '+' + (r.n - r.ex) : r.ex - r.n}</b><span>${r.n > r.ex ? 'Extra' : 'Left'}</span></div><div class="stp"><button data-d="-1" ${r.n <= 0 ? 'disabled' : ''}>−</button><button data-d="1">+</button><button type="button" class="rmv" data-rm title="Remove this size from the count">✕</button></div><div class="st">${icon[r.st]}</div></div>`).join('') + '</div></div>';
   };
   const sortedG = [...groups.values()].sort((a, b) => a[0].v.pt.localeCompare(b[0].v.pt)), lg = groups.get(lastPid);
   $('tkLast').innerHTML = lg ? card(lg, true) : '';
@@ -1779,6 +1787,13 @@ ProductFind($('bkIn'), {addBtn: $('bkAdd'), loc: () => $('bkFrom').value, onVari
 $('tkIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const v = $('tkIn').value; $('tkIn').value = ''; takeScan(v.trim()); } });
 $('tkAdd').onclick = () => { const v = $('tkIn').value; $('tkIn').value = ''; if (v.trim()) takeScan(v.trim()); $('tkIn').focus(); };
 $('tkCam').onclick = () => camera('take');
+const setFilt = f => { filt = f; document.querySelectorAll('#tkSeg button').forEach(x => x.classList.toggle('on', x.dataset.f === f)); document.querySelectorAll('.bar .nums div').forEach(d => d.classList.toggle('sel', d.dataset.f === f && f !== 'all')); drawTake(); saveUi(); };
+document.querySelector('.bar .nums').onclick = e => {
+  const d = e.target.closest('div[data-f]'); if (!d || !take) return;
+  setFilt(filt === d.dataset.f && d.dataset.f !== 'all' ? 'all' : d.dataset.f);
+  window.__noMini = Date.now() + 1200;
+  const sg = $('tkSeg'), bar = document.querySelector('.bar'); window.scrollTo({top: Math.max(0, sg.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 8), behavior: 'smooth'});
+};
 $('tkSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; filt = b.dataset.f; document.querySelectorAll('#tkSeg button').forEach(x => x.classList.toggle('on', x === b)); drawTake(); saveUi(); };
 function dropFromTake(vids) {
   const set = new Set(vids); take.vids = take.vids.filter(x => !set.has(x[0])); vids.forEach(v => { delete take.counts[v]; });
@@ -1786,6 +1801,7 @@ function dropFromTake(vids) {
   take.dirty = true; drawTake();
 }
 $('tkList').onclick = e => {
+  const tg = e.target.closest('[data-tog]'); if (tg) { window.__mini = !window.__mini; setMini(window.__mini); return; }
   const hb = e.target.closest('[data-hist]'); if (hb) { showHistory(hb.dataset.hist); return; }
   const rm = e.target.closest('[data-rm]'), rp = e.target.closest('[data-rmp]');
   if (take && (rm || rp)) {
@@ -1796,6 +1812,11 @@ $('tkList').onclick = e => {
   const vid = row.getAttribute('data-vid'); take.counts[vid] = Math.max(0, (take.counts[vid] || 0) + Number(b.getAttribute('data-d'))); take.dirty = true; endArmed = false; drawTake(vid);
 };
 $('tkLast').onclick = $('tkList').onclick;
+const setMini = v => { const b = document.querySelector('.bar'), l = $('tkLast'); b.classList.toggle('mini', v); l.classList.toggle('mini', v); $('tkBarTog').textContent = v ? '▾' : '▴'; document.querySelectorAll('#tkLast [data-tog]').forEach(x => { x.textContent = v ? '▾ Show' : '▴ Hide'; }); };
+window.__mini = false;
+$('tkBarTog').onclick = () => { window.__mini = !window.__mini; setMini(window.__mini); };
+/* sliding down the list folds the header and the last-scanned card so the list gets the screen; a new scan opens them again */
+{ let lastY = 0; window.addEventListener('scroll', () => { const y = window.scrollY; if (take && y > lastY + 12 && y > 140 && !window.__mini && Date.now() > (window.__noMini || 0)) { window.__mini = true; setMini(true); } else if (y < 40 && window.__mini && y < lastY) { window.__mini = false; setMini(false); } lastY = y; }, {passive: true}); }
 $('tkMoreB').onclick = () => { const m = $('tkMore'); m.hidden = !m.hidden; $('tkMoreB').textContent = m.hidden ? 'Actions ▾' : 'Actions ▴'; };
 try { new ResizeObserver(() => { const b = document.querySelector('.bar'); if (b) document.documentElement.style.setProperty('--barh', (b.offsetHeight + 6) + 'px'); }).observe(document.querySelector('.bar')); } catch (e) {}
 $('tkOut').onclick = e => { const b = e.target.closest('[data-od]'), row = e.target.closest('[data-ov]'); if (!b || !row) return; const o = take.outside[row.getAttribute('data-ov')]; o.n = Math.max(0, o.n + Number(b.getAttribute('data-od'))); take.dirty = true; drawTake(); };
@@ -1863,7 +1884,7 @@ async function openPush(s, box, keepZero) {
       if (take === s) { await quietSync(); drawTake(); }
       else { const f = (await Store.takeList()).find(x => x.id === s.id); if (f) { s.vids = f.vids; s.counts = f.counts; items.length = 0; items.push(...pushItems(s, withZero)); } }
       if (take === s) { items.length = 0; items.push(...pushItems(s, withZero)); }
-      if (a.rows && a.rows.length) showChanges(s, a.at);
+      { const u = unseenAts(s); if (u.length) showChanges(s, u, true); }
     } catch (e) { box.innerHTML = head + '<div class="pm bad">Could not check sales and added stock, so push is stopped: ' + E(e.message) + '</div>'; return; }
   }
   let r;
