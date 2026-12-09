@@ -8,9 +8,11 @@ import datetime as dt, json, os, re, sys, time, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from website_link_tracking import ACCOUNT as GA4_ACCOUNT
+from fb_posting_bot_history import one_row_per_date
 
 PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fb_posting_bot_data.json")
 D = json.load(open(PATH, encoding="utf-8"))
+D["history"] = one_row_per_date(D.get("history", []))
 now = dt.datetime.now(ZoneInfo("Australia/Melbourne"))
 KEY = os.environ["WINDSOR_API_KEY"]
 codes = {g["code"] for g in D["groups"] + D.get("more", [])}
@@ -65,7 +67,7 @@ while True:
             if m:
                 code = m.group(1).lower()
                 orders[code] = orders.get(code, 0) + 1
-                d = o["processedAt"][:10]
+                d = dt.datetime.fromisoformat(o["processedAt"].replace("Z", "+00:00")).astimezone(now.tzinfo).date().isoformat()
                 order_day[d] = order_day.get(d, 0) + 1
                 break
     if not c["pageInfo"]["hasNextPage"]:

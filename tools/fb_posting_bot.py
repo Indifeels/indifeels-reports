@@ -9,6 +9,9 @@ from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS, RDIR, RID = os.path.join(ROOT, "tools"), os.path.join(ROOT, "r"), "fb-posting-bot"
 D = json.load(open(os.path.join(TOOLS, "fb_posting_bot_data.json"), encoding="utf-8"))
+sys.path.insert(0, TOOLS)
+from fb_posting_bot_history import one_row_per_date
+D["history"] = one_row_per_date(D.get("history", []))
 D.setdefault("refreshed_at", dt.datetime.now(ZoneInfo("Australia/Melbourne")).strftime("%d %b %Y, %H:%M"))
 tpl = open(os.path.join(TOOLS, "fb_posting_bot_template.html"), encoding="utf-8").read().replace("__DATA__", json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
 PRE = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
