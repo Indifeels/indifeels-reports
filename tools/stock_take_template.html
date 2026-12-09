@@ -1899,6 +1899,22 @@ async function openPush(s, box, keepZero) {
       { const u = unseenAts(s); if (u.length) showChanges(s, u, true); }
     } catch (e) { box.innerHTML = head + '<div class="pm bad">Could not check sales and added stock, so push is stopped: ' + E(e.message) + '</div>'; return; }
   }
+  if (s.id && s.mode !== 'add' && take === s) {
+    window.__rechk = window.__rechk || new Set();
+    const todo = [...checkSet(s)].filter(v => !window.__rechk.has(s.id + '|' + v) && (s.vids || []).some(x => String(x[0]) === v));
+    if (todo.length) {
+      const draw = () => {
+        box.innerHTML = head + `<div class="pm bad">${todo.length} size${todo.length === 1 ? ' was' : 's were'} partly counted and had a sale. Count ${todo.length === 1 ? 'it' : 'them'} again, then continue.</div>` +
+          todo.map(v => { const x = byVid.get(v) || {pt: 'Variant ' + v, t: '', image: ''}, ex = (s.vids.find(y => String(y[0]) === v) || [0, 0])[1];
+            return `<div class="sess" data-v="${E(v)}"><div class="im" style="width:52px;height:66px;flex:none;border-radius:8px;overflow:hidden">${x.image ? `<img src="${E(x.image)}" alt="" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">` : ''}</div><div class="nm" style="flex:1"><b>${E(x.pt)}</b><span class="tag">${E(x.t)}</span><small>Stock <b>${ex}</b></small></div><button type="button" data-d="-1">−</button><b style="font-size:18px;min-width:22px;text-align:center">${s.counts[v] || 0}</b><button type="button" data-d="1">+</button></div>`; }).join('') +
+          `<div class="actions"><button class="pri rgo">Counted again: continue</button><button class="pcx">Cancel</button></div>`;
+        box.querySelector('.pcx').onclick = () => { box.hidden = true; };
+        box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const v = b.closest('[data-v]').dataset.v; s.counts[v] = Math.max(0, (s.counts[v] || 0) + (+b.dataset.d)); s.dirty = true; draw(); });
+        box.querySelector('.rgo').onclick = async () => { todo.forEach(v => window.__rechk.add(s.id + '|' + v)); try { await quietSync(); } catch (e) {} drawTake(); openPush(s, box, keepZero); };
+      };
+      draw(); return;
+    }
+  }
   let r;
   try { r = await Store.takePush(s.loc, items, true, s.mode); } catch (e) { box.innerHTML = head + '<div class="pm bad">Could not check: ' + E(e.message) + '</div>'; return; }
   if (!r || r.error) { box.innerHTML = head + '<div class="pm bad">' + E((r && r.error) || 'Could not check') + '</div>'; return; }
