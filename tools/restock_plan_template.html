@@ -1046,7 +1046,7 @@ select.sel{appearance:none;-webkit-appearance:none}
   </details>
 </div>
 <div id="viewBox" hidden>
-  <div class="controls"><label class="o">Supplier <select id="bxSup"></select></label><span class="grow"></span><span class="sub" id="bxCount"></span></div>
+  <div class="controls"><label class="o">Supplier <select id="bxSup"></select></label><label class="o"><input type="checkbox" id="bxOld"> Show older received boxes</label><span class="grow"></span><span class="sub" id="bxCount"></span></div>
   <div id="boxes"></div>
 </div>
 <div id="viewSup" hidden>
@@ -1677,7 +1677,8 @@ function boxesFor(who){
 }
 function renderBoxes(){
   /* received lines stay visible in the box tiles for 30 days after they landed, then drop off */
-  const keep = r => r.status !== 'received' || (r.received_at && Date.now() - Date.parse(r.received_at) < 30 * 86400000);
+  const older = $('bxOld') && $('bxOld').checked;
+  const keep = r => older || r.status !== 'received' || (r.received_at && Date.now() - Date.parse(r.received_at) < 30 * 86400000);
   const el = $('boxes'), all = boxesFor('').map(x => ({b: x.b, lines: x.lines.filter(keep)})).filter(x => x.lines.some(r => r.status === 'added' || r.status === 'shipped' || r.status === 'received'));
   const sel = $('bxSup'), cur = sel.value, names = [...new Set(all.map(x => x.b.supplier || '(unknown supplier)'))].sort();
   sel.innerHTML = '<option value="">All suppliers</option>' + names.map(n => `<option>${esc(n)}</option>`).join('');
@@ -1690,6 +1691,8 @@ function renderBoxes(){
   el.innerHTML = onWaySec('bx') + pdfSec(who, 'bx') + bxSec('bx-pack', '📦 Packing', bxPlural(pk.length, 'box') + (pk.length ? ' · ' + bxPlural(pk.reduce((t, x) => t + x.lines.length, 0), 'item') : ''), pk.length ? pk.map(tile).join('') : '<div class="empty">Nothing is being packed. Boxes appear when a supplier adds an item.</div>', {cls: 'pack'})
     + bxSec('bx-ship', '🚚 Shipped', bxPlural(sh.length, 'box'), sh.length ? sh.map(tile).join('') : '<div class="empty">No shipped boxes yet.</div>', {cls: 'ship'});
 }
+try { $('bxOld').checked = localStorage.getItem('restockBxOld') === '1'; } catch (e) {}
+$('bxOld').addEventListener('change', () => { try { localStorage.setItem('restockBxOld', $('bxOld').checked ? '1' : '0'); } catch (e) {} renderBoxes(); });
 $('bxSup').addEventListener('change', renderBoxes);
 $('boxes').addEventListener('click', e => {
   if (e.target.closest('a, input, select, button')) return;
