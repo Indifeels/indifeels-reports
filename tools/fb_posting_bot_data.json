@@ -1664,62 +1664,6 @@
    "note": "Join requested 10 Dec"
   },
   {
-   "code": "m601",
-   "name": "Danes in Sydney",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped",
-   "note": "Not relevant: Danish group"
-  },
-  {
-   "code": "m602",
-   "name": "Australia Immigrant🌹Sydney, Melbourne, Brisb",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped",
-   "note": "Not relevant: immigration group"
-  },
-  {
-   "code": "m606",
-   "name": "Marketplace SYDNEY 🇦🇺",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped",
-   "note": "Not relevant: general marketplace group"
-  },
-  {
-   "code": "m610",
-   "name": "Australia Ma Nepali Lai Kaam, Kotha",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped",
-   "note": "Not relevant: jobs and rooms group"
-  },
-  {
-   "code": "m611",
-   "name": "Nepali lai kaam",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped",
-   "note": "Not relevant: jobs group"
-  },
-  {
-   "code": "m628",
-   "name": "Sydney ma Nepali lai kam ra information",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped",
-   "note": "Not relevant: jobs group"
-  },
-  {
-   "code": "m630",
-   "name": "KAAM   KOTHA IN AUSTRALIA",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped",
-   "note": "Not relevant: jobs and rooms group"
-  },
-  {
    "code": "m631",
    "name": "Pakistani Community in Australia (PCA)",
    "sessions": 0,
@@ -2641,17 +2585,12 @@
   "m598": 2400,
   "m599": 8000,
   "m600": 624000000,
-  "m601": 3000,
-  "m602": 5900,
   "m603": 5900,
   "m604": 2300,
   "m605": 3300,
-  "m606": 87400,
   "m607": 258000000,
   "m608": 5900,
   "m609": 1400,
-  "m610": 6100,
-  "m611": 8800,
   "m612": 11000,
   "m613": 297000000,
   "m614": 2500,
@@ -2668,9 +2607,7 @@
   "m625": 1400,
   "m626": 1300,
   "m627": 78000000,
-  "m628": 912000000,
   "m629": 1500,
-  "m630": 53300,
   "m631": 89300,
   "m632": 55100,
   "m633": 9000,
@@ -3185,5 +3122,49 @@
   "m1148": 1500,
   "m1149": 2400,
   "m1150": 7000000
- }
+ },
+ "removed": [
+  {
+   "code": "m601",
+   "name": "Danes in Sydney",
+   "reason": "Not relevant: Danish group",
+   "date": "2026-12-10"
+  },
+  {
+   "code": "m602",
+   "name": "Australia Immigrant🌹Sydney, Melbourne, Brisb",
+   "reason": "Not relevant: immigration group",
+   "date": "2026-12-10"
+  },
+  {
+   "code": "m606",
+   "name": "Marketplace SYDNEY 🇦🇺",
+   "reason": "Not relevant: general marketplace group",
+   "date": "2026-12-10"
+  },
+  {
+   "code": "m610",
+   "name": "Australia Ma Nepali Lai Kaam, Kotha",
+   "reason": "Not relevant: jobs and rooms group",
+   "date": "2026-12-10"
+  },
+  {
+   "code": "m611",
+   "name": "Nepali lai kaam",
+   "reason": "Not relevant: jobs group",
+   "date": "2026-12-10"
+  },
+  {
+   "code": "m628",
+   "name": "Sydney ma Nepali lai kam ra information",
+   "reason": "Not relevant: jobs group",
+   "date": "2026-12-10"
+  },
+  {
+   "code": "m630",
+   "name": "KAAM   KOTHA IN AUSTRALIA",
+   "reason": "Not relevant: jobs and rooms group",
+   "date": "2026-12-10"
+  }
+ ]
 }

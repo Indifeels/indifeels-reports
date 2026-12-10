@@ -23,3 +23,6 @@ already open or answered. Revisit groups noted "entry questions not answered".
 
 ## Short links (check before every post)
 Shopify redirects /r1-<code> are not created automatically. Before posting a code, create its redirect (urlRedirectCreate, path /r1-m<code>, target /?utm_source=facebook&utm_medium=social&utm_campaign=fb_groups_m<code>&utm_content=r01) if it does not exist. On 10 Dec 2026 posts above m530 were found opening a 404 page.
+
+## Removed groups (owner confirmed 10 Dec 2026)
+Never post in codes listed under "removed" in fb_posting_bot_data.json. If their rows are still in the sheet "FB Groups", delete those rows (match on the code in column E).
