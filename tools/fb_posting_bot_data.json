@@ -622,7 +622,8 @@
    "result": "Y",
    "sessions": 0,
    "note": "Business posts allowed Mon/Thu only",
-   "live": "2026-12-10"
+   "live": "2026-12-10",
+   "orders": 0
   },
   {
    "code": "m535",
@@ -636,7 +637,8 @@
    "result": "Y",
    "sessions": 0,
    "note": "",
-   "live": "2026-12-10"
+   "live": "2026-12-10",
+   "orders": 0
   },
   {
    "code": "m539",
@@ -651,7 +653,8 @@
    "result": "Y",
    "sessions": 0,
    "note": "",
-   "live": "2026-12-10"
+   "live": "2026-12-10",
+   "orders": 0
   },
   {
    "code": "m545",
@@ -1736,11 +1739,11 @@
    "posts": 25,
    "groups": 25,
    "note": "25 of 25 live. Fixed short links that showed 404 for codes above m530.",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0
   }
  ],
- "refreshed_at": "10 Dec 2026, 12:49",
+ "refreshed_at": "10 Dec 2026, 14:00",
  "questions": [],
  "more": [
   {
@@ -1836,7 +1839,7 @@
    "result": "Y",
    "note": "re-posted 7 Dec (also 6 Dec)",
    "live": "2026-12-07",
-   "sessions": 5,
+   "sessions": 6,
    "orders": 0
   },
   {
@@ -2404,11 +2407,11 @@
   "m541": "2026-12-07",
   "m552": "2026-12-07",
   "m584": "2026-12-09",
+  "m526": "2026-12-10",
+  "m583": "2026-12-10",
   "m510": "2026-12-10",
   "m517": "2026-12-10",
-  "m520": "2026-12-10",
-  "m526": "2026-12-10",
-  "m583": "2026-12-10"
+  "m520": "2026-12-10"
  },
  "members": {
   "m401": 31000,
