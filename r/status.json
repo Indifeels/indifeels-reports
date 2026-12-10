@@ -81,10 +81,10 @@
   "reason": ""
  },
  "google-tracked": {
-  "at": "2026-12-10T20:00+11:00",
-  "code_sha": "be18af6227344dfae9717ae6bcb20e4ba4dad5d3",
+  "at": "2026-12-11T06:00+11:00",
+  "code_sha": "b3070ecf22bb1ceb4ebd25d6cd3cd9a4bd4646c6",
   "data_through": "2026-10-05T23:59:59+11:00",
-  "last_ok": "2026-12-10T20:00+11:00",
+  "last_ok": "2026-12-11T06:00+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
