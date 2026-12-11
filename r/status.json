@@ -81,13 +81,13 @@
   "reason": ""
  },
  "google-tracked": {
-  "at": "2026-12-11T20:00+11:00",
-  "code_sha": "875fa3b6d27826268bedc816437d86aec742ed2a",
+  "at": "2026-12-12T06:01+11:00",
+  "code_sha": "7c83beac9bda583a00bf4a4a868aff45e1a382b7",
   "data_through": "2026-10-05T23:59:59+11:00",
-  "last_ok": "2026-12-11T14:01+11:00",
+  "last_ok": "2026-12-12T06:01+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
-  "ok": false,
-  "reason": "Google tracked refresh failed; check GitHub Actions"
+  "ok": true,
+  "reason": ""
  },
  "monthly": {
   "at": "2026-12-11T21:38+11:00",
