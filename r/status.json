@@ -189,10 +189,10 @@
   "reason": ""
  },
  "stock": {
-  "at": "2026-12-11T11:51+11:00",
-  "code_sha": "aa99f2d57d9a83a0cf9feb5118be5bee3b5b3166",
+  "at": "2026-12-11T14:48+11:00",
+  "code_sha": "14c7b6a926e6a2d408296891ed90902cbd75a257",
   "data_through": null,
-  "last_ok": "2026-12-11T11:51+11:00",
+  "last_ok": "2026-12-11T14:48+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
