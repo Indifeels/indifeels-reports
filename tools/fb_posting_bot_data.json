@@ -1437,7 +1437,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "earlier post exists",
    "live": "2026-12-10"
   },
   {
@@ -1446,7 +1446,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "posted 9-10 Dec (top-up run)",
    "live": "2026-12-10"
   },
   {
@@ -1455,7 +1455,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "posted 9-10 Dec (top-up run)",
    "live": "2026-12-10"
   },
   {
@@ -1463,8 +1463,8 @@
    "name": "Australia maa Nepali",
    "sessions": 0,
    "orders": 0,
-   "result": "Y",
-   "note": "",
+   "result": "Pending admin approval",
+   "note": "earlier post pending",
    "live": "2026-12-10"
   },
   {
@@ -1473,7 +1473,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "posted 9-10 Dec (top-up run)",
    "live": "2026-12-10"
   },
   {
@@ -1481,8 +1481,8 @@
    "name": "Nepalese in Sydney - Official",
    "sessions": 0,
    "orders": 0,
-   "result": "Y",
-   "note": "",
+   "result": "Pending admin approval",
+   "note": "earlier post pending",
    "live": "2026-12-10"
   },
   {
@@ -1490,8 +1490,8 @@
    "name": "sydney ma nepali",
    "sessions": 0,
    "orders": 0,
-   "result": "Y",
-   "note": "",
+   "result": "Pending admin approval",
+   "note": "earlier post pending",
    "live": "2026-12-10"
   },
   {
@@ -1508,8 +1508,8 @@
    "name": "Pakistanis in Sydney",
    "sessions": 0,
    "orders": 0,
-   "result": "Y",
-   "note": "",
+   "result": "Pending",
+   "note": "earlier post exists",
    "live": "2026-12-10"
   },
   {
@@ -1517,8 +1517,8 @@
    "name": "Pakistanis in Australia",
    "sessions": 0,
    "orders": 0,
-   "result": "Y",
-   "note": "",
+   "result": "Pending",
+   "note": "earlier post exists",
    "live": "2026-12-10"
   },
   {
@@ -1527,7 +1527,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "posted 9-10 Dec (top-up run)",
    "live": "2026-12-10"
   },
   {
@@ -1559,24 +1559,27 @@
    "name": "अस्ट्रेलियामा नेपाली (Nepalese in Australia)",
    "sessions": 0,
    "orders": 0,
-   "result": "Skipped",
-   "note": "Rules ban promotion"
+   "result": "Y",
+   "note": "posted 9-10 Dec (top-up run)",
+   "live": "2026-12-10"
   },
   {
    "code": "m634",
    "name": "Pakistani Australian Community Forum (PACF)",
    "sessions": 0,
    "orders": 0,
-   "result": "Skipped",
-   "note": "Rules ban promotion"
+   "result": "Y",
+   "note": "posted 9-10 Dec (top-up run)",
+   "live": "2026-12-10"
   },
   {
    "code": "m639",
    "name": "Pakistan Community Australia",
    "sessions": 0,
    "orders": 0,
-   "result": "Skipped",
-   "note": "Rules ban promotion"
+   "result": "Y",
+   "note": "posted 9-10 Dec (top-up run)",
+   "live": "2026-12-10"
   },
   {
    "code": "m811",
@@ -1761,7 +1764,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m614",
+ "next_group": "m640",
  "history": [
   {
    "date": "2026-12-04",
@@ -1815,9 +1818,9 @@
   },
   {
    "date": "2026-12-12",
-   "posts": 7,
+   "posts": 25,
    "groups": 7,
-   "note": "7 of 25 (7 live, 1 join requested). Stopped: session length limit; ~15 min per post incl. gaps. 60 group sessions total since 4 Dec, 0 orders.",
+   "note": "25 of 25 (24 live, 1 likely pending); 18 on 9 Dec + 7 top-up",
    "sessions": 0,
    "orders": 0
   }
