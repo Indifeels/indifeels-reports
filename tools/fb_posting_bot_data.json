@@ -1088,7 +1088,7 @@
    "result": "",
    "note": "",
    "live": null,
-   "sessions": 5,
+   "sessions": 6,
    "orders": 0
   },
   {
@@ -1743,6 +1743,15 @@
    "orders": 0,
    "result": "Join requested",
    "note": "Join requested 12 Dec (private)"
+  },
+  {
+   "code": "m654",
+   "name": "Pakistanis in Perth",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-12"
   }
  ],
  "deferred": [
@@ -1806,9 +1815,9 @@
   },
   {
    "date": "2026-12-12",
-   "posts": 6,
-   "groups": 6,
-   "note": "6 posts so far on 12 Dec (run in progress); 1 join request",
+   "posts": 7,
+   "groups": 7,
+   "note": "7 of 25 (7 live, 1 join requested). Stopped: session length limit; ~15 min per post incl. gaps. 60 group sessions total since 4 Dec, 0 orders.",
    "sessions": 0,
    "orders": 0
   }
@@ -2472,6 +2481,9 @@
   ],
   "m653": [
    "2026-12-12"
+  ],
+  "m654": [
+   "2026-12-12"
   ]
  },
  "pending_since": {
@@ -2684,7 +2696,7 @@
   "m609": 1400,
   "m612": 11000,
   "m613": 297000000,
-  "m614": 2500,
+  "m614": 3900,
   "m615": 14800,
   "m616": 29700,
   "m617": 2100,
@@ -2706,23 +2718,23 @@
   "m635": 6500,
   "m636": 7900,
   "m637": 5500,
-  "m638": 24700,
+  "m638": 27200,
   "m639": 13800,
   "m640": 14800,
   "m641": 168200,
   "m642": 20900,
   "m643": 19600,
-  "m644": 16300,
+  "m644": 18000,
   "m645": 17300,
   "m646": 8700,
-  "m647": 2000,
+  "m647": 5400,
   "m648": 2300,
   "m649": 2600,
   "m650": 4500,
   "m651": 1700,
-  "m652": 4300,
-  "m653": 2000,
-  "m654": 32000,
+  "m652": 6900,
+  "m653": 5800,
+  "m654": 44000,
   "m655": 7400,
   "m656": 5300,
   "m657": 13000,
