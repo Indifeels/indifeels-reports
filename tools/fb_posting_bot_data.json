@@ -5,7 +5,7 @@
   "verified": "2026-12-04"
  },
  "round": 1,
- "date": "2026-12-10",
+ "date": "2026-12-12",
  "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
@@ -1681,6 +1681,68 @@
    "orders": 0,
    "result": "Skipped",
    "note": "Link is a search page, not a group"
+  },
+  {
+   "code": "m614",
+   "name": "Nepali Students in Sydney Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-12"
+  },
+  {
+   "code": "m644",
+   "name": "Pakistan In Australia (PIA)",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-12"
+  },
+  {
+   "code": "m638",
+   "name": "Pakistani Women in Australia (PWA)",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-12"
+  },
+  {
+   "code": "m647",
+   "name": "Pakistani community Australia BETHAK (PCAB)",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-12"
+  },
+  {
+   "code": "m652",
+   "name": "Pakistani in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-12"
+  },
+  {
+   "code": "m653",
+   "name": "Pakistanis in Adelaide South Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-12"
+  },
+  {
+   "code": "m618",
+   "name": "NEPALESE IN SYDNEY - OFFICIAL",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested",
+   "note": "Join requested 12 Dec (private)"
   }
  ],
  "deferred": [
@@ -1740,6 +1802,14 @@
    "groups": 25,
    "note": "25 of 25 live. Fixed short links that showed 404 for codes above m530.",
    "sessions": 4,
+   "orders": 0
+  },
+  {
+   "date": "2026-12-12",
+   "posts": 6,
+   "groups": 6,
+   "note": "6 posts so far on 12 Dec (run in progress); 1 join request",
+   "sessions": 0,
    "orders": 0
   }
  ],
@@ -2384,6 +2454,24 @@
   ],
   "m637": [
    "2026-12-10"
+  ],
+  "m614": [
+   "2026-12-12"
+  ],
+  "m644": [
+   "2026-12-12"
+  ],
+  "m638": [
+   "2026-12-12"
+  ],
+  "m647": [
+   "2026-12-12"
+  ],
+  "m652": [
+   "2026-12-12"
+  ],
+  "m653": [
+   "2026-12-12"
   ]
  },
  "pending_since": {
