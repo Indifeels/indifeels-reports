@@ -620,7 +620,7 @@
    "code": "m534",
    "name": "Melbourne Indians Official",
    "result": "Y",
-   "sessions": 1,
+   "sessions": 2,
    "note": "Business posts allowed Mon/Thu only",
    "live": "2026-12-10",
    "orders": 0
@@ -1821,11 +1821,11 @@
    "posts": 25,
    "groups": 7,
    "note": "25 of 25 (24 live, 1 likely pending); 18 on 9 Dec + 7 top-up",
-   "sessions": 2,
+   "sessions": 3,
    "orders": 0
   }
  ],
- "refreshed_at": "12 Dec 2026, 20:00",
+ "refreshed_at": "13 Dec 2026, 04:00",
  "questions": [],
  "more": [
   {
@@ -2527,9 +2527,9 @@
   "m633": "2026-12-12",
   "m635": "2026-12-12",
   "m618": "2026-12-12",
-  "m510": "2026-12-12",
-  "m517": "2026-12-12",
-  "m520": "2026-12-12"
+  "m510": "2026-12-13",
+  "m517": "2026-12-13",
+  "m520": "2026-12-13"
  },
  "members": {
   "m401": 31000,
