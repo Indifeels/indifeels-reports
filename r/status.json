@@ -171,13 +171,13 @@
   "reason": ""
  },
  "seo-report": {
-  "at": "2026-12-10T05:57+11:00",
-  "code_sha": "3acf421c2b2fd7abba13b48f60db671bf477cb37",
+  "at": "2026-12-14T05:57+11:00",
+  "code_sha": "3131420a5ee2c4e9bc59d4632a0902139cb952e6",
   "data_through": null,
   "last_ok": "2026-11-15T23:41+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": false,
-  "reason": "Semrush domain overview charged 10 units (non-zero cost beyond snapshots); stopped without publishing"
+  "reason": "Semrush reports still cost units (domain overview 10), which the cost rule forbids; not called, nothing published"
  },
  "social-push": {
   "at": "2026-11-17T14:12+11:00",
