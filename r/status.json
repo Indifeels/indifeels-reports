@@ -126,10 +126,10 @@
   "reason": ""
  },
  "product-visibility": {
-  "at": "2026-12-13T07:00+11:00",
-  "code_sha": "1ee00a6306c62686afb2f62d7ccef3a4258d9f33",
+  "at": "2026-12-13T20:00+11:00",
+  "code_sha": "82c5319b45a220672ca1c52ed9d12c4595737ac9",
   "data_through": null,
-  "last_ok": "2026-12-13T07:00+11:00",
+  "last_ok": "2026-12-13T20:00+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
