@@ -135,13 +135,13 @@
   "reason": ""
  },
  "profit-flow": {
-  "at": "2026-12-14T06:01+11:00",
-  "code_sha": "4eb66483fa19f9d92065ba02dc88395b7c131437",
+  "at": "2026-12-14T17:13+11:00",
+  "code_sha": "cb8c0669fd48ce4c1914914b498ba61936926ad6",
   "data_through": null,
   "last_ok": "2026-12-14T06:01+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
-  "ok": true,
-  "reason": ""
+  "ok": false,
+  "reason": "Profit flow build failed: HTTPError"
  },
  "restock-plan": {
   "at": "2026-12-14T17:12+11:00",
