@@ -5,7 +5,7 @@
   "verified": "2026-12-04"
  },
  "round": 1,
- "date": "2026-12-12",
+ "date": "2026-12-14",
  "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
@@ -1373,8 +1373,8 @@
    "name": "Pakistani community in melbourne",
    "sessions": 0,
    "orders": 0,
-   "result": "Y",
-   "note": "Group limit: 6 posts a year",
+   "result": "Pending",
+   "note": "earlier post exists",
    "live": "2026-12-10"
   },
   {
@@ -1700,8 +1700,8 @@
    "sessions": 1,
    "orders": 0,
    "result": "Y",
-   "note": "",
-   "live": "2026-12-12"
+   "note": "posted 14 Dec",
+   "live": "2026-12-14"
   },
   {
    "code": "m638",
@@ -1735,8 +1735,8 @@
    "name": "Pakistanis in Adelaide South Australia",
    "sessions": 0,
    "orders": 0,
-   "result": "Y",
-   "note": "",
+   "result": "Pending",
+   "note": "earlier post exists",
    "live": "2026-12-12"
   },
   {
@@ -1755,6 +1755,94 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-12"
+  },
+  {
+   "code": "m646",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 14 Dec",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m662",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 14 Dec",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m663",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 14 Dec",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m664",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 14 Dec",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m665",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 14 Dec",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m667",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 14 Dec",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m672",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 14 Dec",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m651",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "posted 14 Dec, likely pending",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m649",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Not posted",
+   "note": "participation question (free text)"
+  },
+  {
+   "code": "m650",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Pakistani businesses group (B2B)"
   }
  ],
  "deferred": [
@@ -1764,7 +1852,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m640",
+ "next_group": "m674",
  "history": [
   {
    "date": "2026-12-04",
@@ -1822,6 +1910,13 @@
    "groups": 7,
    "note": "25 of 25 (24 live, 1 likely pending); 18 on 9 Dec + 7 top-up",
    "sessions": 3,
+   "orders": 0
+  },
+  {
+   "date": "2026-12-14",
+   "posts": 9,
+   "note": "9 so far (in progress)",
+   "sessions": 0,
    "orders": 0
   }
  ],
