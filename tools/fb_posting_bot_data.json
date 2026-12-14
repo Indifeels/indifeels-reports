@@ -1844,6 +1844,172 @@
    "orders": 0,
    "result": "Skipped",
    "note": "Pakistani businesses group (B2B)"
+  },
+  {
+   "code": "m675",
+   "name": "Nepali group",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m716",
+   "name": "Indian Muslim Community in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m746",
+   "name": "Indians in Tarneit, Werribe, Hoppers Crossing",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m773",
+   "name": "Kiwi Punjabis in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m772",
+   "name": "Punjabi in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m777",
+   "name": "Punjabi in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m819",
+   "name": "Indian Community Group Perth",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m827",
+   "name": "Indians in Perth",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m766",
+   "name": "Punjabi's in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m767",
+   "name": "Punjabi In Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m768",
+   "name": "Punjabi community in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m785",
+   "name": "Australia De Punjabi",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m801",
+   "name": "Indians Perth",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "Participation question appeared after posting; post likely held",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m826",
+   "name": "Indians In Perth",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-14"
+  },
+  {
+   "code": "m674",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Census campaign group, irrelevant"
+  },
+  {
+   "code": "m628",
+   "name": "",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Jobs/info group"
+  },
+  {
+   "code": "m610",
+   "name": "Australia Ma Nepali Lai Kaam, Kotha",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Jobs/rooms group"
+  },
+  {
+   "code": "m754",
+   "name": "Gujaratis in Northern suburbs of Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Not posted",
+   "note": "Not a member, no post box"
+  },
+  {
+   "code": "m755",
+   "name": "Gujarati In Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Not posted",
+   "note": "Private group, not a member"
   }
  ],
  "deferred": [
@@ -1853,7 +2019,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m767",
+ "next_group": "m828",
  "history": [
   {
    "date": "2026-12-04",
@@ -1915,10 +2081,11 @@
   },
   {
    "date": "2026-12-14",
-   "posts": 15,
-   "note": "15 so far (in progress)",
+   "posts": 25,
+   "note": "25 of 25 submitted (16 live, 9 pending admin approval)",
    "sessions": 0,
-   "orders": 0
+   "orders": 0,
+   "groups": 25
   }
  ],
  "refreshed_at": "14 Dec 2026, 04:00",
