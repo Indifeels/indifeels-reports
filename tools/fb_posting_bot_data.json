@@ -1501,7 +1501,7 @@
    "orders": 0,
    "result": "Y",
    "note": "",
-   "live": "2026-12-10"
+   "live": "2026-12-14"
   },
   {
    "code": "m633",
@@ -1535,8 +1535,9 @@
    "name": "Gujarati Samaj Queensland",
    "sessions": 0,
    "orders": 0,
-   "result": "Skipped",
-   "note": "Rules ban promotion"
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-14"
   },
   {
    "code": "m616",
@@ -1852,7 +1853,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m674",
+ "next_group": "m767",
  "history": [
   {
    "date": "2026-12-04",
@@ -1914,8 +1915,8 @@
   },
   {
    "date": "2026-12-14",
-   "posts": 9,
-   "note": "9 so far (in progress)",
+   "posts": 15,
+   "note": "15 so far (in progress)",
    "sessions": 0,
    "orders": 0
   }
