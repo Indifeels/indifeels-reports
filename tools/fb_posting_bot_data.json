@@ -5,7 +5,7 @@
   "verified": "2026-12-04"
  },
  "round": 1,
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
@@ -81,7 +81,8 @@
    "name": "Indian community in tarneit",
    "result": "",
    "note": "",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m403",
@@ -115,7 +116,8 @@
    "name": "Tarneit Indian Community",
    "result": "Group unavailable",
    "note": "",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m407",
@@ -131,7 +133,8 @@
    "name": "Pakistani & Indian Women Living In Melbourne",
    "result": "Group unavailable",
    "note": "Needs prices in post",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m409",
@@ -146,7 +149,8 @@
    "name": "Wyndham Council Indian Community Group",
    "result": "Pending admin approval",
    "note": "",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m413",
@@ -170,7 +174,8 @@
    "name": "Indian Community In Woodlea (Aintree & Bonniebrook)",
    "result": "Pending admin approval",
    "note": "",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m416",
@@ -186,7 +191,8 @@
    "name": "Indian Community In Melton",
    "result": "Join requested",
    "note": "Join requested 4 Dec; answers submitted 10 Dec; business posts Thu/Fri only",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m418",
@@ -201,7 +207,8 @@
    "name": "Point Cook Indian Community",
    "result": "Join requested 4 Dec (private)",
    "note": "",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m421",
@@ -244,14 +251,16 @@
    "name": "Pakistanis in Australia!",
    "result": "Group unavailable",
    "note": "",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m430",
    "name": "Indians in Melbourne (Global Indian)",
    "result": "Pending admin approval",
    "note": "posted 7 Dec (member)",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m431",
@@ -267,14 +276,16 @@
    "name": "Pakistani Community In Australia",
    "result": "Group unavailable",
    "note": "",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m433",
    "name": "Punjabi Community Melbourne",
    "result": "Pending admin approval",
    "note": "",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m434",
@@ -290,7 +301,8 @@
    "name": "Muslims in Auburn - Sydney Australia",
    "result": "Skipped: link is a Page, not a group",
    "note": "",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m436",
@@ -306,7 +318,8 @@
    "name": "Indian Bazaar In Australia",
    "result": "Pending admin approval",
    "note": "",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m440",
@@ -321,7 +334,8 @@
    "name": "Indians in Wyndham Vale, Werribee, Mambo",
    "result": "Skipped",
    "note": "Rules ban promotion (join request withdrawn)",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m444",
@@ -511,14 +525,16 @@
    "name": "Indians In Guildford",
    "result": "",
    "note": "Post deleted (UK group)",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m475",
    "name": "All Pakistanis In Australia",
    "result": "Pending",
    "note": "Posted: pending admin approval",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m480",
@@ -533,7 +549,8 @@
    "name": "Gujaratis In Sydney",
    "result": "",
    "note": "Skipped: Marketplace restriction (buy/sell group)",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m482",
@@ -573,48 +590,55 @@
    "name": "Melbourne Desi Group",
    "result": "Pending admin approval",
    "note": "posted 7 Dec",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m533",
    "name": "Indians In South East Melbourne",
    "result": "Skipped: Marketplace restriction",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m488",
    "name": "Gujrati Community in Melbourne",
    "result": "Join requested",
    "note": "private; join requested 7 Dec",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m536",
    "name": "Indian Community In South East Melbourne",
    "result": "Skipped",
    "note": "Rules ban promotion",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m541",
    "name": "Melbourne Indian Community Group",
    "result": "Join requested",
    "note": "Join answers submitted 10 Dec",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m538",
    "name": "Indian Community Australia",
    "result": "Skipped",
    "sessions": 0,
-   "note": "Marketplace restriction"
+   "note": "Marketplace restriction",
+   "orders": 0
   },
   {
    "code": "m531",
    "name": "Melbourne Indian Community",
    "result": "Skipped",
    "note": "link is a website, not a group",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m534",
@@ -629,7 +653,8 @@
    "code": "m535",
    "name": "Indian Small Businesses in Melbourne",
    "result": "Not joined yet (join limit today), join next run",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m537",
@@ -645,7 +670,8 @@
    "name": "Melbourne West Indian community",
    "result": "Skipped",
    "sessions": 0,
-   "note": "Rules ban promotion (join request withdrawn)"
+   "note": "Rules ban promotion (join request withdrawn)",
+   "orders": 0
   },
   {
    "code": "m540",
@@ -670,7 +696,8 @@
    "name": "Clyde North Indians Victoria",
    "result": "Pending admin approval",
    "note": "posted 7 Dec (a pending post may also exist from earlier)",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m542",
@@ -684,13 +711,15 @@
    "code": "m543",
    "name": "Indians in Melbourne IIM",
    "result": "Skipped: Marketplace restriction",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m544",
    "name": "Indians in Melbourne - Official",
    "result": "Skipped: group paused",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m546",
@@ -720,7 +749,8 @@
    "code": "m547",
    "name": "Indians In Adelaide (IIAG)",
    "result": "Not joined yet (join limit today), join next run",
-   "sessions": 0
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m498",
@@ -2010,6 +2040,240 @@
    "orders": 0,
    "result": "Not posted",
    "note": "Private group, not a member"
+  },
+  {
+   "code": "m833",
+   "name": "Perth Indians (Official Group)",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m834",
+   "name": "indian in perth",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m835",
+   "name": "Indians in perth",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m837",
+   "name": "Indian in Perth",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m852",
+   "name": "Indians in perth suburbs",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m863",
+   "name": "Sikhs in Perth",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m861",
+   "name": "Indian in Perth WA",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m876",
+   "name": "desi punjabi in perth",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m880",
+   "name": "Perth Punjabi Queen's",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m918",
+   "name": "Indians in Brisbane (est.2014)",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m937",
+   "name": "Indians in Brisbane Punjabi",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m936",
+   "name": "Punjabi in brisbane",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m931",
+   "name": "Punjabis In Brisbane",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m930",
+   "name": "Punjabi in Brisbane",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m942",
+   "name": "Punjabi in brisbane",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m941",
+   "name": "Indians in Brisbane",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m951",
+   "name": "Brisbane vich Punjabi",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m975",
+   "name": "Punjabi in Adelaide",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m974",
+   "name": "Punjabi mum's in Adelaide",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m985",
+   "name": "Melbourne Punjabi Community",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m978",
+   "name": "Punjabi In Adelaide",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m983",
+   "name": "Adelaide Punjabi Samaj",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m986",
+   "name": "Punjabi Adelaide Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m1027",
+   "name": "Indian Community Melbourne West",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m1032",
+   "name": "Indians community in Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m980",
+   "name": "Punjabi In Adelaide",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending",
+   "note": "Group-rules agreement popup appeared after Post; not confirmed, left for owner",
+   "live": ""
   }
  ],
  "deferred": [
@@ -2019,7 +2283,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m828",
+ "next_group": "m1043",
  "history": [
   {
    "date": "2026-12-04",
@@ -2086,9 +2350,17 @@
    "sessions": 6,
    "orders": 0,
    "groups": 25
+  },
+  {
+   "date": "2026-12-16",
+   "posts": 25,
+   "note": "25 of 25 submitted (18 live, 7 pending admin approval)",
+   "sessions": 70,
+   "orders": 0,
+   "groups": 25
   }
  ],
- "refreshed_at": "16 Dec 2026, 04:01",
+ "refreshed_at": "2026-12-16",
  "questions": [],
  "more": [
   {
@@ -2830,6 +3102,81 @@
   ],
   "m826": [
    "2026-12-14"
+  ],
+  "m833": [
+   "2026-12-16"
+  ],
+  "m834": [
+   "2026-12-16"
+  ],
+  "m835": [
+   "2026-12-16"
+  ],
+  "m837": [
+   "2026-12-16"
+  ],
+  "m852": [
+   "2026-12-16"
+  ],
+  "m863": [
+   "2026-12-16"
+  ],
+  "m861": [
+   "2026-12-16"
+  ],
+  "m876": [
+   "2026-12-16"
+  ],
+  "m880": [
+   "2026-12-16"
+  ],
+  "m918": [
+   "2026-12-16"
+  ],
+  "m937": [
+   "2026-12-16"
+  ],
+  "m936": [
+   "2026-12-16"
+  ],
+  "m931": [
+   "2026-12-16"
+  ],
+  "m930": [
+   "2026-12-16"
+  ],
+  "m942": [
+   "2026-12-16"
+  ],
+  "m941": [
+   "2026-12-16"
+  ],
+  "m951": [
+   "2026-12-16"
+  ],
+  "m975": [
+   "2026-12-16"
+  ],
+  "m974": [
+   "2026-12-16"
+  ],
+  "m985": [
+   "2026-12-16"
+  ],
+  "m978": [
+   "2026-12-16"
+  ],
+  "m983": [
+   "2026-12-16"
+  ],
+  "m986": [
+   "2026-12-16"
+  ],
+  "m1027": [
+   "2026-12-16"
+  ],
+  "m1032": [
+   "2026-12-16"
   ]
  },
  "pending_since": {
@@ -2872,7 +3219,14 @@
   "m826": "2026-12-14",
   "m510": "2026-12-16",
   "m517": "2026-12-16",
-  "m520": "2026-12-16"
+  "m520": "2026-12-16",
+  "m833": "2026-12-16",
+  "m834": "2026-12-16",
+  "m837": "2026-12-16",
+  "m863": "2026-12-16",
+  "m861": "2026-12-16",
+  "m942": "2026-12-16",
+  "m1027": "2026-12-16"
  },
  "members": {
   "m401": 31000,
