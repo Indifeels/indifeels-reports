@@ -2274,6 +2274,112 @@
    "result": "Pending",
    "note": "Group-rules agreement popup appeared after Post; not confirmed, left for owner",
    "live": ""
+  },
+  {
+   "code": "m741",
+   "name": "Tarneit Indian community",
+   "result": "Y",
+   "note": "live 2026-12-16",
+   "sessions": 0,
+   "orders": 0,
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m493",
+   "name": "Indians In Brisbane QueensLand 2021",
+   "result": "Group unavailable",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m742",
+   "name": "Indians Living in Truganina and Tarneit",
+   "result": "Y",
+   "note": "live",
+   "sessions": 0,
+   "orders": 0,
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m743",
+   "name": "Indians in Wyndham vale, Tarneit, hoppers crossing, Werribee, melton",
+   "result": "Y",
+   "note": "live",
+   "sessions": 0,
+   "orders": 0,
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m744",
+   "name": "Indians in TRUGANINA Tarneit hoppers Crossing",
+   "result": "Y",
+   "note": "live",
+   "sessions": 0,
+   "orders": 0,
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m745",
+   "name": "Indian students in Tarneit",
+   "result": "Y",
+   "note": "live",
+   "sessions": 0,
+   "orders": 0,
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m747",
+   "name": "TARNEIT TRUGANINA INDIAN COMMUNITY",
+   "result": "Y",
+   "note": "live",
+   "sessions": 0,
+   "orders": 0,
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m748",
+   "name": "Indian in Tarneit",
+   "result": "Y",
+   "note": "live",
+   "sessions": 0,
+   "orders": 0,
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m750",
+   "name": "Indians in Texas",
+   "result": "Skipped: not Australian (Texas)",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m749",
+   "name": "Indians in Tasmania",
+   "result": "Y",
+   "note": "live",
+   "sessions": 0,
+   "orders": 0,
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m751",
+   "name": "Indians in Canberra, Queanbeyan & Googong",
+   "result": "Y",
+   "note": "live (joined)",
+   "sessions": 0,
+   "orders": 0,
+   "live": "2026-12-16"
+  },
+  {
+   "code": "m752",
+   "name": "Tarneit Gujarati Community",
+   "result": "Y",
+   "note": "live",
+   "sessions": 0,
+   "orders": 0,
+   "live": "2026-12-16"
   }
  ],
  "deferred": [
@@ -2353,11 +2459,11 @@
   },
   {
    "date": "2026-12-16",
-   "posts": 25,
-   "note": "25 of 25 submitted (18 live, 7 pending admin approval)",
+   "posts": 35,
+   "note": "25 of 25 submitted (18 live, 7 pending admin approval) + 10 extra live posts (m741-m752 Tarneit/Indian community groups) by a second run",
    "sessions": 70,
    "orders": 0,
-   "groups": 25
+   "groups": 35
   }
  ],
  "refreshed_at": "2026-12-16",
