@@ -171,13 +171,13 @@
   "reason": ""
  },
  "seo-report": {
-  "at": "2026-12-14T05:57+11:00",
-  "code_sha": "3131420a5ee2c4e9bc59d4632a0902139cb952e6",
+  "at": "2026-12-17T05:56+11:00",
+  "code_sha": "b53dd4d39b078b3f4c7eb726a49cc5e7a928c7a4",
   "data_through": null,
   "last_ok": "2026-11-15T23:41+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": false,
-  "reason": "Semrush reports still cost units (domain overview 10), which the cost rule forbids; not called, nothing published"
+  "reason": "Required Semrush reports are listed with a unit cost (cost rule); not called, nothing published"
  },
  "social-push": {
   "at": "2026-11-17T14:12+11:00",
