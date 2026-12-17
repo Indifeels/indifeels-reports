@@ -644,7 +644,7 @@
    "code": "m534",
    "name": "Melbourne Indians Official",
    "result": "Y",
-   "sessions": 6,
+   "sessions": 7,
    "note": "Business posts allowed Mon/Thu only",
    "live": "2026-12-10",
    "orders": 0
@@ -2143,7 +2143,7 @@
   {
    "code": "m936",
    "name": "Punjabi in brisbane",
-   "sessions": 1,
+   "sessions": 2,
    "orders": 0,
    "result": "Y",
    "note": "",
@@ -2501,7 +2501,7 @@
   {
    "code": "m778",
    "name": "Punjabis in Melbourne",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0,
    "result": "Y",
    "note": "",
@@ -2564,7 +2564,7 @@
   {
    "code": "m780",
    "name": "Punjabis living in Australia",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0,
    "result": "Y",
    "note": "",
@@ -2654,7 +2654,7 @@
   {
    "code": "m813",
    "name": "Indians in Australia",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0,
    "result": "Y",
    "note": "",
@@ -2690,7 +2690,7 @@
   {
    "code": "m797",
    "name": "Sikh United Melbourne Club",
-   "sessions": 0,
+   "sessions": 2,
    "orders": 0,
    "result": "Y",
    "note": "",
@@ -2776,7 +2776,7 @@
    "date": "2026-12-16",
    "posts": 35,
    "note": "25 of 25 submitted (18 live, 7 pending admin approval) + 10 extra live posts (m741-m752 Tarneit/Indian community groups) by a second run",
-   "sessions": 23,
+   "sessions": 24,
    "orders": 0,
    "groups": 35
   },
@@ -2785,11 +2785,11 @@
    "posts": 25,
    "groups": 25,
    "note": "25 of 25 submitted (24 live, 1 pending admin approval)",
-   "sessions": 4,
+   "sessions": 10,
    "orders": 0
   }
  ],
- "refreshed_at": "17 Dec 2026, 14:00",
+ "refreshed_at": "17 Dec 2026, 20:00",
  "questions": [],
  "more": [
   {
