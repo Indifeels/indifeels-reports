@@ -2044,7 +2044,7 @@
   {
    "code": "m833",
    "name": "Perth Indians (Official Group)",
-   "sessions": 0,
+   "sessions": 2,
    "orders": 0,
    "result": "Pending admin approval",
    "note": "",
@@ -2089,7 +2089,7 @@
   {
    "code": "m863",
    "name": "Sikhs in Perth",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0,
    "result": "Pending admin approval",
    "note": "",
@@ -2098,7 +2098,7 @@
   {
    "code": "m861",
    "name": "Indian in Perth WA",
-   "sessions": 0,
+   "sessions": 2,
    "orders": 0,
    "result": "Pending admin approval",
    "note": "",
@@ -2269,7 +2269,7 @@
   {
    "code": "m980",
    "name": "Punjabi In Adelaide",
-   "sessions": 0,
+   "sessions": 2,
    "orders": 0,
    "result": "Pending",
    "note": "Group-rules agreement popup appeared after Post; not confirmed, left for owner",
@@ -2551,6 +2551,150 @@
    "result": "Skipped: now a religious devotional group",
    "note": "not relevant for promotion",
    "live": null
+  },
+  {
+   "code": "m779",
+   "name": "Punjabis in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m780",
+   "name": "Punjabis living in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m781",
+   "name": "Punjabi In Australia ਅਪਣਾ ਪੰਜਾਬ",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m783",
+   "name": "Punjabi Girls in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m784",
+   "name": "Punjabi Community in Australia ਪੰਜਾਬੀ",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m702",
+   "name": "Hyderabadi Muslim Society of Sydney Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "entry questions not answered (asked owner)",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m808",
+   "name": "Perth Indian Australian Group",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: rules ban promotion",
+   "note": "",
+   "live": null
+  },
+  {
+   "code": "m810",
+   "name": "Indian ladies perth",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: rules ban promotion",
+   "note": "",
+   "live": null
+  },
+  {
+   "code": "m803",
+   "name": "Indians In Ellenbrook/Aveley/Dayton/Brabham/Swan",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m812",
+   "name": "Indians in Western Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m818",
+   "name": "Desi in perth",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: Marketplace restriction",
+   "note": "",
+   "live": null
+  },
+  {
+   "code": "m813",
+   "name": "Indians in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m814",
+   "name": "indians in PERTH",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: group paused",
+   "note": "",
+   "live": null
+  },
+  {
+   "code": "m793",
+   "name": "Indian Muslims in Sydney",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m666",
+   "name": "Malaysian - Singaporean Sikhs in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m797",
+   "name": "Sikh United Melbourne Club",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
   }
  ],
  "deferred": [
@@ -2638,14 +2782,14 @@
   },
   {
    "date": "2026-12-17",
-   "posts": 13,
-   "groups": 13,
-   "note": "13 of 25 submitted (12 live, 1 pending admin approval)",
+   "posts": 25,
+   "groups": 25,
+   "note": "25 of 25 submitted (24 live, 1 pending admin approval)",
    "sessions": 0,
    "orders": 0
   }
  ],
- "refreshed_at": "17 Dec 2026, 11:43",
+ "refreshed_at": "17 Dec 2026, 12:41",
  "questions": [],
  "more": [
   {
@@ -2706,25 +2850,33 @@
    "code": "m494",
    "name": "Indians in Tarneit, Werribee, Truganina, Point cook",
    "result": "Skipped: group paused",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m495",
    "name": "Hoppers crossing, Wyndham, Tarneit, point cook",
    "result": "Skipped: group paused",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m496",
    "name": "Melton, Thornhill Park, Rockbank Indian Community",
    "result": "Skipped: group paused",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m497",
    "name": "Indians In Woodlea-Rockbank",
    "result": "Pending admin approval",
-   "note": "earlier post already pending"
+   "note": "earlier post already pending",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m498",
@@ -2775,13 +2927,17 @@
    "code": "m503",
    "name": "Indians in Surrey Delta Burnaby Vancouver",
    "result": "Skipped: Canada group (non-Australian)",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m504",
    "name": "Indians living in Central Auckland & Melbourne",
    "result": "Pending admin approval",
-   "note": "entry questions (NZ) not answered"
+   "note": "entry questions (NZ) not answered",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m505",
@@ -2796,7 +2952,9 @@
    "code": "m506",
    "name": "Nepalese in Australia",
    "result": "Skipped: group paused",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m507",
@@ -2820,7 +2978,9 @@
    "code": "m509",
    "name": "(buy/sell group)",
    "result": "Skipped: Marketplace restriction",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m510",
@@ -2843,7 +3003,9 @@
    "code": "m513",
    "name": "Indians of WA",
    "result": "Group unavailable",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m514",
@@ -2867,13 +3029,17 @@
    "code": "m516",
    "name": "Indian Mums In Perth",
    "result": "Skipped: group paused",
-   "note": ""
+   "note": "",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m517",
    "name": "Indians in Western Australia (Perth)",
    "result": "Pending admin approval",
-   "note": "entry questions not answered"
+   "note": "entry questions not answered",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m518",
@@ -2888,19 +3054,25 @@
    "code": "m519",
    "name": "Indian in Perth",
    "result": "Join requested",
-   "note": "Join answers submitted 10 Dec"
+   "note": "Join answers submitted 10 Dec",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m520",
    "name": "Indian Community in Perth",
    "result": "Pending admin approval",
-   "note": "entry questions (city/postcode) not answered"
+   "note": "entry questions (city/postcode) not answered",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m521",
    "name": "South Indians in Melbourne",
    "result": "Skipped",
-   "note": "private, 1 post a month"
+   "note": "private, 1 post a month",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m522",
@@ -2923,20 +3095,24 @@
    "name": "Indians in Melbourne",
    "result": "Skipped",
    "note": "not attempted today",
-   "sessions": 1
+   "sessions": 1,
+   "orders": 0
   },
   {
    "code": "m525",
    "name": "Indians in Melton",
    "result": "Skipped",
-   "note": "composer not available"
+   "note": "composer not available",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m526",
    "name": "Indian Community in Melbourne",
    "result": "Pending",
    "note": "Post already pending approval",
-   "sessions": 1
+   "sessions": 1,
+   "orders": 0
   },
   {
    "code": "m527",
@@ -2950,7 +3126,9 @@
    "code": "m529",
    "name": "Melbourne Indian Group",
    "result": "Skipped",
-   "note": "Marketplace restriction"
+   "note": "Marketplace restriction",
+   "sessions": 0,
+   "orders": 0
   },
   {
    "code": "m530",
@@ -3531,6 +3709,42 @@
   ],
   "m778": [
    "2026-12-17"
+  ],
+  "m779": [
+   "2026-12-17"
+  ],
+  "m780": [
+   "2026-12-17"
+  ],
+  "m781": [
+   "2026-12-17"
+  ],
+  "m783": [
+   "2026-12-17"
+  ],
+  "m784": [
+   "2026-12-17"
+  ],
+  "m702": [
+   "2026-12-17"
+  ],
+  "m803": [
+   "2026-12-17"
+  ],
+  "m812": [
+   "2026-12-17"
+  ],
+  "m813": [
+   "2026-12-17"
+  ],
+  "m793": [
+   "2026-12-17"
+  ],
+  "m666": [
+   "2026-12-17"
+  ],
+  "m797": [
+   "2026-12-17"
   ]
  },
  "pending_since": {
@@ -3817,7 +4031,7 @@
   "m663": 22000000,
   "m664": 30000000,
   "m665": 15000000,
-  "m666": 126000000,
+  "m666": 126,
   "m667": 4000000,
   "m668": 106000000,
   "m669": 753000000,
@@ -3853,7 +4067,7 @@
   "m699": 797000000,
   "m700": 749000000,
   "m701": 20000000,
-  "m702": 516000000,
+  "m702": 599,
   "m703": 247000000,
   "m704": 150,
   "m705": 99000000,
@@ -3930,12 +4144,12 @@
   "m776": 314,
   "m777": 34000000,
   "m778": 289,
-  "m779": 365000000,
-  "m780": 420000000,
-  "m781": 3300,
+  "m779": 438,
+  "m780": 541,
+  "m781": 5900,
   "m782": 410000000,
-  "m783": 465000000,
-  "m784": 2300,
+  "m783": 457,
+  "m784": 2700,
   "m785": 13000000,
   "m786": 1400,
   "m787": 2600,
@@ -3944,17 +4158,17 @@
   "m790": 149000000,
   "m791": 10100,
   "m792": 49000000,
-  "m793": 623000000,
+  "m793": 2400,
   "m794": 2200,
   "m795": 21000000,
   "m796": 731000000,
-  "m797": 696000000,
+  "m797": 885,
   "m798": 90000000,
   "m799": 18200,
   "m800": 24700,
   "m801": 35700,
   "m802": 16800,
-  "m803": 5900,
+  "m803": 5700,
   "m804": 1500,
   "m805": 53700,
   "m806": 22300,
@@ -3963,8 +4177,8 @@
   "m809": 1800,
   "m810": 5100,
   "m811": 68300,
-  "m812": 1800,
-  "m813": 7800,
+  "m812": 4100,
+  "m813": 12100,
   "m814": 34000000,
   "m815": 987000000,
   "m816": 11100,
