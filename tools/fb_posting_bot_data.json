@@ -2206,7 +2206,7 @@
   {
    "code": "m974",
    "name": "Punjabi mum's in Adelaide",
-   "sessions": 2,
+   "sessions": 3,
    "orders": 0,
    "result": "Y",
    "note": "",
@@ -2785,11 +2785,11 @@
    "posts": 25,
    "groups": 25,
    "note": "25 of 25 submitted (24 live, 1 pending admin approval)",
-   "sessions": 10,
+   "sessions": 11,
    "orders": 0
   }
  ],
- "refreshed_at": "17 Dec 2026, 20:00",
+ "refreshed_at": "18 Dec 2026, 04:00",
  "questions": [],
  "more": [
   {
@@ -3794,9 +3794,9 @@
   "m1027": "2026-12-16",
   "m980": "2026-12-16",
   "m1045": "2026-12-17",
-  "m510": "2026-12-17",
-  "m517": "2026-12-17",
-  "m520": "2026-12-17"
+  "m510": "2026-12-18",
+  "m517": "2026-12-18",
+  "m520": "2026-12-18"
  },
  "members": {
   "m401": 31000,
