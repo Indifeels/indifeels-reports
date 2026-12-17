@@ -2407,6 +2407,150 @@
    "result": "Skipped",
    "note": "Free-text participation question appeared after Post; left unanswered",
    "live": ""
+  },
+  {
+   "code": "m659",
+   "name": "Pakistanis in Hobart (Australia)",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m660",
+   "name": "All Pakistani in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m757",
+   "name": "GUJARATI'S in ALL OVER WORLD..",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m760",
+   "name": "Gujarati Community Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "joined",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m761",
+   "name": "Punjabi in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m763",
+   "name": "Punjabi Community in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m765",
+   "name": "Aussie Punjabi Community",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m769",
+   "name": "Punjabi Community in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m776",
+   "name": "punjabi in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m756",
+   "name": "All N.R.I Gujarati",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m778",
+   "name": "Punjabis in Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m676",
+   "name": "Australian Sikh community",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: Marketplace restriction",
+   "note": "",
+   "live": null
+  },
+  {
+   "code": "m764",
+   "name": "Punjabi in Australia (Australia ch rehnde)",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: Marketplace restriction",
+   "note": "",
+   "live": null
+  },
+  {
+   "code": "m759",
+   "name": "Gujarati families in Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: rules ban business posts",
+   "note": "",
+   "live": null
+  },
+  {
+   "code": "m771",
+   "name": "Punjabi Community in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: business promotion Fridays only",
+   "note": "post on a Friday",
+   "live": null
+  },
+  {
+   "code": "m770",
+   "name": "Punjabi in Australia (renamed Dhan Dhan Baba Deep Singh Ji)",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: now a religious devotional group",
+   "note": "not relevant for promotion",
+   "live": null
   }
  ],
  "deferred": [
@@ -2494,14 +2638,14 @@
   },
   {
    "date": "2026-12-17",
-   "posts": 2,
-   "note": "2 of 25 submitted (1 live, 1 pending); sheet has no more fresh groups, repost decision needed",
+   "posts": 13,
+   "groups": 13,
+   "note": "13 of 25 submitted (12 live, 1 pending admin approval)",
    "sessions": 0,
-   "orders": 0,
-   "groups": 2
+   "orders": 0
   }
  ],
- "refreshed_at": "17 Dec 2026, 04:01",
+ "refreshed_at": "17 Dec 2026, 11:43",
  "questions": [],
  "more": [
   {
@@ -3354,6 +3498,39 @@
   ],
   "m1061": [
    "2026-12-17"
+  ],
+  "m659": [
+   "2026-12-17"
+  ],
+  "m660": [
+   "2026-12-17"
+  ],
+  "m757": [
+   "2026-12-17"
+  ],
+  "m760": [
+   "2026-12-17"
+  ],
+  "m761": [
+   "2026-12-17"
+  ],
+  "m763": [
+   "2026-12-17"
+  ],
+  "m765": [
+   "2026-12-17"
+  ],
+  "m769": [
+   "2026-12-17"
+  ],
+  "m776": [
+   "2026-12-17"
+  ],
+  "m756": [
+   "2026-12-17"
+  ],
+  "m778": [
+   "2026-12-17"
   ]
  },
  "pending_since": {
@@ -3633,8 +3810,8 @@
   "m656": 5300,
   "m657": 13000,
   "m658": 92800,
-  "m659": 7200,
-  "m660": 1100,
+  "m659": 10900,
+  "m660": 11600,
   "m661": 1500,
   "m662": 13000000,
   "m663": 22000000,
@@ -3730,29 +3907,29 @@
   "m753": 20500,
   "m754": 265000000,
   "m755": 2200,
-  "m756": 141000000,
-  "m757": 15600,
+  "m756": 430,
+  "m757": 21900,
   "m758": 6800,
-  "m759": 21000000,
-  "m760": 11200,
-  "m761": 1100,
+  "m759": 386,
+  "m760": 17000,
+  "m761": 2300,
   "m762": 23100,
-  "m763": 9500,
+  "m763": 12300,
   "m764": 1600,
-  "m765": 11900,
+  "m765": 18700,
   "m766": 21000000,
   "m767": 14000000,
   "m768": 83000000,
-  "m769": 234000000,
+  "m769": 275,
   "m770": 27000000,
   "m771": 863000000,
   "m772": 626000000,
   "m773": 78000000,
   "m774": 255000000,
   "m775": 257000000,
-  "m776": 220000000,
+  "m776": 314,
   "m777": 34000000,
-  "m778": 129000000,
+  "m778": 289,
   "m779": 365000000,
   "m780": 420000000,
   "m781": 3300,
