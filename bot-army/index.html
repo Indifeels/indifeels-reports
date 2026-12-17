@@ -320,7 +320,10 @@ const isRun=r=>r.status==='approved'&&r.work_state!=='merged';
 const isDone=r=>['applied','failed'].includes(r.status);
 const byRank=(a,b)=>(a.director_rank||999)-(b.director_rank||999);
 const of=id=>id==='semrush'?ROWS.filter(r=>r.payload&&r.payload.sem_area):ROWS.filter(r=>boardOf(r)===id);
-const running=()=>ROWS.find(r=>r.status==='approved'&&['working','start'].includes(r.work_state));
+let LINK={};
+const localJob=r=>LIVE.seo.includes(r.bot)&&(r.payload?.browser===true||r.payload?.browser==='true'||r.area==='Google reviews'||r.payload?.sem_area||r.payload?.board==='semrush'||/sem[ -]?rush|\bsem-/i.test([r.area,r.id,r.title,r.change_detail,r.thread?.at(-1)?.text].join(' ')));
+const workerBar=()=>'<div class="r acts"><b>Veronica · PC</b> '+(LINK.paired?(LINK.seen?'Last contact '+esc(new Date(LINK.seen).toLocaleString('en-AU')):'Waiting for first contact'):'Not paired')+' <button class="btn" data-pair>Pair PC</button>'+(LINK.paired?' <button class="btn" data-unpair>Disconnect</button>':'')+' <a href="./worker-setup.html" target="_blank" rel="noopener">Setup guide</a></div>';
+const running=()=>ROWS.find(r=>r.status==='approved'&&['working','start'].includes(r.work_state)&&!(r.work_state==='start'&&localJob(r)));
 const blocker=r=>{const d=r.depends_on&&ROWS.find(x=>x.id===r.depends_on);return d&&!['applied','seen','rejected','cancelled'].includes(d.status)?d:null};
 const whenTxt=t=>new Date(t).toLocaleString('en-AU',{weekday:'short',hour:'numeric',minute:'2-digit'});
 function counts(list){return {ok:list.filter(isOk).length,start:list.filter(r=>isRun(r)&&!r.work_state).length,queued:list.filter(r=>isRun(r)&&['start','working','scheduled'].includes(r.work_state)).length,help:list.filter(r=>isRun(r)&&r.work_state==='help').length,done:list.filter(r=>r.status==='applied').length}}
@@ -338,10 +341,10 @@ function trail(r,d){
   const mine=m.by==='owner',name=mine?(PEOPLE[m.who]?PEOPLE[m.who].n:m.who||'Owner'):'Bot';
   const n=/^Answered doubt (\d+)$/.exec(m.action||''),cur=n&&d[n[1]-1];
   const q=m.q||(cur&&cur.a===m.text?cur.q:'');
-  return `<div class="msg ${mine?'mine':''}"><small>${esc([name,m.action,at(m.at)].filter(Boolean).join(' · '))}</small>${q?`<small>Q: ${esc(q)}</small>`:''}${m.text?`<div>${esc(/Open the Veronica worker/.test(m.text)?'Could not start: the button could not reach your computer. This is fixed now.':m.text)}</div>`:''}</div>`;
+  return `<div class="msg ${mine?'mine':''}"><small>${esc([name,m.action,at(m.at)].filter(Boolean).join(' · '))}</small>${q?`<small>Q: ${esc(q)}</small>`:''}${m.text?`<div>${esc(m.text)}</div>`:''}</div>`;
  };
  const key='c'+r.id,open=S.open[key],last=[...th].reverse().find(m=>m.by==='agent'&&m.text);
- const now=['start','working'].includes(r.work_state)?'⚙️ The bot is working on this. This page updates by itself.':r.awaiting==='agent'?'⏳ Saved. Waiting for the bot to read it.':r.awaiting==='owner'?'🔴 Your turn: reply below.':'';
+ const now=r.work_state==='start'?(localJob(r)?'Queued for Chrome. Waiting for pickup.':'Start requested. Waiting for pickup.'):r.work_state==='working'?'⚙️ The bot is working on this. This page updates by itself.':r.awaiting==='agent'?'⏳ Saved. Waiting for the bot to read it.':r.awaiting==='owner'?'🔴 Your turn: reply below.':'';
  const head=th.length?`<button class="btn" data-toggle="${esc(key)}" aria-expanded="${!!open}">${open?'▾':'▸'} Conversation (${th.length})</button>`:'';
  const shown=open?th:last?[last]:[];
  return head+(shown.length?`<div class="trail">${shown.map(bubble).join('')}</div>`:'')+(now?`<p class="note">${now}</p>`:'');
@@ -367,7 +370,7 @@ function briefLines(r){
  const b=p.brief||{w:r.director_line||r.title,c:first(r.change_detail),i:first(r.why),r:r.risk==='info'?'None':'',rt:r.risk==='info'?'Information only':undo[r.reversible]||''};
  const rc={None:'#4da3ff',Low:'#2ee6a8',Medium:'#ff9f43',High:'#ff5a5f'}[b.r]||'#ff9f43';
  const kv=(l,c,v,x)=>v||x?`<div class="kv"><b style="--k:${c}">${l}</b><span>${x||''}${esc(v)}</span></div>`:'';
- const where=r.risk==='info'?'':p.browser?'Now when you press Start, or pick a time with ⏰ (computer on, Chrome open)':'Now when you press Start, or pick a time with ⏰';
+ const where=r.risk==='info'?'':localJob(r)?'Start queues this for Chrome. Keep the PC worker and Chrome open. The paired pilot returns research for review.':'Now when you press Start, or pick a time with ⏰';
  return kv('What','#4da3ff',b.w)+kv('I will','#ffb020',b.p)+kv('When','#7cc0ff',where)+kv('My advice','#2ee6a8',b.d)+kv('Changes','#b79cff',b.c)+kv('Impact','#22d3ee',b.i)+
   kv('Risk',rc,b.rt,b.r?`<em style="--k:${rc}">${esc(b.r)}</em>`:'')+kv('Who','#ff8ac2',b.who);
 }
@@ -378,13 +381,13 @@ function lineRow(r,showBoard){
  if(isOk(r))acts=r.risk==='info'?(r.status==='pending'?btn('seen','Got it'):''):btn('approve','Approve','grn')+btn('reject','Not approve','red');
  else if(isRun(r)){
   const wait=blocker(r),other=running();
-  if(r.work_state==='working'||r.work_state==='start')acts='<span class="note">⚙️ Working</span>'+(r.work_state==='start'?btn('stop','Stop'):'');
+  if(r.work_state==='working'||r.work_state==='start')acts='<span class="note">'+(r.work_state==='working'?'⚙ Working':localJob(r)?'Queued for Chrome':'Start requested')+'</span>'+(r.work_state==='start'?btn('stop','Stop'):'');
   else if(r.work_state==='scheduled')acts=`<span class="note">⏰ ${whenTxt(r.start_at)}${wait?' (after #'+esc(wait.director_rank)+')':''}</span>`+btn('unschedule','Cancel time');
   else{
    if(r.work_state==='help')acts='<span class="note" style="color:var(--red)">❗ Needs help</span>';
    if(wait)acts+=`<span class="note">🔒 Start after #${esc(wait.director_rank)}</span>`;
    else if(other)acts+=`<span class="note">Waits for #${esc(other.director_rank)}</span>`;
-   else acts+=`<button class="btn gold go" data-go-start="${esc(r.id)}" title="Hold to pick a time">▶ Start</button>`;
+   else acts+=`<button class="btn gold go" data-go-start="${esc(r.id)}" title="Hold to pick a time">${open?'▶ Start':'Review &amp; start'}</button>`;
    acts+=`<button class="btn" data-pick="${esc(r.id)}" aria-label="Schedule start" title="Schedule start">⏰</button>`;
   }
  }else acts=`<span class="note">${r.status==='failed'?'Failed':'Done'}</span>`+(k==='seo'||k==='semrush'?btn('incomplete','Incomplete'):'');
@@ -402,7 +405,7 @@ function lineRow(r,showBoard){
  if(S.open[mk])h+=`<div class="dq"><p><b>${esc(r.title)}</b> <span class="note">${esc(r.id)}</span></p>${r.why?`<p>${esc(r.why)}</p>`:''}${r.change_detail?`<p class="pre"><b>Change:</b> ${esc(r.change_detail)}</p>`:''}${r.result_note&&!isDone(r)?`<p><b>Last result:</b> ${esc(r.result_note)}</p>`:''}</div>`;
  if(d.length)h+=`<b>Director's doubts</b>`+d.map((x,i)=>{const key=r.id+'|'+i;return `<div class="dq">${i+1}. ${esc(x.q)}${x.a?`<div class="r"><span>↳ ${esc(x.a)}</span><span class="tag">${x.ai?(x.v?'Drafted by AI, vouched by '+esc(x.v):'Drafted by AI'):'Answered by '+esc(x.by)}</span>${x.ai&&!x.v?`<button class="btn grn" data-vouch="${esc(key)}">Vouch</button>`:''}</div>`:''}<div class="r">${box(key,x.a?'Change the answer':'Your answer')}</div><div class="r acts">${mic(key)}<button class="btn blu" data-answer="${esc(key)}">Save</button></div></div>`}).join('');
  h+=trail(r,d);
- h+=`<div class="dq">${box(r.id,'Your reply, doubt or note for the bot')}<div class="r acts">${mic(r.id)}<button class="btn" data-note-send="${esc(r.id)}">Save</button>${canStart(r)?`<button class="btn gold" data-note-start="${esc(r.id)}">Save &amp; start</button>`:''}</div></div>`;
+ h+=`<div class="dq">${box(r.id,'Your reply, doubt or note for the bot')}<div class="r acts">${mic(r.id)}<button class="btn" data-note-send="${esc(r.id)}">${LIVE.seo.includes(r.bot)&&!['start','working','scheduled'].includes(r.work_state)?'Ask Veronica':'Save'}</button>${canStart(r)?`<button class="btn gold" data-note-start="${esc(r.id)}">Send instructions &amp; start</button>`:''}</div></div>`;
  if(isRun(r)&&!['start','working'].includes(r.work_state))h+=`<div class="acts">${btn('done','Completed by me','grn')}${r.work_state==='help'?'':btn('help','Needs help')}${btn('cancel','Cancel task')}</div>`;
  return h+'</div></div>';
 }
@@ -414,7 +417,7 @@ function lists(list,showBoard){
  return sec('🟠 Needs your approval',f.filter(isOk).sort(byRank))+sec('▶️ Approved: start in this order',f.filter(isRun).sort(byRank))+
   `<button class="btn sec" data-toggle="done">${S.open.done?'▾':'▸'} ✅ Done (${done.length})</button>${S.open.done?done.slice(0,20).map(r=>lineRow(r,showBoard)).join(''):''}`;
 }
-const status=()=>LOADMSG?`<div class="note" style="margin-top:12px">${LOADMSG}</div>`:READY?'':'<div class="warn">⚠️ Start is not connected yet. One 2-minute setup is needed before Start or ⏰ will work.</div>';
+const status=()=>workerBar()+ (LOADMSG?`<div class="note" style="margin-top:12px">${LOADMSG}</div>`:READY?'':'<div class="warn">⚠️ Start is not connected yet. One 2-minute setup is needed before Start or ⏰ will work.</div>');
 
 function sumStrip(){const c=counts(ROWS);return `<div class="sum"><div><span>Boards active</span><b>${Object.keys(LIVE).length}</b></div><div><span>Boards to set up</span><b>${BOTS.length-Object.keys(LIVE).length}</b></div><div><span>Need your approval</span><b>${c.ok}</b></div><div><span>Waiting to start</span><b>${c.start}</b></div></div>`}
 function vArmy(){
@@ -540,11 +543,12 @@ async function load(){
   if(!session){LOADMSG='Sign in on the <a href="../">Reports hub</a> first, then open Bot Army.';return render()}
   WHO=(session.user.email||'').split('@')[0];
   const names=Object.values(LIVE).flat();
-  const [d,run,ready,sem]=await Promise.all([
+  const [d,run,ready,sem,link]=await Promise.all([
    sb.from('cc_decisions').select('id,bot,title,why,change_detail,risk,status,result_note,thread,awaiting,payload,updated_at,work_state,director_rank,director_line,director_doubts,start_at,depends_on').in('bot',names).order('created_at',{ascending:false}).limit(300),
    sb.from('cc_bot_runs').select('bot,ran_at,summary').in('bot',names).order('ran_at',{ascending:false}).limit(20),
    sb.rpc('bot_ready'),
-   sb.from('seo_agent_state').select('value').eq('key','semrush_areas').maybeSingle()]);
+   sb.from('seo_agent_state').select('value').eq('key','semrush_areas').maybeSingle(),sb.rpc('veronica_control',{})]);
+   LINK=link.data||{};
   if(d.error)throw d.error;
   ROWS=d.data||[];RUNS=run.data||[];READY=ready.data===true;SEM=sem.data?sem.data.value:null;
   LOADMSG=ROWS.length?'':'No tasks visible for this sign-in. Only admins see the lists.';
@@ -552,7 +556,7 @@ async function load(){
  render();
 }
 async function change(id,kind,text,i){
- const cur=await sb.from('cc_decisions').select('bot,status,work_state,thread,director_doubts').eq('id',id).maybeSingle();
+ const cur=await sb.from('cc_decisions').select('bot,status,work_state,thread,director_doubts,updated_at').eq('id',id).maybeSingle();
  if(cur.error||!cur.data)throw new Error('Task not found. Reload the page.');
  const c=cur.data,now=new Date().toISOString(),ok=['pending','acknowledged'];
  const th=Array.isArray(c.thread)?c.thread.slice():[];
@@ -568,12 +572,15 @@ async function change(id,kind,text,i){
  else if(kind==='cancel'){from=['approved'];label='Cancelled';Object.assign(u,{status:'cancelled',work_state:null})}
  else if(kind==='done'){from=['approved'];label='Completed';Object.assign(u,{status:'applied',work_state:null,applied_at:now,awaiting:null,result_note:'Marked completed by '+WHO})}
  else if(kind==='incomplete'){from=['applied','failed'];label='Incomplete';Object.assign(u,{status:'approved',work_state:null,applied_at:null,awaiting:'agent'})}
- else if(kind==='note'){label='Note';u.awaiting='agent'}
+ else if(kind==='instructions'){from=['approved'];label='Instructions';if(['working','start','merged'].includes(c.work_state))throw new Error('Already started or merged. Reload the page.')}
+ else if(kind==='note'){label=LIVE.seo.includes(c.bot)&&!['start','working','scheduled'].includes(c.work_state)?'Ask':'Note';u.awaiting='agent'}
  else if(kind==='answer'){if(!d[i])throw new Error('Doubt not found.');asked=d[i].q;d[i]={q:d[i].q,a:text,by:WHO,ai:false};label='Answered doubt '+(i+1);u.director_doubts=d;u.awaiting='agent'}
  else if(kind==='vouch'){if(!d[i])throw new Error('Doubt not found.');d[i].v=WHO;label='Vouched doubt '+(i+1);u.director_doubts=d}
  th.push({at:now,by:'owner',who:WHO,action:label,text:text||'',...(asked?{q:asked}:{})});u.thread=th;
  let q=sb.from('cc_decisions').update(u).eq('id',id);
  if(from)q=q.in('status',from);
+ if(c.updated_at)q=q.eq('updated_at',c.updated_at);
+ if(kind==='stop'||kind==='unschedule')q=q.eq('work_state',c.work_state);
  const r=await q.select('id');
  if(r.error)throw r.error;
  if(!r.data.length)throw new Error('This task already changed. Reload the page.');
@@ -589,7 +596,7 @@ let HOLD=null,HELD=false;
 document.addEventListener('pointerdown',e=>{HELD=false;const el=e.target.closest('[data-go-start]');if(!el)return;HOLD=setTimeout(()=>{HELD=true;openPick(el.dataset.goStart)},600)});
 ['pointerup','pointercancel','scroll'].forEach(n=>document.addEventListener(n,()=>clearTimeout(HOLD),true));
 document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-go-start]'))e.preventDefault()});
-setInterval(()=>{if(ROWS.some(r=>r.status==='approved'&&['start','working','scheduled'].includes(r.work_state))&&!S.pick&&!REC&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!document.hidden)load()},30000);
+setInterval(()=>{if((LINK.paired||ROWS.some(r=>r.awaiting==='agent'||['start','working','scheduled'].includes(r.work_state)))&&!S.pick&&!REC&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!document.hidden)load()},30000);
 async function run(el,id,kind,text,i,key){
  el.disabled=true;
  try{await change(id,kind,text,i);if(key)delete S.draft[key];await load()}
@@ -599,20 +606,25 @@ async function run(el,id,kind,text,i,key){
 async function noteStart(el,id){
  const t=(S.draft[id]||'').trim();el.disabled=true;
  try{
-  if(t){await change(id,'note',t);delete S.draft[id]}
+  if(t){await change(id,'instructions',t);delete S.draft[id]}
   const r=await sb.rpc('bot_start',{p_id:id});if(r.error)throw r.error;
  }catch(e){alert(e.message)}
  await load();
 }
 
 /* ---------- events ---------- */
-document.addEventListener('click',e=>{
+document.addEventListener('click',async e=>{
  const q=s=>e.target.closest(s);let el;
  if(HELD){HELD=false;return}
+ if(q('[data-pair],[data-unpair]')){
+ const code=q('[data-pair]')?window.prompt('Paste the fingerprint shown on your own computer. Pairing grants access to Veronica questions and browser tasks.'):confirm('Disconnect this PC?')?'':null;
+ if(code===null||(!q('[data-unpair]')&&!code.trim()))return;
+ const result=await sb.rpc('veronica_control',{code:code.trim()});if(result.error)alert(result.error.message);await load();return
+ }
  if(el=q('[data-mic]')){micToggle(el.dataset.mic);return}
  if(q('[data-do],[data-answer],[data-note-send],[data-note-start]'))micStop();
  if(el=q('[data-note-start]')){noteStart(el,el.dataset.noteStart);return}
- if(el=q('[data-go-start]')){startNow(el,el.dataset.goStart);return}
+ if(el=q('[data-go-start]')){const id=el.dataset.goStart;if((S.draft[id]||'').trim()){alert('Send your question first, or use Send instructions & start.');return}startNow(el,id);return}
  if(el=q('[data-pick]')){openPick(el.dataset.pick||null);return}
  if(el=q('[data-sched]')){const t=new Date(S.when);if(!READY){alert('Start is not connected yet.');return}if(!(t>new Date())){alert('Pick a time in the future.');return}const id=el.dataset.sched;S.pick=null;run(el,id,'schedule','',t.toISOString());return}
  if(el=q('[data-do]')){const id=el.dataset.id;run(el,id,el.dataset.do,(S.draft[id]||'').trim(),null,id);return}
