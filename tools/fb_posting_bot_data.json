@@ -5,7 +5,7 @@
   "verified": "2026-12-04"
  },
  "round": 1,
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
@@ -2380,6 +2380,33 @@
    "sessions": 0,
    "orders": 0,
    "live": "2026-12-16"
+  },
+  {
+   "code": "m1045",
+   "name": "Indian Events In Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m1061",
+   "name": "Gujarati lives in Melton",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-17"
+  },
+  {
+   "code": "m1049",
+   "name": "Indians in Regional SA (Mount Gambier)",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Free-text participation question appeared after Post; left unanswered",
+   "live": ""
   }
  ],
  "deferred": [
@@ -2389,7 +2416,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m1043",
+ "next_group": "m1151",
  "history": [
   {
    "date": "2026-12-04",
@@ -2464,6 +2491,14 @@
    "sessions": 23,
    "orders": 0,
    "groups": 35
+  },
+  {
+   "date": "2026-12-17",
+   "posts": 2,
+   "note": "2 of 25 submitted (1 live, 1 pending); sheet has no more fresh groups, repost decision needed",
+   "sessions": 0,
+   "orders": 0,
+   "groups": 2
   }
  ],
  "refreshed_at": "17 Dec 2026, 04:01",
@@ -3313,6 +3348,12 @@
   ],
   "m752": [
    "2026-12-16"
+  ],
+  "m1045": [
+   "2026-12-17"
+  ],
+  "m1061": [
+   "2026-12-17"
   ]
  },
  "pending_since": {
@@ -3363,7 +3404,8 @@
   "m980": "2026-12-16",
   "m510": "2026-12-17",
   "m517": "2026-12-17",
-  "m520": "2026-12-17"
+  "m520": "2026-12-17",
+  "m1045": "2026-12-17"
  },
  "members": {
   "m401": 31000,
