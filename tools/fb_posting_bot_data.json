@@ -5,7 +5,7 @@
   "verified": "2026-12-04"
  },
  "round": 1,
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
@@ -644,7 +644,7 @@
    "code": "m534",
    "name": "Melbourne Indians Official",
    "result": "Y",
-   "sessions": 7,
+   "sessions": 8,
    "note": "Business posts allowed Mon/Thu only",
    "live": "2026-12-10",
    "orders": 0
@@ -2695,6 +2695,391 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-17"
+  },
+  {
+   "code": "m823",
+   "name": "Indian community in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m831",
+   "name": "Indians in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m843",
+   "name": "AUSSIE INDIANS",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m856",
+   "name": "Indians In Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m921",
+   "name": "Australian Indian Community",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m957",
+   "name": "Punjab in Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m979",
+   "name": "Melbourne Vasde Punjabi",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m977",
+   "name": "Punjabi In Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m997",
+   "name": "Punjab In Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m1001",
+   "name": "Pakenham Punjabi Group",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m1012",
+   "name": "Punjabi community in melton",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m1014",
+   "name": "Indians in Sydenham, Carolines Spring, Plumpton, Melton, Taylors Hill",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m1015",
+   "name": "Indians in Victoria",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m1018",
+   "name": "Indian Community @ Sydenham-Keilor-Taylors Hill",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m1019",
+   "name": "indian womens in north melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m1084",
+   "name": "Indian Community in Wyndham",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m1038",
+   "name": "Tamil community melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m1055",
+   "name": "Indian Community In Ballarat",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m1013",
+   "name": "Melton Indian Residents",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m1099",
+   "name": "Melbourne Telangana Group",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m1085",
+   "name": "Namaskar Gujarat MELBOURNE",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m1051",
+   "name": "Melbourne Indian Group",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m1017",
+   "name": "INDIA AT MELTON VICTORIA",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m1006",
+   "name": "All Indian's in Melbourne.... Haryanvi & Punjabi only",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m999",
+   "name": "Punjabi Vasde Melborne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "",
+   "live": "2026-12-18"
+  },
+  {
+   "code": "m956",
+   "name": "Punjabi In Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested 18 Dec",
+   "note": ""
+  },
+  {
+   "code": "m1059",
+   "name": "Indian community in Western Suburbs of Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested 18 Dec",
+   "note": ""
+  },
+  {
+   "code": "m1063",
+   "name": "Gujrati Community in Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested 18 Dec",
+   "note": ""
+  },
+  {
+   "code": "m1035",
+   "name": "Indians In Melbourne Group",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested 18 Dec",
+   "note": ""
+  },
+  {
+   "code": "m1090",
+   "name": "Gujarati Community in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested 18 Dec",
+   "note": "entry question (Gujarati in Australia?) not answered, sent to owner"
+  },
+  {
+   "code": "m839",
+   "name": "INDIANS IN AUSTRALIA",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: group paused",
+   "note": ""
+  },
+  {
+   "code": "m841",
+   "name": "Indians in Melbourne (Unlimited)",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: group paused",
+   "note": ""
+  },
+  {
+   "code": "m1025",
+   "name": "Indians In Melbourne 2",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: group paused",
+   "note": ""
+  },
+  {
+   "code": "m1053",
+   "name": "INDIAN IN AUSTRALIA",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: group paused",
+   "note": ""
+  },
+  {
+   "code": "m853",
+   "name": "Indians in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: rules ban promotion",
+   "note": ""
+  },
+  {
+   "code": "m854",
+   "name": "Indians Living in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: rules ban promotion",
+   "note": ""
+  },
+  {
+   "code": "m976",
+   "name": "Australian Punjabi Bhaichara",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: rules ban promotion",
+   "note": ""
+  },
+  {
+   "code": "m981",
+   "name": "Punjabi in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: rules ban promotion",
+   "note": ""
+  },
+  {
+   "code": "m1054",
+   "name": "Telugu And Tamil Community Of Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: rules ban promotion",
+   "note": ""
+  },
+  {
+   "code": "m1056",
+   "name": "Indians in Latrobe University Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: rules ban promotion",
+   "note": ""
+  },
+  {
+   "code": "m1060",
+   "name": "Telanganites in Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: rules ban promotion",
+   "note": ""
+  },
+  {
+   "code": "m847",
+   "name": "Indians In Melbourne",
+   "sessions": 1,
+   "orders": 0,
+   "result": "Skipped: rules ban promotion",
+   "note": "posted 18 Dec then deleted: rules allow only paid promotion"
+  },
+  {
+   "code": "m851",
+   "name": "Indians in Australia - Official",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: rules ban promotion",
+   "note": "posted 18 Dec then deleted: rule 3 no promotions"
+  },
+  {
+   "code": "m1082",
+   "name": "Truganina and Williams Landing Indian Community",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped: Marketplace restriction",
+   "note": ""
+  },
+  {
+   "code": "m1048",
+   "name": "Mernda Indian community",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Group unavailable",
+   "note": ""
   }
  ],
  "deferred": [
@@ -2704,7 +3089,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m804",
+ "next_group": "m998",
  "history": [
   {
    "date": "2026-12-04",
@@ -2786,6 +3171,14 @@
    "groups": 25,
    "note": "25 of 25 submitted (24 live, 1 pending admin approval)",
    "sessions": 11,
+   "orders": 0
+  },
+  {
+   "date": "2026-12-18",
+   "posts": 25,
+   "groups": 25,
+   "note": "25 of 25 submitted (0 live yet, 25 pending admin approval) + 5 join requests; 2 posts deleted (groups ban promotion)",
+   "sessions": 121,
    "orders": 0
   }
  ],
@@ -3745,6 +4138,81 @@
   ],
   "m797": [
    "2026-12-17"
+  ],
+  "m823": [
+   "2026-12-18"
+  ],
+  "m831": [
+   "2026-12-18"
+  ],
+  "m843": [
+   "2026-12-18"
+  ],
+  "m856": [
+   "2026-12-18"
+  ],
+  "m921": [
+   "2026-12-18"
+  ],
+  "m957": [
+   "2026-12-18"
+  ],
+  "m979": [
+   "2026-12-18"
+  ],
+  "m977": [
+   "2026-12-18"
+  ],
+  "m997": [
+   "2026-12-18"
+  ],
+  "m1001": [
+   "2026-12-18"
+  ],
+  "m1012": [
+   "2026-12-18"
+  ],
+  "m1014": [
+   "2026-12-18"
+  ],
+  "m1015": [
+   "2026-12-18"
+  ],
+  "m1018": [
+   "2026-12-18"
+  ],
+  "m1019": [
+   "2026-12-18"
+  ],
+  "m1084": [
+   "2026-12-18"
+  ],
+  "m1038": [
+   "2026-12-18"
+  ],
+  "m1055": [
+   "2026-12-18"
+  ],
+  "m1013": [
+   "2026-12-18"
+  ],
+  "m1099": [
+   "2026-12-18"
+  ],
+  "m1085": [
+   "2026-12-18"
+  ],
+  "m1051": [
+   "2026-12-18"
+  ],
+  "m1017": [
+   "2026-12-18"
+  ],
+  "m1006": [
+   "2026-12-18"
+  ],
+  "m999": [
+   "2026-12-18"
   ]
  },
  "pending_since": {
@@ -3796,7 +4264,32 @@
   "m1045": "2026-12-17",
   "m510": "2026-12-18",
   "m517": "2026-12-18",
-  "m520": "2026-12-18"
+  "m520": "2026-12-18",
+  "m823": "2026-12-18",
+  "m831": "2026-12-18",
+  "m843": "2026-12-18",
+  "m856": "2026-12-18",
+  "m921": "2026-12-18",
+  "m957": "2026-12-18",
+  "m979": "2026-12-18",
+  "m977": "2026-12-18",
+  "m997": "2026-12-18",
+  "m1001": "2026-12-18",
+  "m1012": "2026-12-18",
+  "m1014": "2026-12-18",
+  "m1015": "2026-12-18",
+  "m1018": "2026-12-18",
+  "m1019": "2026-12-18",
+  "m1084": "2026-12-18",
+  "m1038": "2026-12-18",
+  "m1055": "2026-12-18",
+  "m1013": "2026-12-18",
+  "m1099": "2026-12-18",
+  "m1085": "2026-12-18",
+  "m1051": "2026-12-18",
+  "m1017": "2026-12-18",
+  "m1006": "2026-12-18",
+  "m999": "2026-12-18"
  },
  "members": {
   "m401": 31000,
@@ -4188,14 +4681,14 @@
   "m820": 9500,
   "m821": 1200,
   "m822": 2300,
-  "m823": 30,
+  "m823": 78800,
   "m824": 6600,
   "m825": 91000000,
   "m826": 53000000,
   "m828": 6800,
   "m829": 1100,
   "m830": 1400,
-  "m831": 1600,
+  "m831": 3700,
   "m832": 2000,
   "m833": 43000000,
   "m834": 37000000,
@@ -4205,21 +4698,21 @@
   "m838": 5000000,
   "m839": 1900,
   "m840": 7500,
-  "m841": 40000,
+  "m841": 51100,
   "m842": 7300,
-  "m843": 9800,
+  "m843": 11800,
   "m844": 4800,
   "m845": 3300,
   "m846": 2400,
-  "m847": 8400,
+  "m847": 23500,
   "m849": 7000,
   "m850": 11300,
-  "m851": 2500,
+  "m851": 4400,
   "m852": 51000000,
-  "m853": 64700,
-  "m854": 12800,
+  "m853": 58300,
+  "m854": 12200,
   "m855": 4400,
-  "m856": 10500,
+  "m856": 11600,
   "m857": 3400,
   "m858": 4900,
   "m859": 4000,
@@ -4283,7 +4776,7 @@
   "m918": 102200,
   "m919": 5500,
   "m920": 39900,
-  "m921": 12600,
+  "m921": 17600,
   "m922": 4600,
   "m923": 27000,
   "m924": 3500,
@@ -4318,8 +4811,8 @@
   "m953": 30300,
   "m954": 147300,
   "m955": 1400,
-  "m956": 2200,
-  "m957": 2900,
+  "m956": 3100,
+  "m957": 3700,
   "m958": 34500,
   "m959": 3600,
   "m960": 203000000,
@@ -4338,12 +4831,12 @@
   "m973": 36000000,
   "m974": 941000000,
   "m975": 33000000,
-  "m976": 16700,
-  "m977": 1800,
+  "m976": 18000,
+  "m977": 3200,
   "m978": 19000000,
-  "m979": 18100,
+  "m979": 21200,
   "m980": 30000000,
-  "m981": 44700,
+  "m981": 47300,
   "m982": 5400,
   "m983": 37000000,
   "m984": 14800,
@@ -4359,35 +4852,35 @@
   "m994": 552000000,
   "m995": 384000000,
   "m996": 35800,
-  "m997": 3500,
+  "m997": 4800,
   "m998": 359000000,
-  "m999": 102000000,
+  "m999": 251,
   "m1000": 1700,
-  "m1001": 5600,
+  "m1001": 6500,
   "m1002": 11900,
   "m1003": 7000,
   "m1004": 780000000,
   "m1005": 6300,
-  "m1006": 387000000,
+  "m1006": 561,
   "m1007": 570000000,
   "m1008": 98000000,
   "m1009": 4700,
   "m1010": 10600,
   "m1011": 1900,
-  "m1012": 1300,
-  "m1013": 72000000,
-  "m1014": 4500,
-  "m1015": 4900,
+  "m1012": 4400,
+  "m1013": 2200,
+  "m1014": 6500,
+  "m1015": 7100,
   "m1016": 303000000,
-  "m1017": 226000000,
-  "m1018": 1900,
-  "m1019": 5100,
+  "m1017": 346,
+  "m1018": 2400,
+  "m1019": 6200,
   "m1020": 1600,
   "m1021": 320000000,
   "m1022": 2800,
   "m1023": 14000000,
   "m1024": 1600,
-  "m1025": 5900,
+  "m1025": 8800,
   "m1026": 20100,
   "m1027": 129000000,
   "m1028": 5400,
@@ -4395,10 +4888,10 @@
   "m1031": 3000000,
   "m1032": 26000000,
   "m1034": 449000000,
-  "m1035": 69600,
+  "m1035": 76800,
   "m1036": 5600,
   "m1037": 36800,
-  "m1038": 14900,
+  "m1038": 16800,
   "m1039": 2800,
   "m1040": 8200,
   "m1041": 4500,
@@ -4411,18 +4904,18 @@
   "m1048": 6100,
   "m1049": 2200,
   "m1050": 2400,
-  "m1051": 93000000,
-  "m1053": 621000000,
-  "m1054": 17400,
-  "m1055": 7600,
-  "m1056": 2100,
+  "m1051": 275,
+  "m1053": 793,
+  "m1054": 16900,
+  "m1055": 8400,
+  "m1056": 2400,
   "m1057": 1800,
   "m1058": 25000000,
-  "m1059": 12000,
-  "m1060": 1700,
+  "m1059": 13200,
+  "m1060": 2200,
   "m1061": 4000000,
   "m1062": 65000000,
-  "m1063": 10700,
+  "m1063": 12800,
   "m1064": 51000000,
   "m1065": 3800,
   "m1066": 60000000,
@@ -4443,8 +4936,8 @@
   "m1081": 15800,
   "m1082": 7700,
   "m1083": 14300,
-  "m1084": 5100,
-  "m1085": 3200,
+  "m1084": 7600,
+  "m1085": 3300,
   "m1086": 38600,
   "m1087": 6700,
   "m1088": 14600,
@@ -4458,7 +4951,7 @@
   "m1096": 44000000,
   "m1097": 1000,
   "m1098": 148000000,
-  "m1099": 4700,
+  "m1099": 5200,
   "m1100": 29000000,
   "m1101": 3900,
   "m1102": 1100,
