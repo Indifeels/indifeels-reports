@@ -27,13 +27,13 @@
   "reason": ""
  },
  "daily": {
-  "at": "2026-12-18T21:32+11:00",
-  "code_sha": "f0a4ea4e4de1ffc0eb8cdbc02a11a1365b357ba0",
-  "data_through": "2026-12-18T21:30:23.304760+11:00",
-  "last_ok": "2026-12-18T14:10+11:00",
+  "at": "2026-12-19T06:06+11:00",
+  "code_sha": "a4f0174a65f33925a4356433276e90370208dd36",
+  "data_through": "2026-12-18T23:59:59+11:00",
+  "last_ok": "2026-12-19T06:06+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
-  "ok": false,
-  "reason": "Daily/Monthly workflow failed; check GitHub Actions"
+  "ok": true,
+  "reason": ""
  },
  "facebook-tracked": {
   "at": "2026-12-19T06:01+11:00",
@@ -90,13 +90,13 @@
   "reason": ""
  },
  "monthly": {
-  "at": "2026-12-18T21:32+11:00",
-  "code_sha": "f0a4ea4e4de1ffc0eb8cdbc02a11a1365b357ba0",
-  "data_through": "2026-12-18T21:30:23.304760+11:00",
-  "last_ok": "2026-12-18T14:10+11:00",
+  "at": "2026-12-19T06:06+11:00",
+  "code_sha": "a4f0174a65f33925a4356433276e90370208dd36",
+  "data_through": "2026-12-18T23:59:59+11:00",
+  "last_ok": "2026-12-19T06:06+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
-  "ok": false,
-  "reason": "Daily/Monthly workflow failed; check GitHub Actions"
+  "ok": true,
+  "reason": ""
  },
  "order-source": {
   "at": "2026-12-19T06:01+11:00",
