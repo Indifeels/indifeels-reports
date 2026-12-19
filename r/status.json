@@ -99,10 +99,10 @@
   "reason": "Daily/Monthly workflow failed; check GitHub Actions"
  },
  "order-source": {
-  "at": "2026-12-19T14:00+11:00",
-  "code_sha": "33baef079b8d1c513b198201110578aa8f2079cc",
+  "at": "2026-12-19T20:00+11:00",
+  "code_sha": "b154f3eab3c9c8aaca1bb3ce4f32a61b17bef899",
   "data_through": null,
-  "last_ok": "2026-12-19T14:00+11:00",
+  "last_ok": "2026-12-19T20:00+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
