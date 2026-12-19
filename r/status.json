@@ -144,10 +144,10 @@
   "reason": ""
  },
  "restock-plan": {
-  "at": "2026-12-19T14:22+11:00",
-  "code_sha": "6c152a93cd7afe61460cc5dad4cd01c9aab6b1aa",
+  "at": "2026-12-19T14:59+11:00",
+  "code_sha": "58afebbb2aae5622a9497395c6feb043a685d9ca",
   "data_through": null,
-  "last_ok": "2026-12-19T14:22+11:00",
+  "last_ok": "2026-12-19T14:59+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
