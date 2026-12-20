@@ -2717,7 +2717,7 @@
   {
    "code": "m843",
    "name": "AUSSIE INDIANS",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0,
    "result": "Pending admin approval",
    "note": "",
@@ -2726,7 +2726,7 @@
   {
    "code": "m856",
    "name": "Indians In Australia",
-   "sessions": 0,
+   "sessions": 2,
    "orders": 0,
    "result": "Pending admin approval",
    "note": "",
@@ -2735,7 +2735,7 @@
   {
    "code": "m921",
    "name": "Australian Indian Community",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0,
    "result": "Pending admin approval",
    "note": "",
@@ -2744,7 +2744,7 @@
   {
    "code": "m957",
    "name": "Punjab in Melbourne",
-   "sessions": 0,
+   "sessions": 2,
    "orders": 0,
    "result": "Pending admin approval",
    "note": "",
@@ -2762,7 +2762,7 @@
   {
    "code": "m977",
    "name": "Punjabi In Melbourne",
-   "sessions": 0,
+   "sessions": 2,
    "orders": 0,
    "result": "Pending admin approval",
    "note": "",
@@ -2771,7 +2771,7 @@
   {
    "code": "m997",
    "name": "Punjab In Melbourne",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0,
    "result": "Pending admin approval",
    "note": "",
@@ -2798,7 +2798,7 @@
   {
    "code": "m1014",
    "name": "Indians in Sydenham, Carolines Spring, Plumpton, Melton, Taylors Hill",
-   "sessions": 0,
+   "sessions": 2,
    "orders": 0,
    "result": "Pending admin approval",
    "note": "",
@@ -2816,7 +2816,7 @@
   {
    "code": "m1018",
    "name": "Indian Community @ Sydenham-Keilor-Taylors Hill",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0,
    "result": "Pending admin approval",
    "note": "",
@@ -2834,7 +2834,7 @@
   {
    "code": "m1084",
    "name": "Indian Community in Wyndham",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0,
    "result": "Pending admin approval",
    "note": "",
@@ -2843,7 +2843,7 @@
   {
    "code": "m1038",
    "name": "Tamil community melbourne",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0,
    "result": "Pending admin approval",
    "note": "",
@@ -2861,7 +2861,7 @@
   {
    "code": "m1013",
    "name": "Melton Indian Residents",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0,
    "result": "Pending admin approval",
    "note": "",
@@ -2870,7 +2870,7 @@
   {
    "code": "m1099",
    "name": "Melbourne Telangana Group",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0,
    "result": "Pending admin approval",
    "note": "",
@@ -2879,7 +2879,7 @@
   {
    "code": "m1085",
    "name": "Namaskar Gujarat MELBOURNE",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0,
    "result": "Pending admin approval",
    "note": "",
@@ -3052,7 +3052,7 @@
   {
    "code": "m847",
    "name": "Indians In Melbourne",
-   "sessions": 1,
+   "sessions": 2,
    "orders": 0,
    "result": "Skipped: rules ban promotion",
    "note": "posted 18 Dec then deleted: rules allow only paid promotion"
@@ -3227,7 +3227,7 @@
    "posts": 1,
    "groups": 1,
    "note": "1 of 25 only: live post m505. Run stalled: group links cannot be read by script (output filter), so groups had to be opened by clicking sheet cells one by one; 3 of 4 checked fresh groups already had unrecorded pending posts; all joined groups already posted within 14 days.",
-   "sessions": 0,
+   "sessions": 125,
    "orders": 0
   }
  ],
@@ -5101,5 +5101,6 @@
    "reason": "Not relevant: jobs and rooms group",
    "date": "2026-12-10"
   }
- ]
+ ],
+ "unlisted_sessions": {}
 }
