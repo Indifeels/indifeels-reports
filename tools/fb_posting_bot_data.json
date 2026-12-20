@@ -3080,6 +3080,47 @@
    "orders": 0,
    "result": "Group unavailable",
    "note": ""
+  },
+  {
+   "code": "m505",
+   "name": "Indians In Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 20 Dec (non-member, composer open)",
+   "live": "2026-12-20"
+  },
+  {
+   "code": "m486",
+   "name": "The United Gujarati Community of Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "earlier post pending (found 20 Dec, date unrecorded)"
+  },
+  {
+   "code": "m489",
+   "name": "Gujaratizz in Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "earlier post pending (found 20 Dec, date unrecorded)"
+  },
+  {
+   "code": "m490",
+   "name": "Northern Melbourne Gujarati Community",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "earlier post exists (found 20 Dec, date unrecorded)"
+  },
+  {
+   "code": "m513",
+   "name": "Indians of WA",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Group unavailable",
+   "note": "content not available 20 Dec"
   }
  ],
  "deferred": [
@@ -3179,6 +3220,14 @@
    "groups": 25,
    "note": "25 of 25 submitted (0 live yet, 25 pending admin approval) + 5 join requests; 2 posts deleted (groups ban promotion)",
    "sessions": 20,
+   "orders": 0
+  },
+  {
+   "date": "2026-12-20",
+   "posts": 1,
+   "groups": 1,
+   "note": "1 of 25 only: live post m505. Run stalled: group links cannot be read by script (output filter), so groups had to be opened by clicking sheet cells one by one; 3 of 4 checked fresh groups already had unrecorded pending posts; all joined groups already posted within 14 days.",
+   "sessions": 0,
    "orders": 0
   }
  ],
