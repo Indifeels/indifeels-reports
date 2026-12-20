@@ -644,7 +644,7 @@
    "code": "m534",
    "name": "Melbourne Indians Official",
    "result": "Y",
-   "sessions": 8,
+   "sessions": 9,
    "note": "Business posts allowed Mon/Thu only",
    "live": "2026-12-10",
    "orders": 0
@@ -3084,7 +3084,7 @@
   {
    "code": "m505",
    "name": "Indians In Australia",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0,
    "result": "Y",
    "note": "posted 20 Dec (non-member, composer open)",
@@ -3227,11 +3227,11 @@
    "posts": 1,
    "groups": 1,
    "note": "1 of 25 only: live post m505. Run stalled: group links cannot be read by script (output filter), so groups had to be opened by clicking sheet cells one by one; 3 of 4 checked fresh groups already had unrecorded pending posts; all joined groups already posted within 14 days.",
-   "sessions": 125,
+   "sessions": 2,
    "orders": 0
   }
  ],
- "refreshed_at": "20 Dec 2026, 04:00",
+ "refreshed_at": "20 Dec 2026, 14:00",
  "questions": [],
  "more": [
   {
@@ -3387,7 +3387,7 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-06",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0
   },
   {
@@ -3694,7 +3694,8 @@
    "2026-12-06"
   ],
   "m505": [
-   "2026-12-06"
+   "2026-12-06",
+   "2026-12-20"
   ],
   "m507": [
    "2026-12-06",
