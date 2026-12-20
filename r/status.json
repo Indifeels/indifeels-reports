@@ -171,13 +171,13 @@
   "reason": ""
  },
  "seo-report": {
-  "at": "2026-12-17T05:56+11:00",
-  "code_sha": "b53dd4d39b078b3f4c7eb726a49cc5e7a928c7a4",
+  "at": "2026-12-21T05:57+11:00",
+  "code_sha": "e07498d8c6439be8783edf1e5f57eaf591718851",
   "data_through": null,
   "last_ok": "2026-11-15T23:41+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": false,
-  "reason": "Required Semrush reports are listed with a unit cost (cost rule); not called, nothing published"
+  "reason": "Site Audit summary needs a Semrush call listed at 100 units (beyond the snapshots-only allowance); not published"
  },
  "social-push": {
   "at": "2026-11-17T14:12+11:00",
