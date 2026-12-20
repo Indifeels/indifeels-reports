@@ -1,9 +1,9 @@
 {
  "cash-report": {
-  "at": "2026-12-20T12:04+11:00",
-  "code_sha": "cac4bb7215df8f6380bb452aa0be2566a4418557",
+  "at": "2026-12-20T13:03+11:00",
+  "code_sha": "e6063fdaeb4c49632bda57bd5b1cf6e129cbdc96",
   "data_through": null,
-  "last_ok": "2026-12-20T12:04+11:00",
+  "last_ok": "2026-12-20T13:03+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
