@@ -5,7 +5,7 @@
   "verified": "2026-12-04"
  },
  "round": 1,
- "date": "2026-12-18",
+ "date": "2026-12-21",
  "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
@@ -3121,6 +3121,186 @@
    "orders": 0,
    "result": "Group unavailable",
    "note": "content not available 20 Dec"
+  },
+  {
+   "code": "m668",
+   "name": "Sikhs of Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "posted 21 Dec (public group, composer open without joining); post visible at top of feed",
+   "live": "2026-12-21"
+  },
+  {
+   "code": "m640",
+   "name": "PCSA - Pakistani Cultural Society of Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested 21 Dec",
+   "note": "join requested 21 Dec; membership questions left blank",
+   "live": null
+  },
+  {
+   "code": "m648",
+   "name": "Pakistani Families in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested 21 Dec",
+   "note": "join requested 21 Dec; membership questions left blank",
+   "live": null
+  },
+  {
+   "code": "m655",
+   "name": "Pakistani Dresses in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested 21 Dec",
+   "note": "join requested 21 Dec",
+   "live": null
+  },
+  {
+   "code": "m661",
+   "name": "Sikhs in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested 21 Dec",
+   "note": "join requested 21 Dec",
+   "live": null
+  },
+  {
+   "code": "m669",
+   "name": "Sikhs In Australia (Official)",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested 21 Dec",
+   "note": "join requested 21 Dec; membership questions left blank",
+   "live": null
+  },
+  {
+   "code": "m671",
+   "name": "United Sikhs Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested 21 Dec",
+   "note": "join requested 21 Dec",
+   "live": null
+  },
+  {
+   "code": "m673",
+   "name": "Sikh Women of Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested 21 Dec",
+   "note": "join requested 21 Dec",
+   "live": null
+  },
+  {
+   "code": "m724",
+   "name": "Indian Muslim Ladies in Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested 21 Dec",
+   "note": "join requested 21 Dec; membership questions left blank",
+   "live": null
+  },
+  {
+   "code": "m554",
+   "name": "INDIANS IN PERTH",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested 21 Dec",
+   "note": "join requested 21 Dec",
+   "live": null
+  },
+  {
+   "code": "m798",
+   "name": "Sikhs in Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested 21 Dec",
+   "note": "join requested 21 Dec",
+   "live": null
+  },
+  {
+   "code": "m786",
+   "name": "Punjabis of Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested 21 Dec",
+   "note": "join requested 21 Dec",
+   "live": null
+  },
+  {
+   "code": "m519",
+   "name": "Indian in Perth",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Join requested",
+   "note": "membership already pending (found 21 Dec)",
+   "live": null
+  },
+  {
+   "code": "m522",
+   "name": "Indians In Melbourne-Help,Discuss,Promote Business",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": "Jessi Kaur post already in feed / pending (found 21 Dec, unrecorded)",
+   "live": null
+  },
+  {
+   "code": "m611",
+   "name": "Nepali lai kaam",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Not relevant: jobs group",
+   "note": "Not relevant: jobs group (\"work\" for Nepalis); not posted",
+   "live": null
+  },
+  {
+   "code": "m670",
+   "name": "Hindu Muslim Sikh Isai In Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Not relevant: religious devotional group",
+   "note": "Not relevant: religious devotional content; not posted",
+   "live": null
+  },
+  {
+   "code": "m656",
+   "name": "Pakistani Community & Business Activities",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending",
+   "note": "Jessi Kaur post already seen on group page 21 Dec (unrecorded, date unknown); not posted again",
+   "live": null
+  },
+  {
+   "code": "m753",
+   "name": "Gujarati community in Sydney",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending",
+   "note": "Jessi Kaur post already seen on group page 21 Dec (unrecorded, date unknown); not posted again",
+   "live": null
+  },
+  {
+   "code": "m782",
+   "name": "Point Cook Bangladeshi",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending",
+   "note": "Jessi Kaur post already seen on group page 21 Dec (unrecorded, date unknown); not posted again",
+   "live": null
+  },
+  {
+   "code": "m525",
+   "name": "INDIANS IN MELTON",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Group unavailable",
+   "note": "page did not load / not joinable 21 Dec",
+   "live": null
   }
  ],
  "deferred": [
@@ -3130,7 +3310,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m998",
+ "next_group": "m642",
  "history": [
   {
    "date": "2026-12-04",
@@ -3229,9 +3409,16 @@
    "note": "1 of 25 only: live post m505. Run stalled: group links cannot be read by script (output filter), so groups had to be opened by clicking sheet cells one by one; 3 of 4 checked fresh groups already had unrecorded pending posts; all joined groups already posted within 14 days.",
    "sessions": 2,
    "orders": 0
+  },
+  {
+   "date": "2026-12-21",
+   "posts": 1,
+   "groups": 1,
+   "note": "1 of 25 only: 1 live post (m668 Sikhs of Australia) + 11 new join requests (m640,m648,m655,m661,m669,m671,m673,m724,m554,m786,m798). Reason: 219 relevant fresh sheet rows, but almost all are groups I am not a member of; only 1 had an open composer without an unrecorded post. 7 of 14 probed fresh groups already had pending joins or unrecorded posts. 2 flagged not relevant.",
+   "sessions": 127,
+   "orders": 0
   }
  ],
- "refreshed_at": "21 Dec 2026, 04:01",
  "questions": [],
  "more": [
   {
