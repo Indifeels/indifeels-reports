@@ -5,7 +5,7 @@
   "verified": "2026-12-04"
  },
  "round": 1,
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
@@ -3417,6 +3417,14 @@
    "note": "1 of 25 only: 1 live post (m668 Sikhs of Australia) + 11 new join requests (m640,m648,m655,m661,m669,m671,m673,m724,m554,m786,m798). Reason: 219 relevant fresh sheet rows, but almost all are groups I am not a member of; only 1 had an open composer without an unrecorded post. 7 of 14 probed fresh groups already had pending joins or unrecorded posts. 2 flagged not relevant.",
    "sessions": 127,
    "orders": 0
+  },
+  {
+   "date": "2026-12-22",
+   "posts": 25,
+   "groups": 25,
+   "note": "25 posts submitted in public groups without joining; all 25 waiting for admin approval, none live yet. 4 posts deleted because group rules ban promotion (m820, m916, m922, m923). Perth and Brisbane groups.",
+   "sessions": 0,
+   "orders": 0
   }
  ],
  "questions": [],
@@ -3765,6 +3773,326 @@
    "result": "Y",
    "note": "",
    "sessions": 1,
+   "orders": 0
+  },
+  {
+   "code": "m678",
+   "name": "Muslims In Australia",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m842",
+   "name": "Pakistanis in Perth and Melbourne",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m846",
+   "name": "Indian Community Mandurah",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m891",
+   "name": "gujaratis in perth",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m893",
+   "name": "Gujarati Community in Perth",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m821",
+   "name": "Indians in City of Cockburn",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m825",
+   "name": "indians in perth",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m844",
+   "name": "Gujarati in Perth",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m848",
+   "name": "Perth Malayalees Australia",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m862",
+   "name": "Pakistanis In Australia-Perth",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m804",
+   "name": "Indians in perth",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m809",
+   "name": "INDIANS In North of Perth",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m886",
+   "name": "Nepalese in Perth (Western Australia)",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m889",
+   "name": "Perth Vich Punjabi",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m892",
+   "name": "Gujarati Community In Western Australia",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m919",
+   "name": "Punjabi in Brisbane",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m925",
+   "name": "Punjabi in Brisbane",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m927",
+   "name": "Punjabis in Brisbane",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m928",
+   "name": "Brisbane Southside Punjabi Group",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m929",
+   "name": "Indians in Brisbane and Gold Coast",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m932",
+   "name": "Pakistanis In Brisbane",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m933",
+   "name": "Punjabi In Queensland",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m939",
+   "name": "Punjabi In Gold Coast",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m943",
+   "name": "Brisbane Northside Indian Community",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m948",
+   "name": "Punjabi Cultural Association of Queensland",
+   "result": "Pending admin approval",
+   "note": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m923",
+   "name": "Punjabi In Brisbane (est.2014)",
+   "result": "Skipped",
+   "note": "Rules ban promotion (post deleted)",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m820",
+   "name": "Punjabi's in Perth",
+   "result": "Skipped",
+   "note": "Rules ban promotion (post deleted)",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m916",
+   "name": "Desi in Brisbane",
+   "result": "Skipped",
+   "note": "Rules ban promotion (post deleted)",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m922",
+   "name": "Australia - Brisbane Malayalees",
+   "result": "Skipped",
+   "note": "Rules ban promotion (post deleted)",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m829",
+   "name": "Indianz in Perth",
+   "result": "Skipped",
+   "note": "Inactive, no business posts",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m838",
+   "name": "Indian ladies in Perth",
+   "result": "Skipped",
+   "note": "Private group",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m882",
+   "name": "Nepali in Perth",
+   "result": "Skipped",
+   "note": "Marketplace restriction",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m890",
+   "name": "Punjabi Suits Australia",
+   "result": "Skipped",
+   "note": "Buy and sell group",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m905",
+   "name": "Indian Muslims in Brisbane",
+   "result": "Skipped",
+   "note": "Private group",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m945",
+   "name": "Punjabi group m945",
+   "result": "Skipped",
+   "note": "Rules ban promotion",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m947",
+   "name": "Indians in Perth (m947)",
+   "result": "Skipped",
+   "note": "Perth businesses only",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m934",
+   "name": "Pure Punjabi in Brisbane",
+   "result": "Skipped",
+   "note": "Very small group",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m935",
+   "name": "Upcoming Punjabi Events in Brisbane",
+   "result": "Skipped",
+   "note": "Events only group",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m944",
+   "name": "Punjabi In Brisbane (m944)",
+   "result": "Skipped",
+   "note": "Very small group",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m946",
+   "name": "Australian Punjabi Writers Org (Brisbane)",
+   "result": "Skipped",
+   "note": "Writers organisation",
+   "sessions": 0,
    "orders": 0
   }
  ],
@@ -4453,6 +4781,81 @@
   ],
   "m668": [
    "2026-12-21"
+  ],
+  "m678": [
+   "2026-12-22"
+  ],
+  "m842": [
+   "2026-12-22"
+  ],
+  "m846": [
+   "2026-12-22"
+  ],
+  "m891": [
+   "2026-12-22"
+  ],
+  "m893": [
+   "2026-12-22"
+  ],
+  "m821": [
+   "2026-12-22"
+  ],
+  "m825": [
+   "2026-12-22"
+  ],
+  "m844": [
+   "2026-12-22"
+  ],
+  "m848": [
+   "2026-12-22"
+  ],
+  "m862": [
+   "2026-12-22"
+  ],
+  "m804": [
+   "2026-12-22"
+  ],
+  "m809": [
+   "2026-12-22"
+  ],
+  "m886": [
+   "2026-12-22"
+  ],
+  "m889": [
+   "2026-12-22"
+  ],
+  "m892": [
+   "2026-12-22"
+  ],
+  "m919": [
+   "2026-12-22"
+  ],
+  "m925": [
+   "2026-12-22"
+  ],
+  "m927": [
+   "2026-12-22"
+  ],
+  "m928": [
+   "2026-12-22"
+  ],
+  "m929": [
+   "2026-12-22"
+  ],
+  "m932": [
+   "2026-12-22"
+  ],
+  "m933": [
+   "2026-12-22"
+  ],
+  "m939": [
+   "2026-12-22"
+  ],
+  "m943": [
+   "2026-12-22"
+  ],
+  "m948": [
+   "2026-12-22"
   ]
  },
  "pending_since": {
@@ -4548,7 +4951,32 @@
   "m782": "2026-12-21",
   "m510": "2026-12-22",
   "m517": "2026-12-22",
-  "m520": "2026-12-22"
+  "m520": "2026-12-22",
+  "m678": "2026-12-22",
+  "m842": "2026-12-22",
+  "m846": "2026-12-22",
+  "m891": "2026-12-22",
+  "m893": "2026-12-22",
+  "m821": "2026-12-22",
+  "m825": "2026-12-22",
+  "m844": "2026-12-22",
+  "m848": "2026-12-22",
+  "m862": "2026-12-22",
+  "m804": "2026-12-22",
+  "m809": "2026-12-22",
+  "m886": "2026-12-22",
+  "m889": "2026-12-22",
+  "m892": "2026-12-22",
+  "m919": "2026-12-22",
+  "m925": "2026-12-22",
+  "m927": "2026-12-22",
+  "m928": "2026-12-22",
+  "m929": "2026-12-22",
+  "m932": "2026-12-22",
+  "m933": "2026-12-22",
+  "m939": "2026-12-22",
+  "m943": "2026-12-22",
+  "m948": "2026-12-22"
  },
  "members": {
   "m401": 31000,
@@ -4942,7 +5370,7 @@
   "m822": 2300,
   "m823": 78800,
   "m824": 6600,
-  "m825": 91000000,
+  "m825": 91,
   "m826": 53000000,
   "m828": 6800,
   "m829": 1100,
@@ -4954,7 +5382,7 @@
   "m835": 10000000,
   "m836": 66000000,
   "m837": 24000000,
-  "m838": 5000000,
+  "m838": 5,
   "m839": 1900,
   "m840": 7500,
   "m841": 51100,
@@ -4977,7 +5405,7 @@
   "m859": 4000,
   "m860": 1500,
   "m861": 35000000,
-  "m862": 342000000,
+  "m862": 342,
   "m863": 19000000,
   "m864": 3300,
   "m865": 24500,
@@ -5003,11 +5431,11 @@
   "m886": 2400,
   "m887": 31500,
   "m888": 6000,
-  "m889": 283000000,
-  "m890": 662000000,
-  "m891": 610000000,
-  "m892": 198000000,
-  "m893": 629000000,
+  "m889": 283,
+  "m890": 662,
+  "m891": 610,
+  "m892": 198,
+  "m893": 629,
   "m894": 2000,
   "m895": 4000,
   "m896": 6400,
@@ -5019,7 +5447,7 @@
   "m902": 33000000,
   "m903": 6100,
   "m904": 2800,
-  "m905": 375000000,
+  "m905": 375,
   "m906": 682000000,
   "m907": 31000,
   "m908": 16000000,
@@ -5048,8 +5476,8 @@
   "m931": 16000000,
   "m932": 2600,
   "m933": 1700,
-  "m934": 36000000,
-  "m935": 303000000,
+  "m934": 36,
+  "m935": 303,
   "m936": 122000000,
   "m937": 43000000,
   "m938": 11000,
@@ -5058,7 +5486,7 @@
   "m941": 8000,
   "m942": 4000000,
   "m943": 5700,
-  "m944": 3000000,
+  "m944": 3,
   "m945": 22500,
   "m946": 3400,
   "m947": 27000,
@@ -5261,7 +5689,8 @@
   "m1147": 154000000,
   "m1148": 1500,
   "m1149": 2400,
-  "m1150": 7000000
+  "m1150": 7000000,
+  "m848": 2900
  },
  "removed": [
   {
@@ -5308,5 +5737,5 @@
   }
  ],
  "unlisted_sessions": {},
- "refreshed_at": "22 Dec 2026, 04:01"
+ "refreshed_at": "22 Dec 2026, 12:51"
 }
