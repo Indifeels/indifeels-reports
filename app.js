@@ -1742,7 +1742,7 @@
     }
     try {
       if (d.action === "load") {
-        const r = await sb.from("fbbot_questions").select("id,group_name,question,answer,status").order("created_at", { ascending: false }).limit(100);
+        const r = await sb.from("fbbot_questions").select("id,group_name,question,answer,status").order("created_at", { ascending: false }).limit(1000);
         if (r.error) throw r.error;
         reply({ ok: true, rows: r.data || [] });
       } else if (d.action === "save") {
