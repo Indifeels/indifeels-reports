@@ -36,10 +36,10 @@
   "reason": ""
  },
  "facebook-tracked": {
-  "at": "2026-12-22T14:01+11:00",
-  "code_sha": "4191be1c98564ec5650b22597aae60339bd621f2",
-  "data_through": "2026-12-22T14:00:19.127485+11:00",
-  "last_ok": "2026-12-22T14:01+11:00",
+  "at": "2026-12-22T20:01+11:00",
+  "code_sha": "173e3a2378661fe7105948dac9a722001b57ea14",
+  "data_through": "2026-12-22T20:00:30.847612+11:00",
+  "last_ok": "2026-12-22T20:01+11:00",
   "manifest_version": "2026-11-27.seo-tracker.1",
   "ok": true,
   "reason": ""
