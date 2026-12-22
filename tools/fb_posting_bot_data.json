@@ -3422,7 +3422,7 @@
    "date": "2026-12-22",
    "posts": 25,
    "groups": 25,
-   "note": "25 posts submitted in public groups without joining; all 25 waiting for admin approval, none live yet. 4 posts deleted because group rules ban promotion (m820, m916, m922, m923). Perth and Brisbane groups.",
+   "note": "25 posts submitted in public groups without joining; checked 3:30pm: 0 live, 23 waiting for admin approval, 2 declined (m848, m932). 4 posts deleted because group rules ban promotion (m820, m916, m922, m923). Perth and Brisbane groups.",
    "sessions": 0,
    "orders": 0
   }
@@ -3842,8 +3842,8 @@
   {
    "code": "m848",
    "name": "Perth Malayalees Australia",
-   "result": "Pending admin approval",
-   "note": "",
+   "result": "Declined",
+   "note": "Declined by group admin (checked 22 Dec)",
    "sessions": 0,
    "orders": 0
   },
@@ -3938,8 +3938,8 @@
   {
    "code": "m932",
    "name": "Pakistanis In Brisbane",
-   "result": "Pending admin approval",
-   "note": "",
+   "result": "Declined",
+   "note": "Declined by group admin (checked 22 Dec)",
    "sessions": 0,
    "orders": 0
   },
@@ -4957,7 +4957,6 @@
   "m821": "2026-12-22",
   "m825": "2026-12-22",
   "m844": "2026-12-22",
-  "m848": "2026-12-22",
   "m862": "2026-12-22",
   "m804": "2026-12-22",
   "m809": "2026-12-22",
@@ -4969,7 +4968,6 @@
   "m927": "2026-12-22",
   "m928": "2026-12-22",
   "m929": "2026-12-22",
-  "m932": "2026-12-22",
   "m933": "2026-12-22",
   "m939": "2026-12-22",
   "m943": "2026-12-22",
@@ -5737,5 +5735,5 @@
   }
  ],
  "unlisted_sessions": {},
- "refreshed_at": "22 Dec 2026, 14:00"
+ "refreshed_at": "22 Dec 2026, 15:31"
 }
