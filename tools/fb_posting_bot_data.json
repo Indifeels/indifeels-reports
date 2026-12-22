@@ -3423,7 +3423,7 @@
    "posts": 25,
    "groups": 25,
    "note": "25 posts submitted in public groups without joining; checked 3:30pm: 0 live, 23 waiting for admin approval, 2 declined (m848, m932). 4 posts deleted because group rules ban promotion (m820, m916, m922, m923). Perth and Brisbane groups.",
-   "sessions": 0,
+   "sessions": 5,
    "orders": 0
   }
  ],
@@ -5735,5 +5735,5 @@
   }
  ],
  "unlisted_sessions": {},
- "refreshed_at": "22 Dec 2026, 15:32"
+ "refreshed_at": "22 Dec 2026, 20:00"
 }
