@@ -1,5 +1,7 @@
 # Facebook Posting Bot: group entry questions
 
+These rules override older numbers or steps in the scheduled task prompt (25 a day is now up to 50; find 3 new groups daily).
+
 Answers must be true. Never claim to live or trade somewhere we don't.
 
 Keep answers minimal: "Yes" or "No". Add detail only when the question asks for it.
