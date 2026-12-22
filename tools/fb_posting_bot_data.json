@@ -6545,5 +6545,302 @@
  ],
  "batch_sessions": {
   "r1": 48
+ },
+ "removal_info": {
+  "m1048": {
+   "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours.",
+   "advice": "Keep, check link",
+   "url": "https://www.facebook.com/search/groups/?q=Mernda%20Indian%20community"
+  },
+  "m1054": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Telugu%20And%20Tamil%20Community%20Of%20Melbourne"
+  },
+  "m1056": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Indians%20in%20Latrobe%20University%20Melbourne"
+  },
+  "m1060": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Telanganites%20in%20Melbourne"
+  },
+  "m1082": {
+   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
+   "advice": "Keep",
+   "url": "https://www.facebook.com/search/groups/?q=Truganina%20and%20Williams%20Landing%20Indian%20Community"
+  },
+  "m1087": {
+   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
+   "advice": "Keep",
+   "url": "https://www.facebook.com/search/groups/?q=Gujaratis%20in%20Melbourne%20%28VIC%29"
+  },
+  "m406": {
+   "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours.",
+   "advice": "Keep, check link",
+   "url": "https://www.facebook.com/search/groups/?q=Tarneit%20Indian%20Community"
+  },
+  "m408": {
+   "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours.",
+   "advice": "Keep, check link",
+   "url": "https://www.facebook.com/search/groups/?q=Pakistani%20%26%20Indian%20Women%20Living%20In%20Melbourne"
+  },
+  "m429": {
+   "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours.",
+   "advice": "Keep, check link",
+   "url": "https://www.facebook.com/search/groups/?q=Pakistanis%20in%20Australia%21"
+  },
+  "m432": {
+   "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours.",
+   "advice": "Keep, check link",
+   "url": "https://www.facebook.com/search/groups/?q=Pakistani%20Community%20In%20Australia"
+  },
+  "m435": {
+   "why": "link is a Page, not a group",
+   "advice": "Remove",
+   "url": "https://www.facebook.com/search/groups/?q=Muslims%20in%20Auburn%20-%20Sydney%20Australia"
+  },
+  "m442": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Indians%20in%20Wyndham%20Vale%2C%20Werribee%2C%20Mambo"
+  },
+  "m455": {
+   "why": "Not relevant (property group): post deleted 8 Dec",
+   "advice": "Remove",
+   "url": "https://www.facebook.com/search/groups/?q=Delhi%20wale%20in%20Melbourne"
+  },
+  "m481": {
+   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
+   "advice": "Keep",
+   "url": "https://www.facebook.com/search/groups/?q=Gujaratis%20In%20Sydney"
+  },
+  "m493": {
+   "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours.",
+   "advice": "Keep, check link",
+   "url": "https://www.facebook.com/search/groups/?q=Indians%20In%20Brisbane%20QueensLand%202021"
+  },
+  "m509": {
+   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups. Name missing: find row m509 in your sheet.",
+   "advice": "Keep",
+   "url": ""
+  },
+  "m513": {
+   "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours.",
+   "advice": "Keep, check link",
+   "url": "https://www.facebook.com/search/groups/?q=Indians%20of%20WA"
+  },
+  "m525": {
+   "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours.",
+   "advice": "Keep, check link",
+   "url": "https://www.facebook.com/search/groups/?q=INDIANS%20IN%20MELTON"
+  },
+  "m529": {
+   "why": "Records clash: marked posted on 8 Dec, then flagged as a buy/sell block.",
+   "advice": "Keep, check link",
+   "url": "https://www.facebook.com/search/groups/?q=Melbourne%20Indian%20Group"
+  },
+  "m533": {
+   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
+   "advice": "Keep",
+   "url": "https://www.facebook.com/search/groups/?q=Indians%20In%20South%20East%20Melbourne"
+  },
+  "m536": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Indian%20Community%20In%20South%20East%20Melbourne"
+  },
+  "m538": {
+   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
+   "advice": "Keep",
+   "url": "https://www.facebook.com/search/groups/?q=Indian%20Community%20Australia"
+  },
+  "m539": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Melbourne%20West%20Indian%20community"
+  },
+  "m543": {
+   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
+   "advice": "Keep",
+   "url": "https://www.facebook.com/search/groups/?q=Indians%20in%20Melbourne%20IIM"
+  },
+  "m558": {
+   "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours.",
+   "advice": "Keep, check link",
+   "url": "https://www.facebook.com/search/groups/?q=Indians%20in%20Sydney%20-%20NSW"
+  },
+  "m560": {
+   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
+   "advice": "Keep",
+   "url": "https://www.facebook.com/search/groups/?q=RedChillies.Club%20Australia%20%28Indians%20in%20Sydney"
+  },
+  "m567": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Indians%20In%20Sydney%20Group"
+  },
+  "m571": {
+   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups. Name missing: find row m571 in your sheet.",
+   "advice": "Keep",
+   "url": ""
+  },
+  "m575": {
+   "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours. Name missing: find row m575 in your sheet.",
+   "advice": "Keep, check link",
+   "url": ""
+  },
+  "m581": {
+   "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours. Name missing: find row m581 in your sheet.",
+   "advice": "Keep, check link",
+   "url": ""
+  },
+  "m590": {
+   "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours. Name missing: find row m590 in your sheet.",
+   "advice": "Keep, check link",
+   "url": ""
+  },
+  "m593": {
+   "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours. Name missing: find row m593 in your sheet.",
+   "advice": "Keep, check link",
+   "url": ""
+  },
+  "m597": {
+   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
+   "advice": "Keep",
+   "url": "https://www.facebook.com/search/groups/?q=Fiji%20Indians%20-%20Brisbane%20Melbourne%20Sydney%20Aust"
+  },
+  "m612": {
+   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
+   "advice": "Keep",
+   "url": "https://www.facebook.com/search/groups/?q=Nepalese%20In%20Australia"
+  },
+  "m616": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Australia%20Nepal"
+  },
+  "m619": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Nepalese%20in%20Australia"
+  },
+  "m636": {
+   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
+   "advice": "Keep",
+   "url": "https://www.facebook.com/search/groups/?q=Pakistani%20Community%20in%20AUSTRALIA%20%28PCA%29"
+  },
+  "m670": {
+   "why": "Not relevant: religious devotional content; not posted",
+   "advice": "Remove",
+   "url": "https://www.facebook.com/search/groups/?q=Hindu%20Muslim%20Sikh%20Isai%20In%20Australia"
+  },
+  "m676": {
+   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
+   "advice": "Keep",
+   "url": "https://www.facebook.com/search/groups/?q=Australian%20Sikh%20community"
+  },
+  "m750": {
+   "why": "not Australian (Texas)",
+   "advice": "Remove",
+   "url": "https://www.facebook.com/search/groups/?q=Indians%20in%20Texas"
+  },
+  "m759": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Gujarati%20families%20in%20Melbourne"
+  },
+  "m764": {
+   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
+   "advice": "Keep",
+   "url": "https://www.facebook.com/search/groups/?q=Punjabi%20in%20Australia%20%28Australia%20ch%20rehnde%29"
+  },
+  "m770": {
+   "why": "not relevant for promotion",
+   "advice": "Remove",
+   "url": "https://www.facebook.com/search/groups/?q=Punjabi%20in%20Australia%20%28renamed%20Dhan%20Dhan%20Baba%20Deep%20Singh%20Ji%29"
+  },
+  "m808": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Perth%20Indian%20Australian%20Group"
+  },
+  "m810": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Indian%20ladies%20perth"
+  },
+  "m811": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Indians%20in%20Australia"
+  },
+  "m818": {
+   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
+   "advice": "Keep",
+   "url": "https://www.facebook.com/search/groups/?q=Desi%20in%20perth"
+  },
+  "m820": {
+   "why": "Bot recorded that the group rules ban promotion. Post was deleted.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Punjabi%27s%20in%20Perth"
+  },
+  "m847": {
+   "why": "Bot recorded that the group rules ban promotion. Post was deleted.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Indians%20In%20Melbourne"
+  },
+  "m851": {
+   "why": "Bot recorded that the group rules ban promotion. Post was deleted.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Indians%20in%20Australia%20-%20Official"
+  },
+  "m853": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Indians%20in%20Australia"
+  },
+  "m854": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Indians%20Living%20in%20Australia"
+  },
+  "m882": {
+   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
+   "advice": "Keep",
+   "url": "https://www.facebook.com/search/groups/?q=Nepali%20in%20Perth"
+  },
+  "m916": {
+   "why": "Bot recorded that the group rules ban promotion. Post was deleted.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Desi%20in%20Brisbane"
+  },
+  "m922": {
+   "why": "Bot recorded that the group rules ban promotion. Post was deleted.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Australia%20-%20Brisbane%20Malayalees"
+  },
+  "m923": {
+   "why": "Bot recorded that the group rules ban promotion. Post was deleted.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Punjabi%20In%20Brisbane%20%28est.2014%29"
+  },
+  "m945": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Punjabi%20group%20m945"
+  },
+  "m976": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Australian%20Punjabi%20Bhaichara"
+  },
+  "m981": {
+   "why": "Bot recorded that the group rules ban promotion.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/search/groups/?q=Punjabi%20in%20Australia"
+  }
  }
 }

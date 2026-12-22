@@ -45,3 +45,9 @@ Search as Jessi Kaur. Rank by relevance (Indian, South Asian, Fiji-Indian, Musli
 For a group that is rejected, irrelevant, renamed or bans promotion: insert "[remove:<code>] <2-line reason>". Remove only on answer "Remove".
 
 Rows starting "[batch:", "[group:" or "[remove:" are approvals, not group entry questions. After acting set status='used'; they stay on record (approved batches remain approved).
+
+## Red flags (owner, 23 Dec 2026)
+The owner finds the flagged groups genuine. Every new "[remove:<code>]" row must also get an entry in fb_posting_bot_data.json "removal_info" {why (what was seen and when), advice, url (the group link)}. Never remove without his "Remove".
+
+## Hourly runs (owner, 23 Dec 2026)
+The posting run may be started every hour from 10:00 Melbourne. Only one run posts at a time: after git pull, if tools/fb_posting_bot_lock.json has a "heartbeat" under 20 minutes old, stop silently. Otherwise write the current time there, commit and push (push rejected: stop). Refresh it and push the data after every post, so nothing is posted twice. Stop for the day at 50 posts, or if Facebook showed any warning today. If the computer or Jessi Kaur's sign-in is not available, stop quietly and let the next hour try.
