@@ -900,8 +900,8 @@
   {
    "code": "m556",
    "name": "",
-   "result": "Y",
-   "note": "posted 8 Dec",
+   "result": "Pending admin approval",
+   "note": "",
    "live": "2026-12-08",
    "sessions": 0,
    "orders": 0
@@ -1154,8 +1154,8 @@
    "name": "",
    "sessions": 0,
    "orders": 0,
-   "result": "Y",
-   "note": "posted 9 Dec",
+   "result": "Pending admin approval",
+   "note": "",
    "live": "2026-12-09"
   },
   {
@@ -3827,6 +3827,46 @@
    "orders": 0,
    "result": "Skipped",
    "note": "Rules ban promotion"
+  },
+  {
+   "code": "m762",
+   "name": "Brisbane Wich Rehnde Punjabi",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": ""
+  },
+  {
+   "code": "m996",
+   "name": "Punjabi",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": ""
+  },
+  {
+   "code": "m958",
+   "name": "Punjabis In Perth",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": ""
+  },
+  {
+   "code": "m865",
+   "name": "Bangladeshi in Australia (Perth)",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": ""
+  },
+  {
+   "code": "m971",
+   "name": "Punjabi in Adelaide (SA)",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": ""
   }
  ],
  "post_log": {
@@ -4600,6 +4640,9 @@
   ],
   "m714": [
    "2026-12-23"
+  ],
+  "m762": [
+   "2026-12-23"
   ]
  },
  "pending_since": {
@@ -4726,7 +4769,8 @@
   "m489": "2026-12-23",
   "m490": "2026-12-23",
   "m522": "2026-12-23",
-  "m727": "2026-12-23"
+  "m727": "2026-12-23",
+  "m762": "2026-12-23"
  },
  "members": {
   "m401": 31000,
@@ -5057,7 +5101,7 @@
   "m759": 386,
   "m760": 17000,
   "m761": 2300,
-  "m762": 23100,
+  "m762": 26300,
   "m763": 12300,
   "m764": 1600,
   "m765": 18700,
@@ -6478,6 +6522,9 @@
    "r1"
   ],
   "m714": [
+   "r1"
+  ],
+  "m762": [
    "r1"
   ]
  },
