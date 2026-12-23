@@ -4429,6 +4429,38 @@
    "orders": 0,
    "result": "Pending admin approval",
    "note": ""
+  },
+  {
+   "code": "m903",
+   "name": "BRISBANE MUSLIMS",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Promo only for paid members"
+  },
+  {
+   "code": "m719",
+   "name": "Australian Muslims",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Group paused"
+  },
+  {
+   "code": "m966",
+   "name": "Desi Indian community Group BRISBANE",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Private group, join needed"
+  },
+  {
+   "code": "m1041",
+   "name": "Indians In Ipswich, Springfield",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Private group, join needed"
   }
  ],
  "post_log": {
