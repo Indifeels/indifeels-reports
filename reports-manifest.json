@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "manifest_version": "2026-11-27.seo-tracker.1",
+  "manifest_version": "2026-12-24.neck.1",
   "timezone": "Australia/Melbourne",
   "policy": {
     "source_of_truth_branch": "main",
@@ -11,6 +11,29 @@
     "schedule_authority": "Supabase report_refresh_control + report_schedules"
   },
   "reports": [
+    {
+      "id": "neck-management-plan",
+      "title": "Neck Management Plan",
+      "workflow": null,
+      "admin_only": true,
+      "owner": "Admin Panel",
+      "refresh_times": [
+        "interactive"
+      ],
+      "required_env": [],
+      "builders": [
+        "neck/panel.js",
+        "neck/model.js",
+        "neck/storage.js",
+        "neck/illustrations.js",
+        "neck/panel.css",
+        "neck/break.webp"
+      ],
+      "outputs": [],
+      "supabase_sync": false,
+      "schedule_control": "none",
+      "delivery": "interactive"
+    },
     {
       "id": "facebook-tracked",
       "title": "Facebook Tracked",
