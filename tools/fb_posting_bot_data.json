@@ -702,8 +702,8 @@
   {
    "code": "m542",
    "name": "Indian Community Of Australia",
-   "result": "Y",
-   "note": "earlier post exists, not re-posted",
+   "result": "Skipped",
+   "note": "Rules ban promotion",
    "sessions": 0,
    "orders": 0
   },
@@ -1036,8 +1036,8 @@
   {
    "code": "m557",
    "name": "",
-   "result": "Skipped: group paused",
-   "note": "",
+   "result": "Skipped",
+   "note": "Group paused",
    "live": null,
    "sessions": 0,
    "orders": 0
@@ -1128,8 +1128,8 @@
    "name": "",
    "sessions": 0,
    "orders": 0,
-   "result": "Y",
-   "note": "posted 9 Dec",
+   "result": "Pending admin approval",
+   "note": "",
    "live": "2026-12-09"
   },
   {
@@ -1164,8 +1164,8 @@
    "name": "",
    "sessions": 0,
    "orders": 0,
-   "result": "Y",
-   "note": "posted 9 Dec",
+   "result": "Pending admin approval",
+   "note": "",
    "live": "2026-12-09"
   },
   {
@@ -1191,8 +1191,8 @@
    "name": "",
    "sessions": 0,
    "orders": 0,
-   "result": "Y",
-   "note": "posted 9 Dec",
+   "result": "Pending admin approval",
+   "note": "",
    "live": "2026-12-09"
   },
   {
@@ -2360,8 +2360,8 @@
   {
    "code": "m749",
    "name": "Indians in Tasmania",
-   "result": "Y",
-   "note": "live",
+   "result": "Pending admin approval",
+   "note": "",
    "sessions": 0,
    "orders": 0,
    "live": "2026-12-16"
@@ -2369,8 +2369,8 @@
   {
    "code": "m751",
    "name": "Indians in Canberra, Queanbeyan & Googong",
-   "result": "Y",
-   "note": "live (joined)",
+   "result": "Pending admin approval",
+   "note": "",
    "sessions": 0,
    "orders": 0,
    "live": "2026-12-16"
@@ -3392,7 +3392,7 @@
   {
    "code": "m1114",
    "name": "Indians in Adelaide",
-   "result": "Y",
+   "result": "Pending admin approval",
    "note": "",
    "live": "2026-12-23",
    "sessions": 0,
@@ -3401,7 +3401,7 @@
   {
    "code": "m1010",
    "name": "Indians in Adelaide",
-   "result": "Y",
+   "result": "Pending admin approval",
    "note": "",
    "live": "2026-12-23",
    "sessions": 0,
@@ -3419,7 +3419,7 @@
   {
    "code": "m1111",
    "name": "Indians in Adelaide",
-   "result": "Y",
+   "result": "Pending admin approval",
    "note": "",
    "live": "2026-12-23",
    "sessions": 0,
@@ -3428,7 +3428,7 @@
   {
    "code": "m963",
    "name": "Brisbane Nepalese Community",
-   "result": "Y",
+   "result": "Pending admin approval",
    "note": "",
    "live": "2026-12-23",
    "sessions": 0,
@@ -3437,7 +3437,7 @@
   {
    "code": "m1040",
    "name": "Indian's in Piara Waters",
-   "result": "Y",
+   "result": "Pending admin approval",
    "note": "",
    "live": "2026-12-23",
    "sessions": 0,
@@ -3591,7 +3591,7 @@
    "code": "m1106",
    "name": "",
    "result": "Skipped",
-   "note": "Rules ban promotions",
+   "note": "Rules ban promotion",
    "live": "",
    "sessions": 0,
    "orders": 0
@@ -3600,7 +3600,7 @@
    "code": "m1133",
    "name": "",
    "result": "Skipped",
-   "note": "Rules ban promotions",
+   "note": "Rules ban promotion",
    "live": "",
    "sessions": 0,
    "orders": 0
@@ -4372,6 +4372,14 @@
    "orders": 0,
    "result": "Skipped",
    "note": "Rules ban product links"
+  },
+  {
+   "code": "m1154",
+   "name": "INDIAN AUSTRALIAN MUSLIMS COMMUNITY -Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Buy and sell group"
   }
  ],
  "post_log": {
@@ -5487,7 +5495,7 @@
   "m539": 20300,
   "m540": 20500,
   "m541": 14300,
-  "m542": 10600,
+  "m542": 27000,
   "m543": 57700,
   "m544": 18200,
   "m545": 15300,
@@ -6065,7 +6073,7 @@
   "m1130": 69,
   "m1131": 68,
   "m1132": 569,
-  "m1133": 10200,
+  "m1133": 12900,
   "m1134": 17700,
   "m1135": 2400,
   "m1136": 1300,
@@ -6089,7 +6097,8 @@
   "m1153": 9300,
   "m1151": 21100,
   "m1155": 2500,
-  "m1157": 34000
+  "m1157": 34000,
+  "m1154": 11000
  },
  "removed": [
   {
