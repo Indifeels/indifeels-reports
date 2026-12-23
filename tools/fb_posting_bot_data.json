@@ -1345,7 +1345,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Skipped",
-   "note": "Not postable (no member access)"
+   "note": "Private group, join needed"
   },
   {
    "code": "m599",
@@ -2128,8 +2128,8 @@
    "name": "Indians in Brisbane (est.2014)",
    "sessions": 0,
    "orders": 0,
-   "result": "Y",
-   "note": "",
+   "result": "Skipped",
+   "note": "Rules ban promotion",
    "live": "2026-12-16"
   },
   {
