@@ -5,7 +5,7 @@
   "verified": "2026-12-04"
  },
  "round": 1,
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
@@ -589,7 +589,7 @@
    "code": "m532",
    "name": "Melbourne Desi Group",
    "result": "Pending admin approval",
-   "note": "posted 7 Dec",
+   "note": "",
    "sessions": 0,
    "orders": 0
   },
@@ -636,7 +636,7 @@
    "code": "m531",
    "name": "Melbourne Indian Community",
    "result": "Skipped",
-   "note": "link is a website, not a group",
+   "note": "Rules ban promotion",
    "sessions": 0,
    "orders": 0
   },
@@ -685,8 +685,8 @@
   {
    "code": "m545",
    "name": "Indians in Craigieburn, Thomastown, Epping, St Albans",
-   "result": "Y",
-   "note": "posted 7 Dec",
+   "result": "Pending admin approval",
+   "note": "",
    "live": "2026-12-07",
    "sessions": 0,
    "orders": 0
@@ -694,8 +694,8 @@
   {
    "code": "m552",
    "name": "Clyde North Indians Victoria",
-   "result": "Pending admin approval",
-   "note": "posted 7 Dec (a pending post may also exist from earlier)",
+   "result": "Skipped",
+   "note": "Buy and sell group",
    "sessions": 0,
    "orders": 0
   },
@@ -717,9 +717,10 @@
   {
    "code": "m544",
    "name": "Indians in Melbourne - Official",
-   "result": "Skipped: group paused",
+   "result": "Skipped",
    "sessions": 0,
-   "orders": 0
+   "orders": 0,
+   "note": "Rules ban promotion"
   },
   {
    "code": "m546",
@@ -773,8 +774,8 @@
   {
    "code": "m555",
    "name": "",
-   "result": "Y",
-   "note": "posted 8 Dec",
+   "result": "Pending admin approval",
+   "note": "",
    "live": "2026-12-08",
    "sessions": 0,
    "orders": 0
@@ -863,8 +864,8 @@
   {
    "code": "m524",
    "name": "Indians in Melbourne",
-   "result": "Y",
-   "note": "posted 8 Dec",
+   "result": "Skipped",
+   "note": "Rules ban promotion",
    "live": "2026-12-08",
    "sessions": 0,
    "orders": 0
@@ -3784,6 +3785,15 @@
    "note": "Writers organisation",
    "sessions": 0,
    "orders": 0
+  },
+  {
+   "code": "m718",
+   "name": "Muslim CommUnity Victoria",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-23"
   }
  ],
  "post_log": {
@@ -4546,6 +4556,9 @@
   ],
   "m948": [
    "2026-12-22"
+  ],
+  "m718": [
+   "2026-12-23"
   ]
  },
  "pending_since": {
@@ -4780,7 +4793,7 @@
   "m529": 8600,
   "m530": 1000,
   "m531": 8900,
-  "m532": 7000,
+  "m532": 15200,
   "m533": 24100,
   "m534": 8300,
   "m536": 8500,
@@ -4792,17 +4805,17 @@
   "m542": 10600,
   "m543": 57700,
   "m544": 18200,
-  "m545": 10500,
+  "m545": 15300,
   "m546": 193,
   "m547": 18500,
   "m548": 1500,
   "m549": 22200,
   "m550": 7070,
   "m551": 17600,
-  "m552": 3900,
+  "m552": 11200,
   "m553": 3200,
   "m554": 10400,
-  "m555": 6800,
+  "m555": 10800,
   "m556": 43200,
   "m557": 9000,
   "m558": 40,
@@ -6412,6 +6425,9 @@
    "r1"
   ],
   "m948": [
+   "r1"
+  ],
+  "m718": [
    "r1"
   ]
  },
