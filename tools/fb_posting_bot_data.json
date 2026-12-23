@@ -4380,6 +4380,38 @@
    "orders": 0,
    "result": "Skipped",
    "note": "Buy and sell group"
+  },
+  {
+   "code": "m806",
+   "name": "Perth Indian Businesses",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Private group, join needed"
+  },
+  {
+   "code": "m1134",
+   "name": "Adelaide Indian Business Group (AIBG)",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Rules ban promotion"
+  },
+  {
+   "code": "m657",
+   "name": "Indian,Pakistani Asian Students In Australia",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Group paused"
+  },
+  {
+   "code": "m898",
+   "name": "Aussie Muslims",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Private group, join needed"
   }
  ],
  "post_log": {
@@ -5605,7 +5637,7 @@
   "m654": 44000,
   "m655": 7400,
   "m656": 5300,
-  "m657": 13000,
+  "m657": 19800,
   "m658": 92800,
   "m659": 10900,
   "m660": 11600,
