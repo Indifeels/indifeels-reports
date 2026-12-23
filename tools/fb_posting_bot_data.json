@@ -3819,6 +3819,14 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-23"
+  },
+  {
+   "code": "m1140",
+   "name": "Indians In Adelaide",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Rules ban promotion"
   }
  ],
  "post_log": {
