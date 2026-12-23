@@ -1209,8 +1209,8 @@
    "name": "",
    "sessions": 0,
    "orders": 0,
-   "result": "Y",
-   "note": "posted 9 Dec",
+   "result": "Skipped",
+   "note": "Rules ban promotion",
    "live": "2026-12-09"
   },
   {
@@ -3926,6 +3926,30 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-23"
+  },
+  {
+   "code": "m984",
+   "name": "SYDNEY VASDE PUNJABI",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Group paused"
+  },
+  {
+   "code": "m1103",
+   "name": "Gujarati Community In Adelaide",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": ""
+  },
+  {
+   "code": "m1116",
+   "name": "Adelaide Indian Community",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": ""
   }
  ],
  "post_log": {
