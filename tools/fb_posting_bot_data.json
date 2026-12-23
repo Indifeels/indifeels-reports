@@ -1145,8 +1145,8 @@
    "name": "",
    "sessions": 0,
    "orders": 0,
-   "result": "Y",
-   "note": "posted 9 Dec",
+   "result": "Skipped",
+   "note": "Duplicate of m753",
    "live": "2026-12-09"
   },
   {
@@ -3284,9 +3284,9 @@
    "name": "Gujarati community in Sydney",
    "sessions": 0,
    "orders": 0,
-   "result": "Pending",
-   "note": "Jessi Kaur post already seen on group page 21 Dec (unrecorded, date unknown); not posted again",
-   "live": null
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-23"
   },
   {
    "code": "m782",
@@ -4643,6 +4643,9 @@
   ],
   "m762": [
    "2026-12-23"
+  ],
+  "m753": [
+   "2026-12-23"
   ]
  },
  "pending_since": {
@@ -5092,7 +5095,7 @@
   "m750": 67500,
   "m751": 9100,
   "m752": 27,
-  "m753": 20500,
+  "m753": 23100,
   "m754": 265,
   "m755": 2200,
   "m756": 430,
@@ -6525,6 +6528,9 @@
    "r1"
   ],
   "m762": [
+   "r1"
+  ],
+  "m753": [
    "r1"
   ]
  },
