@@ -9,11 +9,11 @@
   "reason": ""
  },
  "color-game": {
-  "at": "2026-12-23T10:55+11:00",
-  "code_sha": "1094a86e94ae101950f9f95a5ef5409a9f49833e",
+  "at": "2026-12-24T10:49+11:00",
+  "code_sha": "c35784104850cb70fee02c9069852836370e00a3",
   "data_through": null,
-  "last_ok": "2026-12-23T10:55+11:00",
-  "manifest_version": "2026-11-27.seo-tracker.1",
+  "last_ok": "2026-12-24T10:49+11:00",
+  "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
  },
