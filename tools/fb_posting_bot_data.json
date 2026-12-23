@@ -2039,8 +2039,8 @@
    "name": "Gujarati In Melbourne",
    "sessions": 0,
    "orders": 0,
-   "result": "Not posted",
-   "note": "Private group, not a member"
+   "result": "Skipped",
+   "note": "Private group, join needed"
   },
   {
    "code": "m833",
@@ -2280,10 +2280,10 @@
    "code": "m741",
    "name": "Tarneit Indian community",
    "result": "Y",
-   "note": "live 2026-12-16",
+   "note": "",
    "sessions": 0,
    "orders": 0,
-   "live": "2026-12-16"
+   "live": "2026-12-23"
   },
   {
    "code": "m493",
@@ -3802,6 +3802,14 @@
    "orders": 0,
    "result": "Pending admin approval",
    "note": ""
+  },
+  {
+   "code": "m729",
+   "name": "Muslims In Sydney, Melbourne and Adelaide",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Group paused"
   }
  ],
  "post_log": {
@@ -4308,7 +4316,8 @@
    "2026-12-16"
   ],
   "m741": [
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-23"
   ],
   "m742": [
    "2026-12-16"
@@ -5006,7 +5015,7 @@
   "m738": 1900,
   "m739": 138,
   "m740": 22,
-  "m741": 6100,
+  "m741": 18100,
   "m742": 4600,
   "m743": 580,
   "m744": 110,
@@ -6182,6 +6191,7 @@
    "r1"
   ],
   "m741": [
+   "r1",
    "r1"
   ],
   "m742": [
