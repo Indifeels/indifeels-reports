@@ -4412,6 +4412,15 @@
    "orders": 0,
    "result": "Skipped",
    "note": "Private group, join needed"
+  },
+  {
+   "code": "m824",
+   "name": "Brown Pages - Perth Indian Business Directory",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-23"
   }
  ],
  "post_log": {
@@ -5282,6 +5291,9 @@
   ],
   "m732": [
    "2026-12-23"
+  ],
+  "m824": [
+   "2026-12-23"
   ]
  },
  "pending_since": {
@@ -5804,7 +5816,7 @@
   "m821": 1200,
   "m822": 2300,
   "m823": 78800,
-  "m824": 6600,
+  "m824": 7300,
   "m825": 91,
   "m826": 53,
   "m828": 6800,
@@ -7198,6 +7210,9 @@
    "r1"
   ],
   "m732": [
+   "r1"
+  ],
+  "m824": [
    "r1"
   ]
  },
