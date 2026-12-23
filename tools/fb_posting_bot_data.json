@@ -749,9 +749,10 @@
   {
    "code": "m547",
    "name": "Indians In Adelaide (IIAG)",
-   "result": "Not joined yet (join limit today), join next run",
+   "result": "Skipped",
    "sessions": 0,
-   "orders": 0
+   "orders": 0,
+   "note": "Private group, join needed"
   },
   {
    "code": "m498",
@@ -945,8 +946,8 @@
   {
    "code": "m566",
    "name": "",
-   "result": "Y",
-   "note": "posted 8 Dec",
+   "result": "Pending admin approval",
+   "note": "",
    "live": "2026-12-08",
    "sessions": 0,
    "orders": 0
@@ -1281,7 +1282,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Pending admin approval",
-   "note": "posted 9 Dec - likely pending admin approval"
+   "note": ""
   },
   {
    "code": "m528",
@@ -1320,8 +1321,8 @@
    "name": "",
    "sessions": 0,
    "orders": 0,
-   "result": "Not posted",
-   "note": "Not posted: participation questions (free text)"
+   "result": "Pending admin approval",
+   "note": ""
   },
   {
    "code": "m590",
@@ -3867,6 +3868,47 @@
    "orders": 0,
    "result": "Pending admin approval",
    "note": ""
+  },
+  {
+   "code": "m1156",
+   "name": "INDIANS IN SHEPPARTON AUSTRALIA",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-23"
+  },
+  {
+   "code": "m1152",
+   "name": "Bangladeshi Community in Melbourne",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "No links allowed in posts"
+  },
+  {
+   "code": "m1153",
+   "name": "Melbourne West Community of Bangladesh",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Skipped",
+   "note": "Business posts weekends only, 1 a week"
+  },
+  {
+   "code": "m969",
+   "name": "Indian Community in Queensland",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": ""
+  },
+  {
+   "code": "m964",
+   "name": "Indians In Brisbane",
+   "sessions": 0,
+   "orders": 0,
+   "result": "Pending admin approval",
+   "note": ""
   }
  ],
  "post_log": {
@@ -4645,6 +4687,9 @@
    "2026-12-23"
   ],
   "m753": [
+   "2026-12-23"
+  ],
+  "m1156": [
    "2026-12-23"
   ]
  },
@@ -5487,7 +5532,10 @@
   "m1148": 1500,
   "m1149": 2400,
   "m1150": 7,
-  "m848": 2900
+  "m848": 2900,
+  "m1156": 1400,
+  "m1152": 22000,
+  "m1153": 9300
  },
  "removed": [
   {
@@ -6531,6 +6579,9 @@
    "r1"
   ],
   "m753": [
+   "r1"
+  ],
+  "m1156": [
    "r1"
   ]
  },
