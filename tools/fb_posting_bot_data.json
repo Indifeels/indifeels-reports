@@ -157,15 +157,6 @@
    "orders": 0
   },
   {
-   "code": "m425",
-   "name": "Indians in Melbourne (IIM)",
-   "result": "Y",
-   "note": "",
-   "live": "2026-12-04",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
    "code": "m426",
    "name": "Punjabi Sath Melbourne Australia",
    "result": "Y",
@@ -3694,6 +3685,15 @@
    "live": "",
    "sessions": 0,
    "orders": 0
+  },
+  {
+   "code": "m425",
+   "name": "Indians in Melbourne (IIM)",
+   "result": "Y",
+   "note": "Public group, posted without joining",
+   "live": "2026-12-24",
+   "sessions": 0,
+   "orders": 0
   }
  ],
  "deferred": [
@@ -3829,9 +3829,9 @@
   },
   {
    "date": "2026-12-24",
-   "posts": 4,
-   "groups": 4,
-   "note": "4 posts submitted today",
+   "posts": 5,
+   "groups": 5,
+   "note": "5 posts submitted today",
    "sessions": 0,
    "orders": 0
   }
@@ -4526,7 +4526,8 @@
    "2026-12-04"
   ],
   "m425": [
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-24"
   ],
   "m426": [
    "2026-12-04"
@@ -6569,7 +6570,8 @@
    "r1"
   ],
   "m425": [
-   "r1"
+   "r1",
+   "bm"
   ],
   "m426": [
    "r1"
