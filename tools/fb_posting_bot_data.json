@@ -555,15 +555,6 @@
    "note": "Private group, join needed"
   },
   {
-   "code": "m498",
-   "name": "Indians in Adelaide",
-   "result": "Y",
-   "note": "posted 8 Dec",
-   "live": "2026-12-08",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
    "code": "m526",
    "name": "INDIAN COMMUNITY IN MELBOURNE (VICTORIA)",
    "result": "Pending",
@@ -3701,6 +3692,15 @@
    "live": "",
    "sessions": 0,
    "orders": 0
+  },
+  {
+   "code": "m498",
+   "name": "Indians in Adelaide",
+   "result": "Y",
+   "note": "Public group, no promo ban, posted without joining",
+   "live": "2026-12-24",
+   "sessions": 0,
+   "orders": 0
   }
  ],
  "deferred": [
@@ -3836,9 +3836,9 @@
   },
   {
    "date": "2026-12-24",
-   "posts": 8,
-   "groups": 8,
-   "note": "8 posts submitted today",
+   "posts": 9,
+   "groups": 9,
+   "note": "9 posts submitted today",
    "sessions": 0,
    "orders": 0
   }
@@ -4606,7 +4606,8 @@
   ],
   "m498": [
    "2026-12-06",
-   "2026-12-08"
+   "2026-12-08",
+   "2026-12-24"
   ],
   "m499": [
    "2026-12-06",
@@ -6651,7 +6652,8 @@
    "r1"
   ],
   "m498": [
-   "r1"
+   "r1",
+   "bm"
   ],
   "m499": [
    "r1"
