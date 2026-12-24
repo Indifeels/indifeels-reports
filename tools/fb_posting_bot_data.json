@@ -76,15 +76,6 @@
    "orders": 0
   },
   {
-   "code": "m403",
-   "name": "Punjabi Melbournian",
-   "result": "Y",
-   "note": "",
-   "live": "2026-12-04",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
    "code": "m404",
    "name": "Indian Community Living in Suburbs of Melbourne",
    "result": "Y",
@@ -3692,6 +3683,15 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-24",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m403",
+   "name": "Punjabi Melbournian",
+   "result": "Skipped",
+   "note": "Group no longer available",
+   "live": "",
    "sessions": 0,
    "orders": 0
   }
