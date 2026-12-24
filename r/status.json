@@ -90,10 +90,10 @@
   "reason": ""
  },
  "google-tracked": {
-  "at": "2026-12-24T20:01+11:00",
-  "code_sha": "c5e324f82daa81c180a03d32849f9eebcbd740ab",
+  "at": "2026-12-25T06:01+11:00",
+  "code_sha": "a5447c8e3c8d656fea50f7bcd0d7a119b425c66e",
   "data_through": "2026-10-05T23:59:59+11:00",
-  "last_ok": "2026-12-24T20:01+11:00",
+  "last_ok": "2026-12-25T06:01+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
