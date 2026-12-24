@@ -157,15 +157,6 @@
    "orders": 0
   },
   {
-   "code": "m428",
-   "name": "Melbourne Indian Club (MIC)",
-   "result": "Y",
-   "note": "",
-   "live": "2026-12-04",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
    "code": "m429",
    "name": "Pakistanis in Australia!",
    "result": "Group unavailable",
@@ -3691,6 +3682,15 @@
    "name": "Punjabi Sath Melbourne Australia (By Kuljeet Kaur Robinson)",
    "result": "Skipped",
    "note": "Rules ban promotions",
+   "live": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m428",
+   "name": "Melbourne Indian Club (MIC)",
+   "result": "Skipped",
+   "note": "Rules: one post per business, one image; posted before",
    "live": "",
    "sessions": 0,
    "orders": 0
