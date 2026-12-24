@@ -3685,15 +3685,6 @@
    "live": "2026-12-24",
    "sessions": 0,
    "orders": 0
-  },
-  {
-   "code": "m403",
-   "name": "Punjabi Melbournian",
-   "result": "Skipped",
-   "note": "Group no longer available",
-   "live": "",
-   "sessions": 0,
-   "orders": 0
   }
  ],
  "deferred": [
@@ -7810,11 +7801,6 @@
    "why": "Group rules ban promotion",
    "advice": "Remove from the list",
    "url": ""
-  },
-  "m403": {
-   "why": "Page showed content not available on 24 Dec 2026",
-   "advice": "Remove from the list",
-   "url": "https://www.facebook.com/groups/1063728617053088"
   }
  }
 }
