@@ -144,10 +144,10 @@
   "reason": ""
  },
  "profit-flow": {
-  "at": "2026-12-25T06:01+11:00",
-  "code_sha": "eedaa1acaf5820137e0d24050561ecfec7c5cde8",
+  "at": "2026-12-25T09:46+11:00",
+  "code_sha": "8d4bddee40b5283232b94133f464406719a98f4c",
   "data_through": null,
-  "last_ok": "2026-12-25T06:01+11:00",
+  "last_ok": "2026-12-25T09:46+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
