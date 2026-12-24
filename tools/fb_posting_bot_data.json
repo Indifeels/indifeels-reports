@@ -257,15 +257,6 @@
    "orders": 0
   },
   {
-   "code": "m458",
-   "name": "Indians in Clayton",
-   "result": "Y",
-   "note": "re-posted 7 Dec",
-   "sessions": 0,
-   "orders": 0,
-   "live": "2026-12-07"
-  },
-  {
    "code": "m459",
    "name": "Indians in Melbourne",
    "result": "Y",
@@ -3694,6 +3685,15 @@
    "name": "INDIANS IN PAKENHAM",
    "result": "Skipped",
    "note": "Rules ban promotions",
+   "live": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m458",
+   "name": "Indians in Clayton",
+   "result": "Skipped",
+   "note": "Earlier post still pending approval",
    "live": "",
    "sessions": 0,
    "orders": 0
