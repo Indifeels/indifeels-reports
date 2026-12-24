@@ -26,6 +26,15 @@
   "ok": true,
   "reason": ""
  },
+ "cost-game": {
+  "at": "2026-12-24T11:50+11:00",
+  "code_sha": "babdc8bd5641054c7e030cbba019f13571f4f209",
+  "data_through": null,
+  "last_ok": "2026-12-24T11:50+11:00",
+  "manifest_version": "2026-12-24.neck.1",
+  "ok": true,
+  "reason": ""
+ },
  "daily": {
   "at": "2026-12-24T11:04+11:00",
   "code_sha": "a333c1ef6eb3a2ebcb0d1b4346323a21d872ce02",
