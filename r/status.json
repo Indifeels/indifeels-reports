@@ -9,10 +9,10 @@
   "reason": ""
  },
  "color-game": {
-  "at": "2026-12-24T10:49+11:00",
-  "code_sha": "c35784104850cb70fee02c9069852836370e00a3",
+  "at": "2026-12-25T10:41+11:00",
+  "code_sha": "474af59340690b6b4c77d58f6b054db6a25db9e1",
   "data_through": null,
-  "last_ok": "2026-12-24T10:49+11:00",
+  "last_ok": "2026-12-25T10:41+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
