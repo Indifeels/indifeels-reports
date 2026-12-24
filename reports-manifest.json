@@ -387,6 +387,27 @@
       "schedule_control": "none"
     },
     {
+      "id": "cost-game",
+      "title": "PCID Cost",
+      "workflow": "cost-game.yml",
+      "refresh_times": [
+        "on code change; data live from Shopify"
+      ],
+      "required_env": [
+        "STOCK_KEY"
+      ],
+      "builders": [
+        "tools/cost_game.py",
+        "tools/cost_game_template.html"
+      ],
+      "outputs": [
+        "r/cost-game.bin",
+        "r/cost-game.meta.bin"
+      ],
+      "supabase_sync": false,
+      "schedule_control": "none"
+    },
+    {
       "id": "color-game",
       "title": "Colour Tagging Game",
       "workflow": "color-game.yml",

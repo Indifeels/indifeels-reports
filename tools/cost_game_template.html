@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PCID Cost</title>
+<style>
+:root{--bg:#0f1220;--card:#181c30;--card2:#20253d;--line:#2c3252;--txt:#eef0ff;--mut:#9aa1c9;--acc:#7c5cff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:12px}h1{font-size:20px;margin:0}.m{color:var(--mut);font-size:12px}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px}.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}.c b{font-size:21px;display:block}
+.bar{height:8px;background:var(--card2);border-radius:9px;margin-top:6px}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7c5cff,#ff5ca8)}
+button,select,input{font:inherit;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:9px 12px}button{cursor:pointer}.on{background:var(--acc);border-color:var(--acc)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin-top:10px}
+.t{cursor:pointer;padding:6px}.t img,.noimg{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:var(--card2);display:block}
+.tag{display:inline-block;font-size:11px;border-radius:99px;padding:1px 8px;background:#1d3b2f;color:#7ee2ae;margin:4px 4px 0 0}.oos{background:#3b3320;color:#e8c56b}.red{background:#3a1420;color:#ff8a95}
+.ph{display:flex;gap:6px;overflow-x:auto;min-height:100px}.ph img{height:320px;max-width:none;border-radius:8px}
+label{display:block;margin-top:8px}input.v{width:100%;font-size:19px;margin-top:3px}a{color:#a996ff}
+dialog{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:14px;width:min(600px,94vw);max-height:94vh}dialog::backdrop{background:#000b}
+#err{display:none;background:#3a1420;color:#ffb3bb;border-radius:10px;padding:10px;margin-bottom:10px}
+.row{display:flex;gap:8px;margin-top:12px}.row button{flex:1}
+</style></head><body><div class="wrap">
+<div class="top"><div><h1>💰 PCID Cost</h1><div class="m" id="upd">Loading…</div></div><div class="ctl"><span class="m" id="saving"></span><button id="ref">↻ Refresh</button></div></div>
+<div id="err"></div>
+<div class="k" id="k"></div>
+<div class="ctl">
+<select id="cat"></select>
+<select id="stk"><option value="in">In stock</option><option value="out">Out of stock</option><option value="all">All products</option></select>
+<select id="st"><option value="todo">To fill</option><option value="flag">🚩 Red flags</option><option value="done">Done</option></select>
+<button id="vg" class="on">Grid</button><button id="vo">One by one</button>
+</div>
+<div id="main"></div></div>
+<dialog id="d"></dialog>
+<script>
+const $=i=>document.getElementById(i),send=(o)=>parent.postMessage(Object.assign({type:"cost-game"},o),"*");
+let P=[],week=0,today=0,view="g",skip=0,pending=0,syncing=false,synced=null,open=null,loaded=false;
+const media={},counted=new Set(),failed={},inflight={};
+const num=x=>/^\d+(\.\d+)?$/.test(String(x).trim()),done=p=>num(p.pcid)&&num(p.ship),flag=p=>(p.pcid&&!num(p.pcid))||(p.ship&&!num(p.ship));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const clean=v=>{v=String(v||"");if(num(v))return v.replace(/\.0+$/,"");const m=v.replace(/,/g,"").match(/\d+(\.\d{1,2})?/);return m?m[0]:""};
+const sized=(u,w)=>u?u+(u.includes("?")?"&":"?")+"width="+w:"";
+function cats(c){const j=c.map(x=>x.toLowerCase()),has=r=>j.some(x=>r.test(x)),kid=has(/^kids|^girls$|^boys|for boys|for girls/),o=[];
+ if(kid)o.push("Kids");
+ if(!kid&&has(/^kurta pajama/))o.push("Men · Kurta Pajama");
+ if(has(/nehru/))o.push("Men · Nehru Jackets");
+ if(has(/jutti.*for men/))o.push("Men · Jutti");
+ if(has(/punjabi suits|cotton suits/))o.push("Women · Suits");
+ if(has(/anarkali/))o.push("Women · Anarkali");
+ if(!kid&&has(/kurti/))o.push("Women · Kurtis");
+ if(has(/lehenga/))o.push("Women · Lehenga");
+ if(has(/sarees/))o.push("Women · Sarees");
+ if(has(/dupatta/))o.push("Dupatta / Phulkari");
+ if(has(/footwear/))o.push("Footwear");
+ if(has(/bangles/))o.push("Jewellery · Bangles");
+ if(has(/earring/))o.push("Jewellery · Earrings");
+ if(has(/necklace/))o.push("Jewellery · Necklaces");
+ if(has(/jewellery|anklets|nose pin/))o.push("Jewellery · All");
+ return o.length?o:["Other"]}
+const inCat=p=>!$("cat").value||p.cats.includes($("cat").value);
+const inStk=p=>{const s=$("stk").value;return s==="all"||(s==="in")===(p.stock>0&&p.status==="ACTIVE")};
+const list=()=>P.filter(p=>inCat(p)&&inStk(p)&&($("st").value==="done"?done(p):$("st").value==="flag"?flag(p):!done(p)));
+function fillCats(){const cur=$("cat").value,n={};P.filter(inStk).forEach(p=>p.cats.forEach(c=>n[c]=(n[c]||0)+1));
+ $("cat").innerHTML='<option value="">All categories</option>'+Object.keys(n).sort().map(c=>`<option value="${esc(c)}">${esc(c)} (${n[c]})</option>`).join("");$("cat").value=n[cur]?cur:""}
+function kpi(){const card=(a,L)=>{const n=L.filter(done).length,pc=L.length?Math.round(n/L.length*100):0;return `<div class="c">${a}<b>${pc}%</b><span class="m">${n} done · ${L.length-n} left of ${L.length}</span><div class="bar"><i style="width:${pc}%"></i></div></div>`};
+ const inS=p=>p.stock>0&&p.status==="ACTIVE",flags=P.filter(flag).length;
+ $("k").innerHTML=`<div class="c">This week (team)<b>${week} / 70</b><span class="m">today ${today} · about 10 a day</span><div class="bar"><i style="width:${Math.min(100,week/.7)}%"></i></div></div>`+card("All products",P)+card("In stock",P.filter(inS))+card("Out of stock",P.filter(p=>!inS(p)))+($("cat").value?card("This category",P.filter(p=>inCat(p))):"")+`<div class="c">🚩 Red flags<b>${flags}</b><span class="m">values with $, RS or text</span></div>`}
+const badge=p=>(p.stock>0&&p.status==="ACTIVE"?'<span class="tag">In stock</span>':'<span class="tag oos">Out of stock</span>')+(flag(p)?'<span class="tag red">🚩 Check value</span>':"");
+function form(p){const note=(v,u)=>v&&!num(v)?`<span class="tag red">saved as "${esc(v)}": check ${u}, then Save</span>`:"";
+ return `<div class="ph" id="ph"></div><p style="margin:8px 0 0"><b>${esc(p.title)}</b><br>${badge(p)} <a href="https://indifeels.com/products/${encodeURIComponent(p.handle)}" target="_blank" rel="noopener">Open product ↗</a></p>
+ <label>PCID Cost ₹ (rupees) ${note(p.pcid,"rupees")}<input class="v" id="ip" inputmode="decimal" autocomplete="off" value="${esc(clean(p.pcid))}"></label>
+ <label>Shipping Cost $ (dollars) ${note(p.ship,"dollars")}<input class="v" id="is" inputmode="decimal" autocomplete="off" value="${esc(clean(p.ship))}"></label><div class="m" id="msg" style="color:#ff8a95"></div>`}
+function photos(p){const el=$("ph");if(!el||open!==p.product_id)return;const L=media[p.product_id]||(p.img?[p.img]:[]);el.innerHTML=L.map(u=>`<img src="${esc(sized(u,600))}" alt="">`).join("")||'<span class="m">No photo on this product</span>'}
+function bind(p,after){open=p.product_id;photos(p);if(!media[p.product_id])send({action:"media",id:p.product_id});
+ const go=()=>{const a=$("ip").value.trim(),b=$("is").value.trim(),ok=v=>v===""||/^\d+(\.\d{1,2})?$/.test(v);
+  if(!ok(a)||!ok(b)||(!a&&!b)){$("msg").textContent="Type numbers only (no $, RS or commas).";return}
+  save(p,a,b);after()};
+ $("sv").onclick=go;$("ip").onkeydown=$("is").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(e.target.id==="ip"&&!$("is").value)$("is").focus();else go()}};
+ (($("ip").value&&!$("is").value)?$("is"):$("ip")).focus()}
+function save(p,a,b){const id=p.product_id;if(inflight[id])return;const before={pcid:p.pcid,ship:p.ship},was=done(p);
+ if(a)p.pcid=a;if(b)p.ship=b;const add=!was&&done(p)&&!counted.has(id);if(add){counted.add(id);week++;today++}
+ inflight[id]={before,add};delete failed[id];pending++;status();send({action:"save",id,pcid:a,ship:b})}
+function status(){$("saving").textContent=pending?`Saving ${pending} to Shopify…`:""
+ ;const f=Object.values(failed);$("err").style.display=f.length?"block":"none";$("err").innerHTML=f.length?"<b>Not saved, please enter again:</b><br>"+f.map(esc).join("<br>"):""}
+function nextAfter(id){const L=list(),i=L.findIndex(x=>x.product_id===id);return i<0?null:L[i]}
+function show(p){const L=list(),i=L.indexOf(p);$("d").innerHTML=form(p)+'<div class="row"><button id="x">Close</button><button id="sk">Skip</button><button class="on" id="sv">Save ›</button></div>';
+ if(!$("d").open)$("d").showModal();
+ const next=()=>{const n=list().filter(x=>x!==p)[Math.min(Math.max(i,0),Math.max(list().filter(x=>x!==p).length-1,0))];draw();if(n)show(n);else close()};
+ bind(p,next);$("x").onclick=close;$("sk").onclick=()=>{const n=L[(i+1)%L.length];if(n&&n!==p)show(n);else close()}}
+function close(){open=null;$("d").close();draw()}
+function draw(){if(!loaded)return;kpi();$("vg").className=view==="g"?"on":"";$("vo").className=view==="o"?"on":"";const L=list();
+ if(!L.length){$("main").innerHTML=`<p class="m">${P.length?"Nothing here. 🎉":syncing?"Getting your products from Shopify…":"No products yet. Press Refresh."}</p>`;return}
+ if(view==="o"){const p=L[skip%L.length];$("main").innerHTML='<div class="c" style="margin-top:10px">'+form(p)+'<div class="row"><button id="sk">Skip</button><button class="on" id="sv">Save ›</button></div></div>';bind(p,draw);$("sk").onclick=()=>{skip++;draw()};return}
+ $("main").innerHTML=`<p class="m">${L.length} products, newest first</p><div class="g">`+L.map(p=>`<div class="c t" data-i="${p.product_id}">${p.img?`<img loading="lazy" decoding="async" src="${esc(sized(p.img,360))}" data-r="0" alt="">`:'<div class="noimg m">No photo</div>'}${badge(p)}<div class="m">${esc(p.title)}</div><div class="m">₹${esc(p.pcid)||"—"} · $${esc(clean(p.ship)||p.ship)||"—"}</div></div>`).join("")+"</div>"}
+// a photo that fails to load is tried again, so none are left blank
+document.addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const n=+(i.dataset.r||0);if(n<3){i.dataset.r=n+1;const s=i.src.replace(/&try=\d+/,"");setTimeout(()=>{i.src=s+"&try="+(n+1)},1000*(n+1))}},true);
+$("main").addEventListener("click",e=>{const t=e.target.closest("[data-i]");if(t){const p=P.find(x=>x.product_id===t.dataset.i);if(p)show(p)}});
+$("d").addEventListener("cancel",e=>{e.preventDefault();close()});
+$("cat").onchange=$("st").onchange=()=>{skip=0;draw()};$("stk").onchange=()=>{skip=0;fillCats();draw()};
+$("vg").onclick=()=>{view="g";draw()};$("vo").onclick=()=>{view="o";draw()};
+function sync(){if(syncing)return;syncing=true;$("upd").textContent="Refreshing from Shopify…";send({action:"sync"})}
+$("ref").onclick=sync;
+const stamp=()=>{$("upd").textContent=synced?"Last refreshed: "+new Date(synced).toLocaleString("en-AU",{timeZone:"Australia/Melbourne",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"}):"Not refreshed yet"};
+window.addEventListener("message",e=>{if(e.source!==parent)return;const d=e.data||{};
+ if(d.type==="cost-game-state"){loaded=true;if(!d.ok){$("upd").textContent=d.error||"Could not load";return}
+  const busy=new Map(P.filter(p=>inflight[p.product_id]).map(p=>[p.product_id,p]));
+  P=d.rows.map(r=>busy.get(r.product_id)||Object.assign(r,{cats:cats(r.collections||[])})).sort((a,b)=>((b.stock>0&&b.status==="ACTIVE")-(a.stock>0&&a.status==="ACTIVE"))||String(b.published).localeCompare(String(a.published)));
+  week=d.week;today=d.today;synced=d.synced;fillCats();
+  if(!syncing)stamp();
+  if(!d.afterSync&&(!synced||Date.now()-Date.parse(synced)>18e5))sync();
+  if(!open&&!(view==="o"&&$("ip")&&$("ip")===document.activeElement))draw();else kpi()}
+ else if(d.type==="cost-game-synced"){syncing=false;if(d.ok)send({action:"ready",afterSync:true});else{stamp();$("upd").textContent+=" · refresh failed: "+(d.error||"")}}
+ else if(d.type==="cost-game-media"){if(d.ok){media[d.id]=d.images;const p=P.find(x=>x.product_id===d.id);if(p)photos(p)}}
+ else if(d.type==="cost-game-saved"){const f=inflight[d.id];if(!f)return;delete inflight[d.id];pending--;const p=P.find(x=>x.product_id===d.id);
+  if(!d.ok&&p){Object.assign(p,f.before);if(f.add){counted.delete(d.id);week--;today--}failed[d.id]=p.title+" ("+(d.error||"error")+")"}
+  status();kpi();if(!d.ok&&!open&&view==="g")draw()}});
+send({action:"ready"});
+</script></body></html>

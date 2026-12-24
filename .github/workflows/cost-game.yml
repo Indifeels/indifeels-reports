@@ -1,0 +1,52 @@
+name: PCID cost game page
+
+# Rebuilds the page only when its code changes; the data is loaded live by the cost-tag function.
+on:
+  push:
+    branches: [main]
+    paths:
+      - tools/cost_game.py
+      - tools/cost_game_template.html
+      - .github/workflows/cost-game.yml
+  workflow_dispatch:
+
+concurrency:
+  group: indifeels-cost-game
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install cryptography
+      - name: Validate report contract
+        env:
+          STOCK_KEY: ${{ secrets.STOCK_KEY }}
+        run: python3 tools/report_preflight.py --phase pre cost-game
+      - name: Build page
+        env:
+          STOCK_KEY: ${{ secrets.STOCK_KEY }}
+        run: python3 tools/cost_game.py
+      - name: Publish
+        run: |
+          python3 tools/report_preflight.py --phase post cost-game
+          git config user.name "Indifeels cost game bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add r/status.json r/cost-game.bin r/cost-game.meta.bin
+          git commit -m "Build PCID cost game page"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

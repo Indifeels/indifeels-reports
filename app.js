@@ -257,6 +257,7 @@
     "order-source": { c: "teal", icon: "bars", stat: ["dollar", "bag", "trend", "tag"], line: ["purple", "purple", "green", "teal"] },
     "tech-availability": { c: "teal", icon: "alert", stat: ["bars", "alert", "alert"], line: ["teal", "orange", "rose"] },
     "color-game": { c: "orange", icon: "tag", stat: ["box", "tag"], line: [] },
+    "cost-game": { c: "teal", icon: "dollar", stat: [], line: [] },
     "project-board": { c: "purple", icon: "bars", stat: ["tag", "alert", "clock", "alert"], line: [] },
     "bot-army": { c: "teal", icon: "bars", stat: [], line: [] },
   };
@@ -295,7 +296,7 @@
     {name:"Sales Analysis",color:"#568F8C",ids:["order-source","order-attribution"]},
     {name:"Facebook",color:"#986D7E",ids:["facebook-tracked","daily","monthly"]},
     {name:"Google",color:"#AD915A",ids:["google-tracked","google-non-tracked"]},
-    {name:"Stock Management",color:"#708C74",ids:["restock-plan","procurement","stock-take","stock","product-visibility"]},
+    {name:"Stock Management",color:"#708C74",ids:["restock-plan","procurement","stock-take","stock","product-visibility","color-game","cost-game"]},
     {name:"SEO",color:"#927CA2",ids:["footwear"]},
     {name:"Admin Panel",color:"#838099",ids:["schedule-panel","tech-availability","project-board"]}
   ];
@@ -2423,6 +2424,39 @@
       const handle = String(d.handle || "").slice(0, 60), label = String(d.label || "").slice(0, 60);
       if (!handle || !label) return;
       await sb.from("color_new_colors").insert({ handle, label, hex: /^#[0-9a-fA-F]{6}$/.test(d.hex || "") ? d.hex : null });
+    }
+  });
+
+  // ---------- PCID cost game ----------
+  window.addEventListener("message", async (event) => {
+    const fr = $("#rep-frame");
+    if (!fr || event.source !== fr.contentWindow) return;
+    const d = event.data || {};
+    if (d.type !== "cost-game") return;
+    const reply = (o) => { try { fr.contentWindow?.postMessage(o, "*"); } catch (_) {} };
+    const call = async (body) => {
+      const { data, error } = await sb.functions.invoke("cost-tag", { body });
+      if (error) {
+        let msg = error.message;
+        try { msg = (await error.context.json()).error || msg; } catch (_) {}
+        return { ok: false, error: msg };
+      }
+      return data || { ok: false, error: "No answer" };
+    };
+    const id = String(d.id || "");
+    if (d.action === "ready") {
+      reply({ ...(await call({ action: "load" })), type: "cost-game-state", afterSync: !!d.afterSync });
+    } else if (d.action === "sync") {
+      let cursor = null, started = null, r;
+      do {
+        r = await call({ action: "sync", cursor, started });
+        cursor = r.cursor; started = r.started;
+      } while (r.ok && cursor && $("#rep-frame") === fr);
+      reply({ ...r, type: "cost-game-synced" });
+    } else if (d.action === "media") {
+      reply({ ...(await call({ action: "media", id })), type: "cost-game-media", id });
+    } else if (d.action === "save") {
+      reply({ ...(await call({ action: "save", id, pcid: d.pcid, ship: d.ship })), type: "cost-game-saved", id });
     }
   });
 
