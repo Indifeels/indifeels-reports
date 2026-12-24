@@ -1014,15 +1014,6 @@
    "live": "2026-12-09"
   },
   {
-   "code": "m587",
-   "name": "",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Y",
-   "note": "posted 9 Dec",
-   "live": "2026-12-09"
-  },
-  {
    "code": "m591",
    "name": "",
    "sessions": 0,
@@ -3699,6 +3690,15 @@
    "result": "Y",
    "note": "Public group, no promo ban, posted without joining",
    "live": "2026-12-24",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m587",
+   "name": "Sydney Bangladeshi Society",
+   "result": "Skipped",
+   "note": "Not posted: Facebook warning 'You can't buy or sell items on Facebook'",
+   "live": "",
    "sessions": 0,
    "orders": 0
   }
