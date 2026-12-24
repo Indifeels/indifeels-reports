@@ -76,15 +76,6 @@
    "orders": 0
   },
   {
-   "code": "m405",
-   "name": "Craigieburn & Mickleham Indian community",
-   "result": "Y",
-   "note": "",
-   "live": "2026-12-04",
-   "sessions": 27,
-   "orders": 0
-  },
-  {
    "code": "m406",
    "name": "Tarneit Indian Community",
    "result": "Group unavailable",
@@ -3694,6 +3685,15 @@
    "live": "2026-12-24",
    "sessions": 0,
    "orders": 0
+  },
+  {
+   "code": "m405",
+   "name": "Craigieburn & Mickleham Indian community",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-24",
+   "sessions": 0,
+   "orders": 0
   }
  ],
  "deferred": [
@@ -3829,9 +3829,9 @@
   },
   {
    "date": "2026-12-24",
-   "posts": 3,
-   "groups": 3,
-   "note": "3 posts submitted today",
+   "posts": 4,
+   "groups": 4,
+   "note": "4 posts submitted today",
    "sessions": 0,
    "orders": 0
   }
@@ -4510,7 +4510,8 @@
    "2026-12-24"
   ],
   "m405": [
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-24"
   ],
   "m407": [
    "2026-12-04"
@@ -6552,7 +6553,8 @@
    "bm"
   ],
   "m405": [
-   "r1"
+   "r1",
+   "bm"
   ],
   "m407": [
    "r1"
