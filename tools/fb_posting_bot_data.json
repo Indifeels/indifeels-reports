@@ -1398,15 +1398,6 @@
    "live": "2026-12-10"
   },
   {
-   "code": "m634",
-   "name": "Pakistani Australian Community Forum (PACF)",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Y",
-   "note": "posted 9-10 Dec (top-up run)",
-   "live": "2026-12-10"
-  },
-  {
    "code": "m639",
    "name": "Pakistan Community Australia",
    "sessions": 0,
@@ -3698,6 +3689,15 @@
    "name": "Indians In Australia Group",
    "result": "Skipped",
    "note": "Earlier post still pending approval",
+   "live": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m634",
+   "name": "PACF-Pakistani Australian Community Forum",
+   "result": "Skipped",
+   "note": "Rules ban promotions",
    "live": "",
    "sessions": 0,
    "orders": 0
@@ -7845,6 +7845,11 @@
    "why": "Rule 3 bans promotions and spam (seen 24 Dec). An earlier post of ours is also still pending approval there.",
    "advice": "Remove (block risk)",
    "url": "https://www.facebook.com/groups/2117544788476216"
+  },
+  "m634": {
+   "why": "Rule 3 bans promotions and spam (seen 24 Dec). It was posted to on 10 Dec.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/groups/397732083744281"
   }
  }
 }
