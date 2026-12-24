@@ -72,10 +72,10 @@
   "reason": ""
  },
  "google-scorecard": {
-  "at": "2026-12-24T05:56+11:00",
-  "code_sha": "95a3074218a2e0d8fce543cb554966389c1c23f5",
+  "at": "2026-12-24T11:09+11:00",
+  "code_sha": "53f91f2fec8594f3c77b45274e38e1b0e8459115",
   "data_through": null,
-  "last_ok": "2026-12-24T05:56+11:00",
+  "last_ok": "2026-12-24T11:09+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
