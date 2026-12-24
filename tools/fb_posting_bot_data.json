@@ -5,7 +5,7 @@
   "verified": "2026-12-04"
  },
  "round": 1,
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
@@ -67,15 +67,6 @@
   ]
  ],
  "groups": [
-  {
-   "code": "m401",
-   "name": "Tarneit and Truganina Indian Club",
-   "result": "Y",
-   "note": "",
-   "live": "2026-12-04",
-   "sessions": 4,
-   "orders": 0
-  },
   {
    "code": "m402",
    "name": "Indian community in tarneit",
@@ -3694,6 +3685,15 @@
    "live": "",
    "sessions": 0,
    "orders": 0
+  },
+  {
+   "code": "m401",
+   "name": "Tarneit and Truganina Indian Club",
+   "result": "Y",
+   "note": "",
+   "live": "2026-12-24",
+   "sessions": 0,
+   "orders": 0
   }
  ],
  "deferred": [
@@ -3824,6 +3824,14 @@
    "posts": 43,
    "groups": 43,
    "note": "43 posts submitted today across two runs. Stopped under the 50 limit. No Facebook warnings.",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-12-24",
+   "posts": 1,
+   "groups": 1,
+   "note": "1 posts submitted today",
    "sessions": 0,
    "orders": 0
   }
@@ -4490,7 +4498,8 @@
  ],
  "post_log": {
   "m401": [
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-24"
   ],
   "m403": [
    "2026-12-04"
@@ -6529,7 +6538,8 @@
  "daily_limit": 50,
  "batch_log": {
   "m401": [
-   "r1"
+   "r1",
+   "bm"
   ],
   "m403": [
    "r1"
