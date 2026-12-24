@@ -248,15 +248,6 @@
    "orders": 0
   },
   {
-   "code": "m448",
-   "name": "Indians in Werribee, Wyndham vale, Mano",
-   "result": "Y",
-   "note": "",
-   "live": "2026-12-05",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
    "code": "m450",
    "name": "Punjabi Community in Cranbourne, Clyde a",
    "result": "Y",
@@ -3692,6 +3683,15 @@
    "result": "Y",
    "note": "Public group, no rules shown, posted without joining",
    "live": "2026-12-24",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m448",
+   "name": "Indians in Werribee, Wyndham vale, Manorslakes and surrounded suburbs",
+   "result": "Skipped",
+   "note": "Earlier post still pending approval",
+   "live": "",
    "sessions": 0,
    "orders": 0
   }
