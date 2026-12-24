@@ -257,14 +257,6 @@
    "orders": 0
   },
   {
-   "code": "m456",
-   "name": "Indians in PointCook & Santuary Lakes",
-   "result": "Y",
-   "note": "",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
    "code": "m457",
    "name": "INDIANS IN PAKENHAM",
    "result": "Y",
@@ -3694,6 +3686,15 @@
    "result": "Y",
    "note": "Public group, no rules shown, posted without joining; Sydney caption",
    "live": "2026-12-24",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m456",
+   "name": "Indians in PointCook & Santuary Lakes",
+   "result": "Skipped",
+   "note": "Earlier post still pending approval",
+   "live": "",
    "sessions": 0,
    "orders": 0
   }
