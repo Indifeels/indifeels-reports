@@ -51,3 +51,6 @@ The owner finds the flagged groups genuine. Every new "[remove:<code>]" row must
 
 ## Hourly runs (owner, 23 Dec 2026)
 The posting run may be started every hour from 10:00 Melbourne. Only one run posts at a time: after git pull, if tools/fb_posting_bot_lock.json has a "heartbeat" under 20 minutes old, stop silently. Otherwise write the current time there, commit and push (push rejected: stop). Refresh it and push the data after every post, so nothing is posted twice. Stop for the day at 50 posts, or if Facebook showed any warning today. If the computer or Jessi Kaur's sign-in is not available, stop quietly and let the next hour try.
+
+## Stopped on 24 Dec 2026: Facebook warning
+At 12:33 Melbourne, opening m587 (groups/Syndey.Bangladeshi) as Jessi Kaur showed "You can't buy or sell items on Facebook ... didn't follow our Community Standards" with a "Request Review" button. Posting stopped after 9 posts. Do not post again until the owner says to resume. Do not press Request Review.
