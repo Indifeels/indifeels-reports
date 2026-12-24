@@ -248,14 +248,6 @@
    "orders": 0
   },
   {
-   "code": "m453",
-   "name": "Indians In Geelong",
-   "result": "Y",
-   "note": "",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
    "code": "m454",
    "name": "INDIANS IN BLACKTOWN, GLENWOOD, SYDNEY, AUS",
    "result": "Y",
@@ -3689,6 +3681,15 @@
   {
    "code": "m450",
    "name": "Punjabi Community in Cranbourne, Clyde and Surrounding Suburbs",
+   "result": "Skipped",
+   "note": "Earlier post still pending approval",
+   "live": "",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m453",
+   "name": "Indians In Geelong",
    "result": "Skipped",
    "note": "Earlier post still pending approval",
    "live": "",
