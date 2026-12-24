@@ -157,15 +157,6 @@
    "orders": 0
   },
   {
-   "code": "m426",
-   "name": "Punjabi Sath Melbourne Australia",
-   "result": "Y",
-   "note": "",
-   "live": "2026-12-04",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
    "code": "m428",
    "name": "Melbourne Indian Club (MIC)",
    "result": "Y",
@@ -3692,6 +3683,15 @@
    "result": "Y",
    "note": "Public group, posted without joining",
    "live": "2026-12-24",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "code": "m426",
+   "name": "Punjabi Sath Melbourne Australia (By Kuljeet Kaur Robinson)",
+   "result": "Skipped",
+   "note": "Rules ban promotions",
+   "live": "",
    "sessions": 0,
    "orders": 0
   }
@@ -7818,6 +7818,11 @@
    "why": "Group rules ban promotion",
    "advice": "Remove from the list",
    "url": ""
+  },
+  "m426": {
+   "why": "Rule 3 bans promotions and spam (seen 24 Dec). It was posted to before. Rule 6 mentions sellers, so admins may tolerate some.",
+   "advice": "Remove (block risk)",
+   "url": "https://www.facebook.com/groups/1746069229150050"
   }
  }
 }
