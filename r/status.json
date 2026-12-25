@@ -54,10 +54,10 @@
   "reason": ""
  },
  "fb-posting-bot": {
-  "at": "2026-12-25T20:00+11:00",
-  "code_sha": "2069416a9a16edb1bf2824b532ff38a1d429e2ba",
+  "at": "2026-12-26T04:01+11:00",
+  "code_sha": "d2b1e9ca3ec9d9c7d8cffdfbfac3b2eb8971e3a5",
   "data_through": null,
-  "last_ok": "2026-12-25T20:00+11:00",
+  "last_ok": "2026-12-26T04:01+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
