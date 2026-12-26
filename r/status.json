@@ -153,10 +153,10 @@
   "reason": ""
  },
  "restock-plan": {
-  "at": "2026-12-26T10:48+11:00",
-  "code_sha": "683986ebee14f5b89bd2822ee8c118445eeec676",
+  "at": "2026-12-26T14:13+11:00",
+  "code_sha": "6e7773bbc91e509bf9e4c9bf6e45fb3caae4ebfd",
   "data_through": null,
-  "last_ok": "2026-12-26T10:48+11:00",
+  "last_ok": "2026-12-26T14:13+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
