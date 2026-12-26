@@ -135,10 +135,10 @@
   "reason": ""
  },
  "product-visibility": {
-  "at": "2026-12-26T07:00+11:00",
-  "code_sha": "06628af6e6ae170ce9d2afe476e0fe6b76d474d6",
+  "at": "2026-12-26T20:00+11:00",
+  "code_sha": "f3ae5caa0595b91ba072e71b8dd84c104bfc5bea",
   "data_through": null,
-  "last_ok": "2026-12-26T07:00+11:00",
+  "last_ok": "2026-12-26T20:00+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
