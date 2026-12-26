@@ -117,10 +117,10 @@
   "reason": ""
  },
  "past-sales": {
-  "at": "2026-12-27T00:01+11:00",
-  "code_sha": "35d4602202e4d78cf378bebff0ad5dfb2de34c2b",
+  "at": "2026-12-27T10:40+11:00",
+  "code_sha": "0c2e9d4d64836a7c23324a380be5ff6e406e4ab1",
   "data_through": null,
-  "last_ok": "2026-12-27T00:01+11:00",
+  "last_ok": "2026-12-27T10:40+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
