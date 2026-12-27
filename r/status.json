@@ -189,13 +189,13 @@
   "reason": ""
  },
  "seo-report": {
-  "at": "2026-12-24T05:57+11:00",
-  "code_sha": "148f3f9cd517e832c9573d9e28610944c11f0646",
+  "at": "2026-12-28T05:57+11:00",
+  "code_sha": "84bae68281dd5b10ae31c946ce3364f395afbf01",
   "data_through": null,
   "last_ok": "2026-11-15T23:41+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": false,
-  "reason": "Semrush Site Audit info reported 100 units (cost rule); refresh stopped, nothing published"
+  "reason": "Semrush site_audit info reported 100 units (non-zero beyond the one snapshots call); stopped, no data published"
  },
  "social-push": {
   "at": "2026-11-17T14:12+11:00",
