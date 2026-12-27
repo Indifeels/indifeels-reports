@@ -36,10 +36,10 @@
   "reason": ""
  },
  "daily": {
-  "at": "2026-12-27T14:06+11:00",
-  "code_sha": "4e405584f2b639c3770109fecd87174993f50db4",
-  "data_through": "2026-12-27T14:00:15.517918+11:00",
-  "last_ok": "2026-12-27T14:06+11:00",
+  "at": "2026-12-27T21:36+11:00",
+  "code_sha": "701defd7ab80d87a8baef349bcb8c61b9ec1ffd6",
+  "data_through": "2026-12-27T21:30:22.714083+11:00",
+  "last_ok": "2026-12-27T21:36+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
@@ -108,10 +108,10 @@
   "reason": "Google tracked refresh failed; check GitHub Actions"
  },
  "monthly": {
-  "at": "2026-12-27T14:06+11:00",
-  "code_sha": "4e405584f2b639c3770109fecd87174993f50db4",
-  "data_through": "2026-12-27T14:00:15.517918+11:00",
-  "last_ok": "2026-12-27T14:06+11:00",
+  "at": "2026-12-27T21:36+11:00",
+  "code_sha": "701defd7ab80d87a8baef349bcb8c61b9ec1ffd6",
+  "data_through": "2026-12-27T21:30:22.714083+11:00",
+  "last_ok": "2026-12-27T21:36+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
