@@ -36,10 +36,10 @@
   "reason": ""
  },
  "daily": {
-  "at": "2026-12-27T21:36+11:00",
-  "code_sha": "701defd7ab80d87a8baef349bcb8c61b9ec1ffd6",
-  "data_through": "2026-12-27T21:30:22.714083+11:00",
-  "last_ok": "2026-12-27T21:36+11:00",
+  "at": "2026-12-28T06:07+11:00",
+  "code_sha": "fd072197a768b8ac880a86c7ecd299415e0d4a45",
+  "data_through": "2026-12-27T23:59:59+11:00",
+  "last_ok": "2026-12-28T06:07+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
@@ -108,10 +108,10 @@
   "reason": ""
  },
  "monthly": {
-  "at": "2026-12-27T21:36+11:00",
-  "code_sha": "701defd7ab80d87a8baef349bcb8c61b9ec1ffd6",
-  "data_through": "2026-12-27T21:30:22.714083+11:00",
-  "last_ok": "2026-12-27T21:36+11:00",
+  "at": "2026-12-28T06:07+11:00",
+  "code_sha": "fd072197a768b8ac880a86c7ecd299415e0d4a45",
+  "data_through": "2026-12-27T23:59:59+11:00",
+  "last_ok": "2026-12-28T06:07+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
