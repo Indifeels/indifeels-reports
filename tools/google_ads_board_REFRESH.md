@@ -1,6 +1,6 @@
 # Google Ads Control Board (`google-ads-board`)
 
-View-only copy of the live control board that Simar runs in Claude: results tiles, the 50-step journey and the ready campaigns. **Run** opens the live board, because only that one is connected to Google Ads.
+View-only copy of the live control board that Simar runs in Claude: a Running page and a Set up page, both with the same 26 steps in order. **Run** opens the live board, because only that one is connected to Google Ads.
 
 - This repo is public. Never commit the page source, campaign plans, keywords or raw rows. Only the encrypted `r/google-ads-board.bin` and `.meta.bin` are committed.
 - Source: the live board's `index.html`, `plan.js`, `steps.js`, `app.js` with the view-only switch (`window.HUB`), plus its database (`raw`, `app`, `run`, `change`) saved as `snap.json` and `state.json`.
