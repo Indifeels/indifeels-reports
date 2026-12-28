@@ -90,10 +90,10 @@
   "reason": ""
  },
  "google-scorecard": {
-  "at": "2026-12-28T05:56+11:00",
-  "code_sha": "84bae68281dd5b10ae31c946ce3364f395afbf01",
+  "at": "2026-12-28T11:23+11:00",
+  "code_sha": "befd61fef7f3396145b58784a80f73568c55d31d",
   "data_through": null,
-  "last_ok": "2026-12-28T05:56+11:00",
+  "last_ok": "2026-12-28T11:23+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
