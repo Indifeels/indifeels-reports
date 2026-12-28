@@ -45,10 +45,10 @@
   "reason": ""
  },
  "facebook-tracked": {
-  "at": "2026-12-28T14:01+11:00",
-  "code_sha": "67de1c15e0be5b9ddfae7f41462159c94a628af9",
-  "data_through": "2026-12-28T14:00:39.249761+11:00",
-  "last_ok": "2026-12-28T14:01+11:00",
+  "at": "2026-12-28T20:00+11:00",
+  "code_sha": "f84f6a7312a4cd2f9907e64463ef312d4ac984b1",
+  "data_through": "2026-12-28T20:00:27.601024+11:00",
+  "last_ok": "2026-12-28T20:00+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
