@@ -126,11 +126,11 @@
   "reason": ""
  },
  "restock-plan": {
-  "at": "2026-12-28T20:51+11:00",
-  "code_sha": "a67dc4b675255c0b8ad832eebc36edeee34eb450",
+  "at": "2026-12-29T00:01+11:00",
+  "code_sha": "51a7940e41f549b1101d5a6ef150f099cd58fb0d",
   "data_through": null,
-  "last_ok": "2026-12-28T20:51+11:00",
-  "manifest_version": "2026-12-24.neck.1",
+  "last_ok": "2026-12-29T00:01+11:00",
+  "manifest_version": "2026-12-28.retire.1",
   "ok": true,
   "reason": ""
  },
