@@ -1,9 +1,9 @@
 {
  "cash-report": {
-  "at": "2026-12-28T00:00+11:00",
-  "code_sha": "581fdbabfed564d08972e72291f76b8398a62d5e",
+  "at": "2026-12-28T11:08+11:00",
+  "code_sha": "9bcae4c0d957eb420958f22ec01342aebfab667f",
   "data_through": null,
-  "last_ok": "2026-12-28T00:00+11:00",
+  "last_ok": "2026-12-28T11:08+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
