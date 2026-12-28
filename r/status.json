@@ -99,13 +99,13 @@
   "reason": ""
  },
  "google-tracked": {
-  "at": "2026-12-28T14:01+11:00",
-  "code_sha": "67de1c15e0be5b9ddfae7f41462159c94a628af9",
+  "at": "2026-12-28T20:01+11:00",
+  "code_sha": "f84f6a7312a4cd2f9907e64463ef312d4ac984b1",
   "data_through": "2026-10-05T23:59:59+11:00",
   "last_ok": "2026-12-28T14:01+11:00",
   "manifest_version": "2026-12-24.neck.1",
-  "ok": true,
-  "reason": ""
+  "ok": false,
+  "reason": "Google tracked refresh failed; check GitHub Actions"
  },
  "monthly": {
   "at": "2026-12-28T14:08+11:00",
