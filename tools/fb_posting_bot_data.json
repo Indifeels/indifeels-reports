@@ -634,15 +634,6 @@
    "orders": 0
   },
   {
-   "code": "m529",
-   "name": "Melbourne Indian Group",
-   "result": "Y",
-   "note": "posted 8 Dec",
-   "live": "2026-12-08",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
    "code": "m530",
    "name": "INDIAN in Melbourne",
    "result": "Y",
@@ -1051,14 +1042,6 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-23"
-  },
-  {
-   "code": "m590",
-   "name": "",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Group unavailable",
-   "note": "Group unavailable"
   },
   {
    "code": "m593",
@@ -6342,6 +6325,72 @@
    "name": "INDIAN AUSTRALIAN MUSLIMS COMMUNITY -Melbourne",
    "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
    "date": "2026-12-29"
+  },
+  {
+   "code": "m529",
+   "name": "Melbourne Indian Group",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m590",
+   "name": "Sydney Buying and Selling",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m850",
+   "name": "Perth Buy, Sell and Free",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m873",
+   "name": "Perth, Australia Buy and Sell",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m883",
+   "name": "Buy & Sell Marketplace Perth",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m896",
+   "name": "Perth Muslims Buy Sell Rent",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m897",
+   "name": "Perth Muslims Buy Sell Rent",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m965",
+   "name": "Punjabi buy and sell group Australia",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m1120",
+   "name": "Adelaide Trade & Sell",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m1121",
+   "name": "Adelaide Buy & For Sale",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m1122",
+   "name": "Southern Adelaide Buy/Swap/Sell",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
   }
  ],
  "unlisted_sessions": {
@@ -7607,11 +7656,6 @@
    "advice": "Keep, check link",
    "url": "https://www.facebook.com/search/groups/?q=INDIANS%20IN%20MELTON"
   },
-  "m529": {
-   "why": "Records clash: marked posted on 8 Dec, then flagged as a buy/sell block.",
-   "advice": "Keep, check link",
-   "url": "https://www.facebook.com/search/groups/?q=Melbourne%20Indian%20Group"
-  },
   "m536": {
    "why": "Bot recorded that the group rules ban promotion.",
    "advice": "Remove (block risk)",
@@ -7639,11 +7683,6 @@
   },
   "m581": {
    "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours. Name missing: find row m581 in your sheet.",
-   "advice": "Keep, check link",
-   "url": ""
-  },
-  "m590": {
-   "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours. Name missing: find row m590 in your sheet.",
    "advice": "Keep, check link",
    "url": ""
   },
