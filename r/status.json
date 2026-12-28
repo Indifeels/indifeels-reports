@@ -72,10 +72,10 @@
   "reason": ""
  },
  "google-ads-board": {
-  "at": "2026-12-28T00:56+11:00",
-  "code_sha": "997a2d313c7181a882c2a7f635b8937aecc85040",
+  "at": "2026-12-28T11:08+11:00",
+  "code_sha": "62da87d08ef1716f0dc1a8678c2071a0c14c1770",
   "data_through": null,
-  "last_ok": "2026-12-28T00:56+11:00",
+  "last_ok": "2026-12-28T11:08+11:00",
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
