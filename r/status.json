@@ -108,11 +108,11 @@
   "reason": ""
  },
  "product-visibility": {
-  "at": "2026-12-28T20:00+11:00",
-  "code_sha": "f84f6a7312a4cd2f9907e64463ef312d4ac984b1",
+  "at": "2026-12-29T07:00+11:00",
+  "code_sha": "b314926e851031844c3ed92a525d313f8a7d412c",
   "data_through": null,
-  "last_ok": "2026-12-28T20:00+11:00",
-  "manifest_version": "2026-12-24.neck.1",
+  "last_ok": "2026-12-29T07:00+11:00",
+  "manifest_version": "2026-12-28.retire.1",
   "ok": true,
   "reason": ""
  },
