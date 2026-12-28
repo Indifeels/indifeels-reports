@@ -42,16 +42,9 @@
     return n;
   }
   const VIEWS = ["login", "reset", "shell"];
-  const PAGES = ["home", "report", "stock", "attribution", "password", "admin", "schedule", "board", "neck"];
-  const neckId = "neck-management-plan";
-  function closeNeckPanel() {
-    const host = $("#v-neck");
-    host?.replaceChildren();
-    if (host) host.hidden = true;
-  }
-  function view(v) { if (v !== "shell") closeNeckPanel(); VIEWS.forEach((x) => ($("#v-" + x).hidden = x !== v)); }
+  const PAGES = ["home", "report", "stock", "attribution", "password", "admin", "schedule", "board"];
+  function view(v) { VIEWS.forEach((x) => ($("#v-" + x).hidden = x !== v)); }
   function page(p, title) {
-    if (p !== "neck") closeNeckPanel();
     PAGES.forEach((x) => ($("#v-" + x).hidden = x !== p));
     if (p === "home") { try { localStorage.removeItem("ir-last-route"); } catch (_) {} }
     $("#b-back").hidden = p === "home";
@@ -207,18 +200,6 @@
     const {data: cats,error: ce} = await sb.from("report_categories").select("*").order("sort");
     if(ce) throw new Error(ce.message);
     if(cats?.length) HOME_GROUPS=cats.map(c=>({id:c.id,name:c.title,color:c.color,ids:reports.filter(r=>r.category_id===c.id).map(r=>r.id)}));
-    // The personal panel has no report payload, shared metrics or scheduled builder.
-    reports = reports.filter(r => r.id !== neckId);
-    let admin = HOME_GROUPS.find(g => g.name.trim().toLowerCase() === "admin panel")
-      || HOME_GROUPS.find(g => g.ids.includes("schedule-panel"));
-    if (me?.is_admin) {
-      if (!admin) {
-        admin = {name:"Admin Panel", color:"#838099", ids:[]};
-        HOME_GROUPS.push(admin);
-      }
-      if (!admin.ids.includes(neckId)) admin.ids.push(neckId);
-      reports.push({id:neckId, title:"Neck Management Plan", category_id:admin.id, admin_only:true});
-    }
     keys = Object.fromEntries((ks || []).map((k) => [k.report_id, k.key_b64]));
   }
   // Fixed look per report, so each tile always looks the same.
@@ -240,7 +221,6 @@
   };
   const svg = (k, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k] || I.chart}</svg>`;
   const LOOK = {
-    [neckId]: {c:"teal", icon:"pulse", stat:[], line:[]},
     "schedule-panel": { c: "purple", icon: "clock", stat: [], line: [] },
     daily: { c: "purple", icon: "mega", stat: ["dollar", "msg", "bag", "bars"], line: ["purple", "purple", "green", "purple"] },
     monthly: { c: "green", icon: "trend", stat: [null, null, null, null], line: ["green", "purple", "orange", "green"] },
@@ -347,11 +327,6 @@
     return out;
   }
   function tileHTML(r,meta) {
-    if (r.id === neckId) return `<article class="report-card" data-id="${neckId}" style="--report-accent:#33bfa7">
-      <div class="report-heading"><span class="report-icon">${svg("pulse")}</span><h3>${esc(r.title)}</h3></div>
-      <p class="report-updated">Personal check-ins · Melbourne</p>
-      <div class="report-kpis"><span>☀️ 11 am</span><span>🌙 10 pm</span></div>
-      <div class="report-bottom"><span class="report-status good">Personal</span><button class="report-open" type="button" data-open="${neckId}">Open plan ›</button></div></article>`;
     const L=look(r.id), hl=health(r.id), sr=scheduleStatus[r.id];
     const failed=sr?.status === "failed" || (!sr && status[r.id]?.ok === false);
     const pending=homePending(r.id);
@@ -1488,26 +1463,11 @@
   // ---------- report viewer ----------
   async function openReport(id, full) {
     const r = reports.find((x) => x.id === id); if (!r) return go("home");
-    if (id === neckId && !me?.is_admin) return go("home");
     rememberReport(id);
     if (id === "bot-army") { location.assign(id + "/"); return; } // standalone page, not an encrypted report; same tab so browsers cannot block it
     if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
     try { localStorage.setItem("ir-last-route", id); } catch (_) {}
     if (id === "report-access") { if(me?.is_admin) return go("admin"); return go("home"); }
-    if (id === neckId) {
-      page("neck", r.title);
-      const mount = document.createElement("div"), owner = me.id;
-      $("#v-neck").replaceChildren(mount);
-      mount.textContent = "Opening your plan…";
-      const current = () => mount.isConnected && me?.is_admin && me.id === owner;
-      try {
-        const panel = await import("./neck/panel.js");
-        if (current()) await panel.open(mount, sb, owner, current);
-      } catch (_) {
-        if (current()) mount.textContent = "Your plan could not load. Check your connection and reopen it.";
-      }
-      return;
-    }
     if (id === "schedule-panel") return openSchedulePanel();
     if (id === "stock" && !full) return openStock(r);
     if (id === "order-attribution") return openAttribution(r);

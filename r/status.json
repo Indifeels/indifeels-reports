@@ -17,15 +17,6 @@
   "ok": true,
   "reason": ""
  },
- "command-centre": {
-  "at": "2026-12-01T09:41+11:00",
-  "code_sha": "f90f4210f585e9ffe75b99e1f92515d68cc788c6",
-  "data_through": null,
-  "last_ok": "2026-12-01T09:41+11:00",
-  "manifest_version": "2026-11-27.seo-tracker.1",
-  "ok": true,
-  "reason": ""
- },
  "cost-game": {
   "at": "2026-12-24T11:50+11:00",
   "code_sha": "babdc8bd5641054c7e030cbba019f13571f4f209",
@@ -80,15 +71,6 @@
   "ok": true,
   "reason": ""
  },
- "google-ads-test": {
-  "at": "2026-10-27T12:02+11:00",
-  "code_sha": "594e9236fc27b5a805bec9b8f20a9efd99eff67a",
-  "data_through": null,
-  "last_ok": "2026-10-27T12:02+11:00",
-  "manifest_version": "2026-10-19.stock-take.1",
-  "ok": true,
-  "reason": ""
- },
  "google-scorecard": {
   "at": "2026-12-28T11:23+11:00",
   "code_sha": "befd61fef7f3396145b58784a80f73568c55d31d",
@@ -97,15 +79,6 @@
   "manifest_version": "2026-12-24.neck.1",
   "ok": true,
   "reason": ""
- },
- "google-tracked": {
-  "at": "2026-12-28T20:01+11:00",
-  "code_sha": "f84f6a7312a4cd2f9907e64463ef312d4ac984b1",
-  "data_through": "2026-10-05T23:59:59+11:00",
-  "last_ok": "2026-12-28T14:01+11:00",
-  "manifest_version": "2026-12-24.neck.1",
-  "ok": false,
-  "reason": "Google tracked refresh failed; check GitHub Actions"
  },
  "monthly": {
   "at": "2026-12-28T21:39+11:00",
@@ -131,15 +104,6 @@
   "data_through": null,
   "last_ok": "2026-12-28T20:52+11:00",
   "manifest_version": "2026-12-24.neck.1",
-  "ok": true,
-  "reason": ""
- },
- "procurement": {
-  "at": "2026-11-11T14:28+11:00",
-  "code_sha": "e13ec0a60caaf7eec789c2db127f58c1690cd41f",
-  "data_through": null,
-  "last_ok": "2026-11-11T14:28+11:00",
-  "manifest_version": "2026-11-11.profit-flow.1",
   "ok": true,
   "reason": ""
  },
@@ -178,24 +142,6 @@
   "manifest_version": "2026-11-17.social-push.1",
   "ok": true,
   "reason": ""
- },
- "seo-intelligence": {
-  "at": "2026-11-26T14:45+11:00",
-  "code_sha": "6e18261b7d21f99038d0235d041cdaf0d04408aa",
-  "data_through": null,
-  "last_ok": "2026-11-26T14:45+11:00",
-  "manifest_version": "2026-11-17.social-push.1",
-  "ok": true,
-  "reason": ""
- },
- "seo-report": {
-  "at": "2026-12-28T05:57+11:00",
-  "code_sha": "84bae68281dd5b10ae31c946ce3364f395afbf01",
-  "data_through": null,
-  "last_ok": "2026-11-15T23:41+11:00",
-  "manifest_version": "2026-12-24.neck.1",
-  "ok": false,
-  "reason": "Semrush site_audit info reported 100 units (non-zero beyond the one snapshots call); stopped, no data published"
  },
  "social-push": {
   "at": "2026-11-17T14:12+11:00",

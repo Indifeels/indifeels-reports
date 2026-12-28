@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "manifest_version": "2026-12-24.neck.1",
+  "manifest_version": "2026-12-28.retire.1",
   "timezone": "Australia/Melbourne",
   "policy": {
     "source_of_truth_branch": "main",
@@ -11,29 +11,6 @@
     "schedule_authority": "Supabase report_refresh_control + report_schedules"
   },
   "reports": [
-    {
-      "id": "neck-management-plan",
-      "title": "Neck Management Plan",
-      "workflow": null,
-      "admin_only": true,
-      "owner": "Admin Panel",
-      "refresh_times": [
-        "interactive"
-      ],
-      "required_env": [],
-      "builders": [
-        "neck/panel.js",
-        "neck/model.js",
-        "neck/storage.js",
-        "neck/illustrations.js",
-        "neck/panel.css",
-        "neck/break.webp"
-      ],
-      "outputs": [],
-      "supabase_sync": false,
-      "schedule_control": "none",
-      "delivery": "interactive"
-    },
     {
       "id": "facebook-tracked",
       "title": "Facebook Tracked",
@@ -108,30 +85,6 @@
       "outputs": [
         "r/monthly.bin",
         "r/monthly.meta.bin"
-      ],
-      "supabase_sync": false,
-      "schedule_control": "report_schedules"
-    },
-    {
-      "id": "google-tracked",
-      "title": "Google Tracked",
-      "workflow": "main.yml",
-      "refresh_times": [
-        "schedule panel"
-      ],
-      "required_env": [
-        "WINDSOR_API_KEY",
-        "GOOGLE_TRACKED_KEY",
-        "SHOPIFY_TOKEN"
-      ],
-      "builders": [
-        "tools/fetch_google_tracked.py",
-        "tools/google_tracked.py",
-        "tools/google_tracked.css"
-      ],
-      "outputs": [
-        "r/google-tracked.bin",
-        "r/google-tracked.meta.bin"
       ],
       "supabase_sync": false,
       "schedule_control": "report_schedules"
@@ -267,25 +220,6 @@
       "schedule_control": "none"
     },
     {
-      "id": "footwear",
-      "title": "SEO Rankings",
-      "workflow": "seo-rankings.yml",
-      "refresh_times": [
-        "schedule panel"
-      ],
-      "required_env": [
-        "WINDSOR_API_KEY",
-        "SYNC_READ_TOKEN"
-      ],
-      "builders": [
-        "tools/refresh_seo_rankings.py"
-      ],
-      "outputs": [],
-      "supabase_sync": false,
-      "schedule_control": "report_schedules",
-      "delivery": "supabase_live"
-    },
-    {
       "id": "tech-availability",
       "title": "Tech Availability",
       "workflow": "supabase-cron",
@@ -339,28 +273,6 @@
       ],
       "supabase_sync": false,
       "schedule_control": "report_schedules"
-    },
-    {
-      "id": "seo-report",
-      "title": "SEO Report",
-      "workflow": "claude-scheduled-task",
-      "refresh_times": [
-        "Mon and Thu 6:00 am"
-      ],
-      "required_env": [
-        "SEO_REPORT_KEY"
-      ],
-      "builders": [
-        "tools/seo_report.py",
-        "tools/seo_report_template.html",
-        "tools/seo_report_REFRESH.md"
-      ],
-      "outputs": [
-        "r/seo-report.bin",
-        "r/seo-report.meta.bin"
-      ],
-      "supabase_sync": false,
-      "schedule_control": "none"
     },
     {
       "id": "seo-final",
@@ -452,28 +364,6 @@
       "schedule_control": "report_schedules"
     },
     {
-      "id": "google-ads-test",
-      "title": "Google Ads Test",
-      "workflow": "claude-scheduled-task",
-      "refresh_times": [
-        "on request"
-      ],
-      "required_env": [
-        "GOOGLE_ADS_TEST_KEY"
-      ],
-      "builders": [
-        "tools/google_ads_test.py",
-        "tools/google_ads_test_template.html",
-        "tools/google_ads_test_REFRESH.md"
-      ],
-      "outputs": [
-        "r/google-ads-test.bin",
-        "r/google-ads-test.meta.bin"
-      ],
-      "supabase_sync": false,
-      "schedule_control": "none"
-    },
-    {
       "id": "google-ads-board",
       "title": "Google Ads Control Board",
       "workflow": "claude-scheduled-task",
@@ -495,29 +385,6 @@
       "schedule_control": "none"
     },
     {
-      "id": "procurement",
-      "title": "Procurement",
-      "workflow": "procurement.yml",
-      "refresh_times": [
-        "manual"
-      ],
-      "required_env": [
-        "SHOPIFY_TOKEN",
-        "STOCK_KEY"
-      ],
-      "builders": [
-        "tools/procurement.py",
-        "tools/procurement_template.html",
-        "tools/procurement_demand.json"
-      ],
-      "outputs": [
-        "r/procurement.bin",
-        "r/procurement.meta.bin"
-      ],
-      "supabase_sync": false,
-      "schedule_control": "none"
-    },
-    {
       "id": "profit-flow",
       "title": "Profit Flow",
       "workflow": "profit-flow.yml",
@@ -534,7 +401,8 @@
         "tools/profit_flow_template.html",
         "tools/procurement.py",
         "tools/restock_plan.py",
-        "tools/product_visibility.py"
+        "tools/product_visibility.py",
+        "tools/procurement_demand.json"
       ],
       "outputs": [
         "r/profit-flow.bin",
@@ -542,28 +410,6 @@
       ],
       "supabase_sync": false,
       "schedule_control": "report_schedules"
-    },
-    {
-      "id": "command-centre",
-      "title": "Master Dashboard",
-      "workflow": "claude-scheduled-task",
-      "refresh_times": [
-        "on request"
-      ],
-      "required_env": [
-        "COMMAND_CENTRE_KEY"
-      ],
-      "builders": [
-        "tools/command_centre.py",
-        "tools/command_centre_template.html",
-        "tools/command_centre_REFRESH.md"
-      ],
-      "outputs": [
-        "r/command-centre.bin",
-        "r/command-centre.meta.bin"
-      ],
-      "supabase_sync": false,
-      "schedule_control": "none"
     },
     {
       "id": "social-push",
@@ -583,26 +429,6 @@
       "outputs": [
         "r/social-push.bin",
         "r/social-push.meta.bin"
-      ],
-      "supabase_sync": false,
-      "schedule_control": "none"
-    },
-    {
-      "id": "seo-intelligence",
-      "title": "SEO Intelligence",
-      "workflow": "manual",
-      "refresh_times": [
-        "on request"
-      ],
-      "required_env": [
-        "SEO_INTELLIGENCE_KEY"
-      ],
-      "builders": [
-        "tools/seo_progress.py"
-      ],
-      "outputs": [
-        "r/seo-intelligence.bin",
-        "r/seo-intelligence.meta.bin"
       ],
       "supabase_sync": false,
       "schedule_control": "none"
