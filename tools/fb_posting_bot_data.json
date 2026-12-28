@@ -345,14 +345,6 @@
    "orders": 0
   },
   {
-   "code": "m481",
-   "name": "Gujaratis In Sydney",
-   "result": "",
-   "note": "Skipped: Marketplace restriction (buy/sell group)",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
    "code": "m482",
    "name": "Gujarati Community In Sydney",
    "result": "Y",
@@ -394,13 +386,6 @@
    "orders": 0
   },
   {
-   "code": "m533",
-   "name": "Indians In South East Melbourne",
-   "result": "Skipped: Marketplace restriction",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
    "code": "m488",
    "name": "Gujrati Community in Melbourne",
    "result": "Join requested",
@@ -422,14 +407,6 @@
    "result": "Join requested",
    "note": "Join answers submitted 10 Dec",
    "sessions": 0,
-   "orders": 0
-  },
-  {
-   "code": "m538",
-   "name": "Indian Community Australia",
-   "result": "Skipped",
-   "sessions": 0,
-   "note": "Marketplace restriction",
    "orders": 0
   },
   {
@@ -492,25 +469,10 @@
    "orders": 0
   },
   {
-   "code": "m552",
-   "name": "Clyde North Indians Victoria",
-   "result": "Skipped",
-   "note": "Buy and sell group",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
    "code": "m542",
    "name": "Indian Community Of Australia",
    "result": "Skipped",
    "note": "Rules ban promotion",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
-   "code": "m543",
-   "name": "Indians in Melbourne IIM",
-   "result": "Skipped: Marketplace restriction",
    "sessions": 0,
    "orders": 0
   },
@@ -843,15 +805,6 @@
    "orders": 0
   },
   {
-   "code": "m509",
-   "name": "(buy/sell group)",
-   "result": "Skipped: Marketplace restriction",
-   "note": "",
-   "live": null,
-   "sessions": 0,
-   "orders": 0
-  },
-  {
    "code": "m485",
    "name": "Sydney Indians",
    "result": "Pending admin approval",
@@ -1073,14 +1026,6 @@
    "orders": 0,
    "result": "Not posted",
    "note": "Not posted: join questions (free text)"
-  },
-  {
-   "code": "m571",
-   "name": "",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped: Marketplace restriction",
-   "note": "Not posted: Facebook selling restriction"
   },
   {
    "code": "m575",
@@ -1419,46 +1364,6 @@
    "orders": 0,
    "result": "Skipped",
    "note": "Group unavailable"
-  },
-  {
-   "code": "m560",
-   "name": "RedChillies.Club Australia (Indians in Sydney",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped",
-   "note": "Marketplace restriction"
-  },
-  {
-   "code": "m597",
-   "name": "Fiji Indians - Brisbane Melbourne Sydney Aust",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped",
-   "note": "Marketplace restriction"
-  },
-  {
-   "code": "m612",
-   "name": "Nepalese In Australia",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped",
-   "note": "Marketplace restriction"
-  },
-  {
-   "code": "m636",
-   "name": "Pakistani Community in AUSTRALIA (PCA)",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped",
-   "note": "Marketplace restriction"
-  },
-  {
-   "code": "m1087",
-   "name": "Gujaratis in Melbourne (VIC)",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped",
-   "note": "Marketplace restriction"
   },
   {
    "code": "m1002",
@@ -2284,24 +2189,6 @@
    "live": "2026-12-17"
   },
   {
-   "code": "m676",
-   "name": "Australian Sikh community",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped: Marketplace restriction",
-   "note": "",
-   "live": null
-  },
-  {
-   "code": "m764",
-   "name": "Punjabi in Australia (Australia ch rehnde)",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped: Marketplace restriction",
-   "note": "",
-   "live": null
-  },
-  {
    "code": "m759",
    "name": "Gujarati families in Melbourne",
    "sessions": 0,
@@ -2417,15 +2304,6 @@
    "result": "Y",
    "note": "",
    "live": "2026-12-17"
-  },
-  {
-   "code": "m818",
-   "name": "Desi in perth",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped: Marketplace restriction",
-   "note": "",
-   "live": null
   },
   {
    "code": "m813",
@@ -2841,14 +2719,6 @@
    "orders": 0,
    "result": "Skipped: rules ban promotion",
    "note": "posted 18 Dec then deleted: rule 3 no promotions"
-  },
-  {
-   "code": "m1082",
-   "name": "Truganina and Williams Landing Indian Community",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped: Marketplace restriction",
-   "note": ""
   },
   {
    "code": "m1048",
@@ -3695,15 +3565,6 @@
    "orders": 0
   },
   {
-   "code": "m587",
-   "name": "Sydney Bangladeshi Society",
-   "result": "Skipped",
-   "note": "Not posted: Facebook warning 'You can't buy or sell items on Facebook'",
-   "live": "",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
    "code": "m642",
    "name": "",
    "result": "Join requested 25 Dec",
@@ -3724,14 +3585,6 @@
    "name": "",
    "result": "Join requested 25 Dec",
    "note": "join requested 25 Dec; post when approved",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
-   "code": "m643",
-   "name": "",
-   "result": "Skipped: Marketplace restriction",
-   "note": "",
    "sessions": 0,
    "orders": 0
   },
@@ -4184,22 +4037,6 @@
    "orders": 0
   },
   {
-   "code": "m882",
-   "name": "Nepali in Perth",
-   "result": "Skipped",
-   "note": "Marketplace restriction",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
-   "code": "m890",
-   "name": "Punjabi Suits Australia",
-   "result": "Skipped",
-   "note": "Buy and sell group",
-   "sessions": 0,
-   "orders": 0
-  },
-  {
    "code": "m905",
    "name": "Indian Muslims in Brisbane",
    "result": "Skipped",
@@ -4444,14 +4281,6 @@
    "orders": 0,
    "result": "Skipped",
    "note": "Rules ban product links"
-  },
-  {
-   "code": "m1154",
-   "name": "INDIAN AUSTRALIAN MUSLIMS COMMUNITY -Melbourne",
-   "sessions": 0,
-   "orders": 0,
-   "result": "Skipped",
-   "note": "Buy and sell group"
   },
   {
    "code": "m806",
@@ -6387,6 +6216,132 @@
    "name": "KAAM   KOTHA IN AUSTRALIA",
    "reason": "Not relevant: jobs and rooms group",
    "date": "2026-12-10"
+  },
+  {
+   "code": "m481",
+   "name": "Gujaratis In Sydney",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m533",
+   "name": "Indians In South East Melbourne",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m538",
+   "name": "Indian Community Australia",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m552",
+   "name": "Clyde North Indians Victoria",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m543",
+   "name": "Indians in Melbourne IIM",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m509",
+   "name": "(buy/sell group)",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m571",
+   "name": "m571",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m560",
+   "name": "RedChillies.Club Australia (Indians in Sydney",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m597",
+   "name": "Fiji Indians - Brisbane Melbourne Sydney Aust",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m612",
+   "name": "Nepalese In Australia",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m636",
+   "name": "Pakistani Community in AUSTRALIA (PCA)",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m1087",
+   "name": "Gujaratis in Melbourne (VIC)",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m676",
+   "name": "Australian Sikh community",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m764",
+   "name": "Punjabi in Australia (Australia ch rehnde)",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m818",
+   "name": "Desi in perth",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m1082",
+   "name": "Truganina and Williams Landing Indian Community",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m587",
+   "name": "Sydney Bangladeshi Society",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m643",
+   "name": "m643",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m882",
+   "name": "Nepali in Perth",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m890",
+   "name": "Punjabi Suits Australia",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
+  },
+  {
+   "code": "m1154",
+   "name": "INDIAN AUSTRALIAN MUSLIMS COMMUNITY -Melbourne",
+   "reason": "Marketplace or buy/sell group (owner asked 29 Dec)",
+   "date": "2026-12-29"
   }
  ],
  "unlisted_sessions": {
@@ -7602,16 +7557,6 @@
    "advice": "Remove (block risk)",
    "url": "https://www.facebook.com/search/groups/?q=Telanganites%20in%20Melbourne"
   },
-  "m1082": {
-   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
-   "advice": "Keep",
-   "url": "https://www.facebook.com/search/groups/?q=Truganina%20and%20Williams%20Landing%20Indian%20Community"
-  },
-  "m1087": {
-   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
-   "advice": "Keep",
-   "url": "https://www.facebook.com/search/groups/?q=Gujaratis%20in%20Melbourne%20%28VIC%29"
-  },
   "m406": {
    "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours.",
    "advice": "Keep, check link",
@@ -7647,20 +7592,10 @@
    "advice": "Remove",
    "url": "https://www.facebook.com/search/groups/?q=Delhi%20wale%20in%20Melbourne"
   },
-  "m481": {
-   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
-   "advice": "Keep",
-   "url": "https://www.facebook.com/search/groups/?q=Gujaratis%20In%20Sydney"
-  },
   "m493": {
    "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours.",
    "advice": "Keep, check link",
    "url": "https://www.facebook.com/search/groups/?q=Indians%20In%20Brisbane%20QueensLand%202021"
-  },
-  "m509": {
-   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups. Name missing: find row m509 in your sheet.",
-   "advice": "Keep",
-   "url": ""
   },
   "m513": {
    "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours.",
@@ -7677,50 +7612,25 @@
    "advice": "Keep, check link",
    "url": "https://www.facebook.com/search/groups/?q=Melbourne%20Indian%20Group"
   },
-  "m533": {
-   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
-   "advice": "Keep",
-   "url": "https://www.facebook.com/search/groups/?q=Indians%20In%20South%20East%20Melbourne"
-  },
   "m536": {
    "why": "Bot recorded that the group rules ban promotion.",
    "advice": "Remove (block risk)",
    "url": "https://www.facebook.com/search/groups/?q=Indian%20Community%20In%20South%20East%20Melbourne"
-  },
-  "m538": {
-   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
-   "advice": "Keep",
-   "url": "https://www.facebook.com/search/groups/?q=Indian%20Community%20Australia"
   },
   "m539": {
    "why": "Bot recorded that the group rules ban promotion.",
    "advice": "Remove (block risk)",
    "url": "https://www.facebook.com/search/groups/?q=Melbourne%20West%20Indian%20community"
   },
-  "m543": {
-   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
-   "advice": "Keep",
-   "url": "https://www.facebook.com/search/groups/?q=Indians%20in%20Melbourne%20IIM"
-  },
   "m558": {
    "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours.",
    "advice": "Keep, check link",
    "url": "https://www.facebook.com/search/groups/?q=Indians%20in%20Sydney%20-%20NSW"
   },
-  "m560": {
-   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
-   "advice": "Keep",
-   "url": "https://www.facebook.com/search/groups/?q=RedChillies.Club%20Australia%20%28Indians%20in%20Sydney"
-  },
   "m567": {
    "why": "Bot recorded that the group rules ban promotion.",
    "advice": "Remove (block risk)",
    "url": "https://www.facebook.com/search/groups/?q=Indians%20In%20Sydney%20Group"
-  },
-  "m571": {
-   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups. Name missing: find row m571 in your sheet.",
-   "advice": "Keep",
-   "url": ""
   },
   "m575": {
    "why": "Didn't open or couldn't be joined from Jessi's account. It may open from yours. Name missing: find row m575 in your sheet.",
@@ -7742,16 +7652,6 @@
    "advice": "Keep, check link",
    "url": ""
   },
-  "m597": {
-   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
-   "advice": "Keep",
-   "url": "https://www.facebook.com/search/groups/?q=Fiji%20Indians%20-%20Brisbane%20Melbourne%20Sydney%20Aust"
-  },
-  "m612": {
-   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
-   "advice": "Keep",
-   "url": "https://www.facebook.com/search/groups/?q=Nepalese%20In%20Australia"
-  },
   "m616": {
    "why": "Bot recorded that the group rules ban promotion.",
    "advice": "Remove (block risk)",
@@ -7762,20 +7662,10 @@
    "advice": "Remove (block risk)",
    "url": "https://www.facebook.com/search/groups/?q=Nepalese%20in%20Australia"
   },
-  "m636": {
-   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
-   "advice": "Keep",
-   "url": "https://www.facebook.com/search/groups/?q=Pakistani%20Community%20in%20AUSTRALIA%20%28PCA%29"
-  },
   "m670": {
    "why": "Not relevant: religious devotional content; not posted",
    "advice": "Remove",
    "url": "https://www.facebook.com/search/groups/?q=Hindu%20Muslim%20Sikh%20Isai%20In%20Australia"
-  },
-  "m676": {
-   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
-   "advice": "Keep",
-   "url": "https://www.facebook.com/search/groups/?q=Australian%20Sikh%20community"
   },
   "m750": {
    "why": "not Australian (Texas)",
@@ -7786,11 +7676,6 @@
    "why": "Bot recorded that the group rules ban promotion.",
    "advice": "Remove (block risk)",
    "url": "https://www.facebook.com/search/groups/?q=Gujarati%20families%20in%20Melbourne"
-  },
-  "m764": {
-   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
-   "advice": "Keep",
-   "url": "https://www.facebook.com/search/groups/?q=Punjabi%20in%20Australia%20%28Australia%20ch%20rehnde%29"
   },
   "m770": {
    "why": "not relevant for promotion",
@@ -7811,11 +7696,6 @@
    "why": "Bot recorded that the group rules ban promotion.",
    "advice": "Remove (block risk)",
    "url": "https://www.facebook.com/search/groups/?q=Indians%20in%20Australia"
-  },
-  "m818": {
-   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
-   "advice": "Keep",
-   "url": "https://www.facebook.com/search/groups/?q=Desi%20in%20perth"
   },
   "m820": {
    "why": "Bot recorded that the group rules ban promotion. Post was deleted.",
@@ -7841,11 +7721,6 @@
    "why": "Bot recorded that the group rules ban promotion.",
    "advice": "Remove (block risk)",
    "url": "https://www.facebook.com/search/groups/?q=Indians%20Living%20in%20Australia"
-  },
-  "m882": {
-   "why": "Group may be fine. Facebook blocks Jessi's account from selling, so it can't post in buy/sell groups.",
-   "advice": "Keep",
-   "url": "https://www.facebook.com/search/groups/?q=Nepali%20in%20Perth"
   },
   "m916": {
    "why": "Bot recorded that the group rules ban promotion. Post was deleted.",
