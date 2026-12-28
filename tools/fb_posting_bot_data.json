@@ -686,7 +686,7 @@
    "result": "Y",
    "note": "28 Dec: round 2 posted (batch bm), visible at top of feed",
    "live": "2026-12-28",
-   "sessions": 1,
+   "sessions": 2,
    "orders": 0
   },
   {
@@ -3896,7 +3896,7 @@
    "posts": 10,
    "groups": 10,
    "note": "10 of 25: 10 round-2 posts submitted (m434,m436,m515,m523,m527,m530,m501,m512,m570,m569), all visible at top of feed after posting. Reason below 25: ~14 other round-2 candidates still show my earlier post pending admin approval so were skipped, and 5-min pacing means ~7 min per post. No Facebook warnings.",
-   "sessions": 0,
+   "sessions": 1,
    "orders": 0
   }
  ],
@@ -6397,7 +6397,7 @@
   "m919": 1,
   "m948": 1
  },
- "refreshed_at": "28 Dec 2026, 14:00",
+ "refreshed_at": "28 Dec 2026, 20:01",
  "batches": [
   {
    "id": "bp",
@@ -7579,7 +7579,7 @@
  ],
  "batch_sessions": {
   "r1": 48,
-  "bm": 1
+  "bm": 2
  },
  "removal_info": {
   "m1048": {
