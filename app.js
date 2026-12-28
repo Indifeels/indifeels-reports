@@ -1787,6 +1787,33 @@
     }
   });
 
+  // ---------- Google Ads Control Board: Refresh button ----------
+  // Queues the GitHub refresh, waits until the new numbers are really online, then reopens the report.
+  window.addEventListener("message", async (event) => {
+    const fr = $("#rep-frame"), id = "google-ads-board";
+    if (!fr || event.source !== fr.contentWindow || event.data?.type !== "report-refresh" || location.hash !== "#" + id) return;
+    const here = () => location.hash === "#" + id && $("#rep-frame") === fr;
+    const published = async () => { try { return (await (await fetch(`r/status.json?t=${Date.now()}`, { cache: "no-store" })).json())[id]?.at; } catch (_) { return undefined; } };
+    try {
+      const before = await published();
+      const { data, error } = await sb.rpc("request_report_refresh", { p_report: id });
+      if (error) throw new Error(error.message);
+      let done = false;
+      for (let i = 0; i < 90 && here(); i++) {
+        await sleep(6000);
+        if (!done) {
+          const { data: r } = await sb.from("report_refresh_runs").select("status,detail").eq("id", data.id).maybeSingle();
+          if (r?.status === "failed") throw new Error("The refresh failed. These are still the last good numbers.");
+          done = r?.status === "completed";
+        }
+        if (done) { const at = await published(); if (at && at !== before) { if (here()) openReport(id); return; } }
+      }
+      if (here()) throw new Error("This is taking longer than usual. Open the report again in a few minutes.");
+    } catch (err) {
+      try { fr.contentWindow?.postMessage({ type: "report-refresh-result", ok: false, error: err?.message || "The refresh did not finish. Try again." }, "*"); } catch (_) {}
+    }
+  });
+
   // ---------- Google Scorecard: save an order's attribution to Shopify ----------
   // The report page never holds credentials. It asks here; this uses the signed-in user's session and the same
   // "order-attribution" function the Order Attribution report uses, which writes custom.order_source to Shopify via GitHub.

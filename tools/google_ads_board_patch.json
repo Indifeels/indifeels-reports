@@ -1,0 +1,34 @@
+[
+ [
+  "<header><h1>Google Ads</h1>",
+  "<header><h1>Google Ads</h1><button class=\"mini\" id=\"refresh\" disabled>Refresh</button>"
+ ],
+ [
+  "<button class=\"mini\" id=\"refresh\" disabled>Refresh</button></footer>",
+  "</footer>"
+ ],
+ [
+  "</div></header>\n",
+  "</div></header>\n<p class=\"note\" id=\"rs\" role=\"status\" style=\"margin:0 0 14px\" hidden></p>\n"
+ ],
+ [
+  "Press Refresh at the bottom of the board",
+  "Press Refresh at the top of the board"
+ ],
+ [
+  "  const a = S.raw.daily?.at; $('#fresh').textContent = note ||",
+  "  $('#rs').textContent = note; $('#rs').hidden = !note; $('#refresh').textContent = running ? 'Refreshing…' : 'Refresh';\n  const a = S.raw.daily?.at; $('#fresh').textContent ="
+ ],
+ [
+  "b.id === 'refresh') refresh();",
+  "b.id === 'refresh') window.HUB ? hubRefresh() : refresh();"
+ ],
+ [
+  "$('#refresh').hidden = true; } ready = true; mcp = window.MOCK || null; $('#refresh').disabled = !mcp;",
+  "} ready = true; mcp = window.MOCK || null; $('#refresh').disabled = !mcp && !window.HUB;"
+ ],
+ [
+  "let running = false;\n",
+  "let running = false;\n// Hub copy: the reports hub runs the refresh on GitHub and reopens this report when the new numbers are published.\nfunction hubRefresh() { if (running) return; running = true; $('#refresh').disabled = true; note = 'Getting new numbers. It takes about 3 minutes; keep this page open.'; fresh(); parent.postMessage({type:'report-refresh'}, '*'); }\naddEventListener('message', e => { const d = e.data || {}; if (!window.HUB || e.source !== parent || d.type !== 'report-refresh-result' || d.ok) return; running = false; $('#refresh').disabled = false; note = d.error || 'The refresh did not finish. Try again.'; fresh(); });\n"
+ ]
+]

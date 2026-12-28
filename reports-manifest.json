@@ -366,15 +366,19 @@
     {
       "id": "google-ads-board",
       "title": "Google Ads Control Board",
-      "workflow": "claude-scheduled-task",
+      "workflow": "google-ads-board.yml",
       "refresh_times": [
-        "on request"
+        "refresh button"
       ],
       "required_env": [
+        "WINDSOR_API_KEY",
+        "SHOPIFY_TOKEN",
         "GOOGLE_ADS_BOARD_KEY"
       ],
       "builders": [
         "tools/google_ads_board.py",
+        "tools/google_ads_board_refresh.py",
+        "tools/google_ads_board_refresh.mjs",
         "tools/google_ads_board_REFRESH.md"
       ],
       "outputs": [
@@ -382,7 +386,7 @@
         "r/google-ads-board.meta.bin"
       ],
       "supabase_sync": false,
-      "schedule_control": "none"
+      "schedule_control": "report_schedules"
     },
     {
       "id": "profit-flow",

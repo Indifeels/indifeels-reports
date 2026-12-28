@@ -7,4 +7,5 @@ View-only copy of the live control board that Simar runs in Claude: a Running pa
 - Build: `python3 tools/google_ads_board.py SRC_DIR --html OUT.html` to preview, then again with `GOOGLE_ADS_BOARD_KEY` set.
 - Key: Supabase `report_keys` where `report_id='google-ads-board'`.
 - Profit uses the same formula as `tools/google_scorecard.py`. Website orders only, matched by campaign UTM.
-- Refreshed on request. No schedule yet.
+- Numbers: the **Refresh** button in the report queues `google-ads-board.yml`, which opens the published page, runs the board's own refresh on it (`google_ads_board_refresh.py` and `.mjs`) and republishes. No schedule yet; one can be added in Schedule Panel.
+- Page or campaign changes still come from the live board with the build step above.
