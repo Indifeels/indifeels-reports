@@ -7,7 +7,7 @@ a local folder, and only the encrypted output is committed. See tools/google_ads
 Usage:
   python3 tools/google_ads_board.py SRC_DIR --html OUT.html      # plain preview, no key, no status
   GOOGLE_ADS_BOARD_KEY=... python3 tools/google_ads_board.py SRC_DIR
-SRC_DIR holds index.html, plan.js, steps.js, app.js, snap.json (raw rows) and state.json ({url, app, run, change}).
+SRC_DIR holds index.html, plan.js, steps.js, tiles.js, app.js, snap.json (raw rows) and state.json ({url, app, run, change}).
 """
 import argparse, base64, datetime as dt, gzip, json, os, re, subprocess, sys
 from zoneinfo import ZoneInfo
@@ -24,7 +24,7 @@ raw, state = json.loads(read("snap.json")), json.loads(read("state.json"))
 js = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 head = "".join(f"window.{k}={js(v)};" for k, v in (("SNAP", raw), ("HUB", state["url"]), ("APP", state["app"]), ("RUNS", state["run"]), ("CHG", state["change"])))
 page = re.sub(r'(<script src="[a-z]+\.js"></script>)+',
-              lambda _: "".join(f"<script>{s}</script>" for s in (head, read("plan.js"), read("steps.js"), read("app.js"))), read("index.html"))
+              lambda _: "".join(f"<script>{s}</script>" for s in (head, read("plan.js"), read("steps.js"), read("tiles.js"), read("app.js"))), read("index.html"))
 if 'script src="plan.js"' in page:
     sys.exit("the page scripts were not put in")
 if args.html:
