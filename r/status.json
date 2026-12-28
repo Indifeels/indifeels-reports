@@ -72,10 +72,10 @@
   "reason": ""
  },
  "google-scorecard": {
-  "at": "2026-12-29T05:57+11:00",
-  "code_sha": "6ae6b093bf2fcea8753ace397c0ba0cf232d2a6f",
+  "at": "2026-12-29T10:37+11:00",
+  "code_sha": "c34646ba20c3b7e1bcd867ed898a44f8673038f3",
   "data_through": null,
-  "last_ok": "2026-12-29T05:57+11:00",
+  "last_ok": "2026-12-29T10:37+11:00",
   "manifest_version": "2026-12-28.retire.1",
   "ok": true,
   "reason": ""
