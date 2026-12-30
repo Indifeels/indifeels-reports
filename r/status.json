@@ -108,10 +108,10 @@
   "reason": ""
  },
  "product-visibility": {
-  "at": "2026-12-30T20:00+11:00",
-  "code_sha": "a034e01d629860ee81b66576b06a7cf1a0286d8a",
+  "at": "2026-12-31T07:00+11:00",
+  "code_sha": "4a861baed99233531dec887ea47657161f02180f",
   "data_through": null,
-  "last_ok": "2026-12-30T20:00+11:00",
+  "last_ok": "2026-12-31T07:00+11:00",
   "manifest_version": "2026-12-28.retire.1",
   "ok": true,
   "reason": ""
