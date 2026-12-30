@@ -117,10 +117,10 @@
   "reason": ""
  },
  "profit-flow": {
-  "at": "2026-12-30T06:02+11:00",
-  "code_sha": "307233fc81a06563e06b2aa29fddc6e503623b8c",
+  "at": "2026-12-30T17:30+11:00",
+  "code_sha": "2302974f6257235ead17856258cfe732b750d397",
   "data_through": null,
-  "last_ok": "2026-12-30T06:02+11:00",
+  "last_ok": "2026-12-30T17:30+11:00",
   "manifest_version": "2026-12-28.retire.1",
   "ok": true,
   "reason": ""
