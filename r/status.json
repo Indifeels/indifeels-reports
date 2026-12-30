@@ -9,10 +9,10 @@
   "reason": ""
  },
  "color-game": {
-  "at": "2026-12-29T13:33+11:00",
-  "code_sha": "f7bb2259e006c0688e7bb6546aaacf469c963597",
+  "at": "2026-12-30T11:55+11:00",
+  "code_sha": "7980f0d35eb3942113e71ecc4693455ebf66601b",
   "data_through": null,
-  "last_ok": "2026-12-29T13:33+11:00",
+  "last_ok": "2026-12-30T11:55+11:00",
   "manifest_version": "2026-12-28.retire.1",
   "ok": true,
   "reason": ""
