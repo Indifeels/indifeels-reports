@@ -63,10 +63,10 @@
   "reason": ""
  },
  "google-ads-board": {
-  "at": "2026-12-30T08:10+11:00",
-  "code_sha": "41e795d4849d2a9524b4b3bcbf7ebb0fc4e76614",
+  "at": "2026-12-30T17:37+11:00",
+  "code_sha": "20b2fe55e55402344ee15742c6016b092e9e4bf9",
   "data_through": null,
-  "last_ok": "2026-12-30T08:10+11:00",
+  "last_ok": "2026-12-30T17:37+11:00",
   "manifest_version": "2026-12-28.retire.1",
   "ok": true,
   "reason": ""
