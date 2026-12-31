@@ -1106,7 +1106,7 @@
   {
    "code": "m607",
    "name": "Nepali community Sydney",
-   "sessions": 1,
+   "sessions": 2,
    "orders": 0,
    "result": "Y",
    "note": "31 Dec: r2 post live (batch bm)",
@@ -4023,7 +4023,7 @@
    "posts": 25,
    "groups": 25,
    "note": "25 of 25: round-2 posts in m604,m607,m613,m614,m615,m617,m620,m622,m623,m625,m629,m637,m638,m639,m609,m644,m646,m647,m651(pending approval),m766,m773,m801,m835,m852,m743. 24 live, 1 pending. m768 skipped (Buy and sell tab). Batches bm/bs/bg/bp. ~90 other round-2 candidates still show earlier post pending admin approval; all join requests still pending. No Facebook warnings.",
-   "sessions": 1,
+   "sessions": 2,
    "orders": 0
   }
  ],
@@ -5810,13 +5810,13 @@
   "m877": "2026-12-30",
   "m830": "2026-12-30",
   "m857": "2026-12-30",
-  "m996": "2026-12-31",
-  "m958": "2026-12-31",
-  "m865": "2026-12-31",
-  "m971": "2026-12-31",
-  "m969": "2026-12-31",
-  "m1103": "2026-12-31",
-  "m1116": "2026-12-31"
+  "m996": "2027-01-01",
+  "m958": "2027-01-01",
+  "m865": "2027-01-01",
+  "m971": "2027-01-01",
+  "m969": "2027-01-01",
+  "m1103": "2027-01-01",
+  "m1116": "2027-01-01"
  },
  "members": {
   "m401": 31000,
@@ -6776,7 +6776,7 @@
   }
  ],
  "unlisted_sessions": 6,
- "refreshed_at": "31 Dec 2026, 20:01",
+ "refreshed_at": "01 Jan 2027, 04:00",
  "batches": [
   {
    "id": "bp",
@@ -7988,7 +7988,7 @@
  "batch_sessions": {
   "r1": 48,
   "bm": 2,
-  "bs": 1
+  "bs": 2
  },
  "removal_info": {
   "m1048": {
