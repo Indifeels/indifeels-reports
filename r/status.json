@@ -99,10 +99,10 @@
   "reason": ""
  },
  "past-sales": {
-  "at": "2026-12-31T13:44+11:00",
-  "code_sha": "76a33be90267894600c7749ead7209769b1d8075",
+  "at": "2026-12-31T14:21+11:00",
+  "code_sha": "dabadc76e16c3379b39cc757edc2ac4406e41432",
   "data_through": null,
-  "last_ok": "2026-12-31T13:44+11:00",
+  "last_ok": "2026-12-31T14:21+11:00",
   "manifest_version": "2026-12-28.retire.1",
   "ok": true,
   "reason": ""
