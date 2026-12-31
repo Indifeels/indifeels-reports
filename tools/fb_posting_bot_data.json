@@ -5,7 +5,7 @@
   "verified": "2026-12-04"
  },
  "round": 1,
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
@@ -1521,8 +1521,8 @@
    "sessions": 0,
    "orders": 0,
    "result": "Pending admin approval",
-   "note": "posted 14 Dec, likely pending",
-   "live": "2026-12-14"
+   "note": "posted 14 Dec, likely pending | 31 Dec: r2 post submitted, pending admin approval (batch bm)",
+   "live": "2026-12-31"
   },
   {
    "code": "m649",
@@ -1573,8 +1573,8 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
-   "live": "2026-12-14"
+   "note": "31 Dec: r2 post live (batch bp)",
+   "live": "2026-12-31"
   },
   {
    "code": "m772",
@@ -1617,9 +1617,9 @@
    "name": "Punjabi's in Australia",
    "sessions": 0,
    "orders": 0,
-   "result": "Pending admin approval",
-   "note": "",
-   "live": "2026-12-14"
+   "result": "Y",
+   "note": "31 Dec: r2 post live (batch bp)",
+   "live": "2026-12-31"
   },
   {
    "code": "m767",
@@ -1636,7 +1636,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Pending admin approval",
-   "note": "",
+   "note": "31 Dec: skipped, group has a Buy and sell tab (marketplace-restriction risk)",
    "live": "2026-12-14"
   },
   {
@@ -1653,9 +1653,9 @@
    "name": "Indians Perth",
    "sessions": 0,
    "orders": 0,
-   "result": "Pending admin approval",
-   "note": "Participation question appeared after posting; post likely held",
-   "live": "2026-12-14"
+   "result": "Y",
+   "note": "Participation question appeared after posting; post likely held | 31 Dec: r2 post live (batch bm)",
+   "live": "2026-12-31"
   },
   {
    "code": "m826",
@@ -1730,8 +1730,8 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
-   "live": "2026-12-16"
+   "note": "31 Dec: r2 post live (batch bm)",
+   "live": "2026-12-31"
   },
   {
    "code": "m837",
@@ -1748,8 +1748,8 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
-   "live": "2026-12-16"
+   "note": "31 Dec: r2 post live (batch bm)",
+   "live": "2026-12-31"
   },
   {
    "code": "m863",
@@ -1970,10 +1970,10 @@
    "code": "m743",
    "name": "Indians in Wyndham vale, Tarneit, hoppers crossing, Werribee, melton",
    "result": "Y",
-   "note": "live",
+   "note": "live | 31 Dec: r2 post live (batch bm)",
    "sessions": 0,
    "orders": 0,
-   "live": "2026-12-16"
+   "live": "2026-12-31"
   },
   {
    "code": "m744",
@@ -3854,7 +3854,7 @@
    "day": "Sat 5 Dec"
   }
  ],
- "next_group": "m642",
+ "next_group": "m744",
  "history": [
   {
    "date": "2026-12-04",
@@ -4015,6 +4015,14 @@
    "posts": 2,
    "groups": 2,
    "note": "2 of 25: m596 (r2, batch bs) and m829 (batch bm) posted live; 10 join requests (m521,m641,m758,m807,m816,m828,m875,m877,m830,m857). Reason below 25: every other earlier-posted group still shows my previous post pending admin approval (30 of 30 checked: m413,m444,m487,m499,m520,m534,m559,m561-565,m572,m577,m578,m580,m586,m591,m592,m594,m598,m603,m605), all previously joined groups are done, and all ~13 earlier join requests are still pending. m820 post deleted (rules ban promotion), m864 skipped (devotional). No Facebook warnings (one transient \"Something isnt working\" toast).",
+   "sessions": 0,
+   "orders": 0
+  },
+  {
+   "date": "2026-12-31",
+   "posts": 25,
+   "groups": 25,
+   "note": "25 of 25: round-2 posts in m604,m607,m613,m614,m615,m617,m620,m622,m623,m625,m629,m637,m638,m639,m609,m644,m646,m647,m651(pending approval),m766,m773,m801,m835,m852,m743. 24 live, 1 pending. m768 skipped (Buy and sell tab). Batches bm/bs/bg/bp. ~90 other round-2 candidates still show earlier post pending admin approval; all join requests still pending. No Facebook warnings.",
    "sessions": 0,
    "orders": 0
   }
@@ -5087,7 +5095,8 @@
    "2026-12-14"
   ],
   "m651": [
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-31"
   ],
   "m675": [
    "2026-12-14"
@@ -5099,7 +5108,8 @@
    "2026-12-14"
   ],
   "m773": [
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-31"
   ],
   "m772": [
    "2026-12-14"
@@ -5114,7 +5124,8 @@
    "2026-12-14"
   ],
   "m766": [
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-31"
   ],
   "m767": [
    "2026-12-14"
@@ -5126,7 +5137,8 @@
    "2026-12-14"
   ],
   "m801": [
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-31"
   ],
   "m826": [
    "2026-12-14"
@@ -5138,13 +5150,15 @@
    "2026-12-16"
   ],
   "m835": [
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-31"
   ],
   "m837": [
    "2026-12-16"
   ],
   "m852": [
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-31"
   ],
   "m863": [
    "2026-12-16"
@@ -5216,7 +5230,8 @@
    "2026-12-23"
   ],
   "m743": [
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-31"
   ],
   "m744": [
    "2026-12-16"
@@ -7412,7 +7427,8 @@
    "r1"
   ],
   "m651": [
-   "r1"
+   "r1",
+   "bm"
   ],
   "m675": [
    "r1"
@@ -7424,7 +7440,8 @@
    "r1"
   ],
   "m773": [
-   "r1"
+   "r1",
+   "bp"
   ],
   "m772": [
    "r1"
@@ -7439,7 +7456,8 @@
    "r1"
   ],
   "m766": [
-   "r1"
+   "r1",
+   "bp"
   ],
   "m767": [
    "r1"
@@ -7451,7 +7469,8 @@
    "r1"
   ],
   "m801": [
-   "r1"
+   "r1",
+   "bm"
   ],
   "m826": [
    "r1"
@@ -7463,13 +7482,15 @@
    "r1"
   ],
   "m835": [
-   "r1"
+   "r1",
+   "bm"
   ],
   "m837": [
    "r1"
   ],
   "m852": [
-   "r1"
+   "r1",
+   "bm"
   ],
   "m863": [
    "r1"
@@ -7541,7 +7562,8 @@
    "r1"
   ],
   "m743": [
-   "r1"
+   "r1",
+   "bm"
   ],
   "m744": [
    "r1"
