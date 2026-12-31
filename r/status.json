@@ -1,9 +1,9 @@
 {
  "cash-report": {
-  "at": "2026-12-31T10:44+11:00",
-  "code_sha": "6e53ed0571f132a5faf3cbf7fa6235f310e8a95a",
+  "at": "2026-12-31T12:14+11:00",
+  "code_sha": "b874a99a0874e4077cd420213bc6246c936af9e5",
   "data_through": null,
-  "last_ok": "2026-12-31T10:44+11:00",
+  "last_ok": "2026-12-31T12:14+11:00",
   "manifest_version": "2026-12-28.retire.1",
   "ok": true,
   "reason": ""
