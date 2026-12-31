@@ -90,10 +90,10 @@
   "reason": ""
  },
  "order-source": {
-  "at": "2026-12-31T06:01+11:00",
-  "code_sha": "7c71b2b2f3aece3bc561913e2d7a80e65475429c",
+  "at": "2026-12-31T14:00+11:00",
+  "code_sha": "f02f7bcdeef7632371eddec508c41ca22bd791cb",
   "data_through": null,
-  "last_ok": "2026-12-31T06:01+11:00",
+  "last_ok": "2026-12-31T14:00+11:00",
   "manifest_version": "2026-12-28.retire.1",
   "ok": true,
   "reason": ""
