@@ -27,10 +27,10 @@
   "reason": ""
  },
  "daily": {
-  "at": "2027-01-01T12:07+11:00",
-  "code_sha": "db43382cdba48de5caaf5cf7ea8b3b3b9516f989",
-  "data_through": "2027-01-01T12:00:49.728012+11:00",
-  "last_ok": "2027-01-01T12:07+11:00",
+  "at": "2027-01-01T14:05+11:00",
+  "code_sha": "5e24750487c84a9483f99e4e82d31fde6ce67396",
+  "data_through": "2027-01-01T14:00:19.749753+11:00",
+  "last_ok": "2027-01-01T14:05+11:00",
   "manifest_version": "2026-12-28.retire.1",
   "ok": true,
   "reason": ""
@@ -81,10 +81,10 @@
   "reason": ""
  },
  "monthly": {
-  "at": "2027-01-01T12:07+11:00",
-  "code_sha": "db43382cdba48de5caaf5cf7ea8b3b3b9516f989",
-  "data_through": "2027-01-01T12:00:49.728012+11:00",
-  "last_ok": "2027-01-01T12:07+11:00",
+  "at": "2027-01-01T14:05+11:00",
+  "code_sha": "5e24750487c84a9483f99e4e82d31fde6ce67396",
+  "data_through": "2027-01-01T14:00:19.749753+11:00",
+  "last_ok": "2027-01-01T14:05+11:00",
   "manifest_version": "2026-12-28.retire.1",
   "ok": true,
   "reason": ""
