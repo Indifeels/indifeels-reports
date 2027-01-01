@@ -153,10 +153,10 @@
   "reason": ""
  },
  "stock": {
-  "at": "2027-01-01T20:02+11:00",
-  "code_sha": "ab73c907a557ec6b4feac9118112c39639a1a1b3",
+  "at": "2027-01-02T07:01+11:00",
+  "code_sha": "eaa566a7fc8c91367e69f0007295d72b375344bb",
   "data_through": null,
-  "last_ok": "2027-01-01T20:02+11:00",
+  "last_ok": "2027-01-02T07:01+11:00",
   "manifest_version": "2026-12-28.retire.1",
   "ok": true,
   "reason": ""
