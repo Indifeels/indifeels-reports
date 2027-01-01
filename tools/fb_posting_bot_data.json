@@ -5,7 +5,7 @@
   "verified": "2026-12-04"
  },
  "round": 1,
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "approved": true,
  "sheet": "https://docs.google.com/spreadsheets/d/1D06StGl5ajz-NcBk_eWvNA_l68Rp6XgshDCgqbEG3Y4/edit",
  "photos": [
@@ -1100,7 +1100,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-10"
   },
   {
@@ -1127,8 +1127,8 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
-   "live": "2026-12-10"
+   "note": "1 Jan: round-2 post live (batch bm)",
+   "live": "2027-01-01"
   },
   {
    "code": "m1026",
@@ -1136,7 +1136,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-10"
   },
   {
@@ -1423,7 +1423,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-12"
   },
   {
@@ -1449,7 +1449,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-12"
   },
   {
@@ -1503,7 +1503,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "posted 14 Dec",
+   "note": "posted 14 Dec | 1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-14"
   },
   {
@@ -1512,7 +1512,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "posted 14 Dec",
+   "note": "posted 14 Dec | 1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-14"
   },
   {
@@ -1546,7 +1546,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-14"
   },
   {
@@ -1555,7 +1555,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-14"
   },
   {
@@ -1564,7 +1564,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-14"
   },
   {
@@ -1582,7 +1582,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-14"
   },
   {
@@ -1591,7 +1591,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-14"
   },
   {
@@ -1600,7 +1600,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-14"
   },
   {
@@ -1775,7 +1775,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-16"
   },
   {
@@ -1802,8 +1802,8 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
-   "live": "2026-12-16"
+   "note": "1 Jan: round-2 post live (batch bp)",
+   "live": "2027-01-01"
   },
   {
    "code": "m936",
@@ -1811,7 +1811,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-16"
   },
   {
@@ -1820,8 +1820,8 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
-   "live": "2026-12-16"
+   "note": "1 Jan: round-2 post live (batch bp)",
+   "live": "2027-01-01"
   },
   {
    "code": "m930",
@@ -1829,8 +1829,8 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
-   "live": "2026-12-16"
+   "note": "1 Jan: round-2 post live (batch bp)",
+   "live": "2027-01-01"
   },
   {
    "code": "m942",
@@ -1856,7 +1856,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-16"
   },
   {
@@ -1865,8 +1865,8 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
-   "live": "2026-12-16"
+   "note": "1 Jan: round-2 post live (batch bp)",
+   "live": "2027-01-01"
   },
   {
    "code": "m974",
@@ -1883,8 +1883,8 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
-   "live": "2026-12-16"
+   "note": "1 Jan: round-2 post live (batch bp)",
+   "live": "2027-01-01"
   },
   {
    "code": "m978",
@@ -1892,7 +1892,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-16"
   },
   {
@@ -1901,8 +1901,8 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
-   "live": "2026-12-16"
+   "note": "1 Jan: round-2 post live (batch bp)",
+   "live": "2027-01-01"
   },
   {
    "code": "m986",
@@ -1910,7 +1910,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-16"
   },
   {
@@ -2079,7 +2079,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-17"
   },
   {
@@ -2088,7 +2088,7 @@
    "sessions": 0,
    "orders": 0,
    "result": "Y",
-   "note": "",
+   "note": "1 Jan: own earlier post still pending admin approval, skipped",
    "live": "2026-12-17"
   },
   {
@@ -4025,6 +4025,14 @@
    "note": "25 of 25: round-2 posts in m604,m607,m613,m614,m615,m617,m620,m622,m623,m625,m629,m637,m638,m639,m609,m644,m646,m647,m651(pending approval),m766,m773,m801,m835,m852,m743. 24 live, 1 pending. m768 skipped (Buy and sell tab). Batches bm/bs/bg/bp. ~90 other round-2 candidates still show earlier post pending admin approval; all join requests still pending. No Facebook warnings.",
    "sessions": 2,
    "orders": 0
+  },
+  {
+   "date": "2027-01-01",
+   "posts": 7,
+   "groups": 7,
+   "note": "1 Jan: 7 of 25 r2 posts live (m1042 bm; m930,m931,m937,m975,m983,m985 bp). ~19 other round-2 candidates still show my earlier post pending admin approval; m974,m1032,m744 free but not reached. All other join requests still pending. No Facebook warnings.",
+   "sessions": 0,
+   "orders": 0
   }
  ],
  "questions": [],
@@ -4971,7 +4979,8 @@
    "2026-12-10"
   ],
   "m1042": [
-   "2026-12-10"
+   "2026-12-10",
+   "2027-01-01"
   ],
   "m1026": [
    "2026-12-10"
@@ -5176,16 +5185,19 @@
    "2026-12-16"
   ],
   "m937": [
-   "2026-12-16"
+   "2026-12-16",
+   "2027-01-01"
   ],
   "m936": [
    "2026-12-16"
   ],
   "m931": [
-   "2026-12-16"
+   "2026-12-16",
+   "2027-01-01"
   ],
   "m930": [
-   "2026-12-16"
+   "2026-12-16",
+   "2027-01-01"
   ],
   "m942": [
    "2026-12-16"
@@ -5198,19 +5210,22 @@
    "2026-12-16"
   ],
   "m975": [
-   "2026-12-16"
+   "2026-12-16",
+   "2027-01-01"
   ],
   "m974": [
    "2026-12-16"
   ],
   "m985": [
-   "2026-12-16"
+   "2026-12-16",
+   "2027-01-01"
   ],
   "m978": [
    "2026-12-16"
   ],
   "m983": [
-   "2026-12-16"
+   "2026-12-16",
+   "2027-01-01"
   ],
   "m986": [
    "2026-12-16"
@@ -7296,7 +7311,8 @@
    "r1"
   ],
   "m1042": [
-   "r1"
+   "r1",
+   "bm"
   ],
   "m1026": [
    "r1"
@@ -7499,16 +7515,19 @@
    "r1"
   ],
   "m937": [
-   "r1"
+   "r1",
+   "bp"
   ],
   "m936": [
    "r1"
   ],
   "m931": [
-   "r1"
+   "r1",
+   "bp"
   ],
   "m930": [
-   "r1"
+   "r1",
+   "bp"
   ],
   "m942": [
    "r1"
@@ -7521,19 +7540,22 @@
    "r1"
   ],
   "m975": [
-   "r1"
+   "r1",
+   "bp"
   ],
   "m974": [
    "r1"
   ],
   "m985": [
-   "r1"
+   "r1",
+   "bp"
   ],
   "m978": [
    "r1"
   ],
   "m983": [
-   "r1"
+   "r1",
+   "bp"
   ],
   "m986": [
    "r1"
